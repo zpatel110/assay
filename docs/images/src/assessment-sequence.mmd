@@ -1,0 +1,47 @@
+%% ARCHITECTURE_DESIGN.md section 6.2 - Submit and assess an outcome
+%% Render: npx -y @mermaid-js/mermaid-cli -i assessment-sequence.mmd -o ../assessment-sequence.png -c mermaid-config.json -b white -s 2
+sequenceDiagram
+    autonumber
+    participant C as caller
+    participant I as intake
+    participant G0 as Gate 0<br/>integrity
+    participant CX as context
+    participant G1 as Gate 1<br/>deterministic
+    participant G2 as Gate 2<br/>rubric (judge)
+    participant G3 as Gate 3<br/>human
+    participant V as verdict
+
+    C->>I: submit outcome
+    activate I
+    Note over I: match sources · stream-hash<br/>record manifest · snapshot mutable items
+    I-->>C: outcome.submitted
+    deactivate I
+
+    C->>I: assess
+    activate I
+    I->>G0: fetch evidence
+    deactivate I
+    activate G0
+    Note over G0: re-hash immutable · presence<br/>source match · produced_at · states · budget
+    G0->>CX: extracted content
+    deactivate G0
+    activate CX
+    Note over CX: extract to JSON · resolve bindings once<br/>(reuse recorded values on re-assessment)
+    CX->>G1: assertion environment
+    deactivate CX
+    activate G1
+    Note over G1: CEL checks · pass / fail / skipped
+    G1->>G2: results
+    deactivate G1
+    activate G2
+    Note over G2: skipped if any gating failure<br/>k variants · score · confidence · injection → open
+    G2->>G3: results
+    deactivate G2
+    activate G3
+    Note over G3: only if no gating failure<br/>human criteria · open results · policy triggers → escalations
+    G3->>V: criterion results + escalations
+    deactivate G3
+    activate V
+    Note over V: derive decision · next hint · canonicalise · sign<br/>compare-and-append in one transaction:<br/>verdict.issued · escalation.opened · scorecard.updated · audit.requested
+    V-->>C: accepted | rejected (failed criteria) | escalated (open escalations)
+    deactivate V

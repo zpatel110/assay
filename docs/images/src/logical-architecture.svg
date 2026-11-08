@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- solution-architecture.md section 7.2 - Logical architecture. Render with render-svg.mjs (see header there). -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 990" width="1400" height="990">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#1f4e79"/>
+    </marker>
+  </defs>
+  <style>
+    text { font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; fill: #1a1a1a; font-size: 15px; }
+    .title { font-weight: 700; font-size: 16px; }
+    .sub { fill: #3a3a3a; font-size: 14px; }
+    .label { fill: #1f4e79; font-weight: 700; font-size: 13px; letter-spacing: 1.5px; }
+    .caption { fill: #555; font-size: 13px; font-style: italic; }
+    .layer { fill: #fbfbfb; stroke: #b5b5b5; stroke-width: 1; }
+    .box { fill: #f2f2f2; stroke: #9a9a9a; stroke-width: 1; }
+    .actor { fill: #ffffff; stroke: #1f4e79; stroke-width: 1.5; }
+    .key { fill: #1f4e79; stroke: #1f4e79; stroke-width: 1; }
+    .white { fill: #ffffff; }
+    .strip { fill: #e8eef5; stroke: #c3cfdc; stroke-width: 1; }
+    .edge { stroke: #1f4e79; stroke-width: 1.5; fill: none; marker-end: url(#arrow); }
+  </style>
+  <rect width="1400" height="990" fill="#ffffff"/>
+
+  <!-- Callers -->
+  <rect class="actor" x="60" y="30" width="780" height="80" rx="6"/>
+  <text class="title" x="450" y="62" text-anchor="middle">Orchestrator &#183; Hermes &#183; GitHub &#183; experiment runner &#183; support-agent host</text>
+  <text class="sub" x="450" y="88" text-anchor="middle">task + definition of done (vN) &#183; outcome + evidence &#183; scorecard query</text>
+
+  <rect class="actor" x="900" y="30" width="340" height="80" rx="6"/>
+  <text class="title" x="1070" y="62" text-anchor="middle">Human</text>
+  <text class="sub" x="1070" y="88" text-anchor="middle">resolve escalations &#183; sign</text>
+
+  <path class="edge" d="M450,110 V160"/>
+  <path class="edge" d="M1070,110 V160"/>
+
+  <!-- SURFACES -->
+  <rect class="layer" x="60" y="160" width="1180" height="110"/>
+  <text class="label" x="80" y="186">SURFACES</text>
+  <rect class="strip" x="90" y="200" width="1120" height="56" rx="4"/>
+  <text x="650" y="223" text-anchor="middle">Python library &#183; CLI &#183; MCP server &#183; Hermes adapter &#183; GitHub Action</text>
+  <text class="sub" x="650" y="245" text-anchor="middle">(HTTP server later, as the hosted surface)</text>
+
+  <path class="edge" d="M650,270 V310"/>
+
+  <!-- ASSAY CORE -->
+  <rect class="layer" x="60" y="310" width="1180" height="350"/>
+  <text class="label" x="80" y="336">ASSAY CORE</text>
+
+  <rect class="box" x="90" y="355" width="220" height="100" rx="6"/>
+  <text class="title" x="200" y="385" text-anchor="middle">Contract</text>
+  <text class="sub" x="200" y="409" text-anchor="middle">JSON Schema</text>
+  <text class="sub" x="200" y="429" text-anchor="middle">assay/v0.x</text>
+
+  <rect class="box" x="350" y="355" width="250" height="100" rx="6"/>
+  <text class="title" x="475" y="385" text-anchor="middle">Intake</text>
+  <text class="sub" x="475" y="409" text-anchor="middle">DoD versions &#183; outcomes</text>
+  <text class="sub" x="475" y="429" text-anchor="middle">evidence manifest</text>
+
+  <rect class="box" x="640" y="355" width="570" height="100" rx="6"/>
+  <text class="title" x="925" y="385" text-anchor="middle">Assessment pipeline</text>
+  <text class="sub" x="925" y="409" text-anchor="middle">Gate 0 Integrity &#8594; Gate 1 Deterministic</text>
+  <text class="sub" x="925" y="429" text-anchor="middle">&#8594; Gate 2 Rubric &#8594; Gate 3 Human</text>
+
+  <path class="edge" d="M310,405 H350"/>
+  <path class="edge" d="M600,405 H640"/>
+
+  <rect class="key" x="90" y="520" width="330" height="110" rx="6"/>
+  <text class="title white" x="255" y="552" text-anchor="middle">Verdict + assessment record</text>
+  <text class="sub white" x="255" y="576" text-anchor="middle">signed &#183; subject</text>
+  <text class="sub white" x="255" y="596" text-anchor="middle">spawn_followup</text>
+
+  <rect class="box" x="460" y="520" width="330" height="110" rx="6"/>
+  <text class="title" x="625" y="552" text-anchor="middle">Scorecard</text>
+  <text class="sub" x="625" y="576" text-anchor="middle">agent &#215; task type &#215; work type</text>
+  <text class="sub" x="625" y="596" text-anchor="middle">windows</text>
+
+  <rect class="box" x="830" y="520" width="380" height="110" rx="6"/>
+  <text class="title" x="1020" y="552" text-anchor="middle">Escalations</text>
+  <text class="sub" x="1020" y="576" text-anchor="middle">events &#183; deadlines</text>
+  <text class="sub" x="1020" y="596" text-anchor="middle">policy defaults</text>
+
+  <path class="edge" d="M760,455 V487 H255 V520"/>
+  <path class="edge" d="M1020,455 V520"/>
+  <path class="edge" d="M420,575 H460"/>
+
+  <path class="edge" d="M650,660 V700"/>
+
+  <!-- PLUGINS -->
+  <rect class="layer" x="60" y="700" width="1180" height="110"/>
+  <text class="label" x="80" y="726">PLUGINS</text>
+  <rect class="strip" x="90" y="740" width="1120" height="56" rx="4"/>
+  <text x="650" y="763" text-anchor="middle">CheckRunner (sandbox) &#183; JudgeProvider (Anthropic &#183; OpenAI-compatible) &#183; ContextResolver &#183; Extractor</text>
+  <text x="650" y="785" text-anchor="middle">EvidenceResolver (file &#183; URI &#183; CI artifact &#183; CRM &#183; OTel) &#183; Signer &#183; StateStore</text>
+
+  <path class="edge" d="M650,810 V850"/>
+
+  <!-- STORE -->
+  <rect class="layer" x="60" y="850" width="1180" height="115"/>
+  <text class="label" x="80" y="876">STORE</text>
+  <rect class="strip" x="90" y="890" width="1120" height="60" rx="4"/>
+  <text x="650" y="914" text-anchor="middle">SQLite: hash-chained event log &#183; DoD versions &#183; outcomes &#183; verdicts &#183; scorecards &#183; escalations</text>
+  <text class="sub" x="650" y="936" text-anchor="middle">Export: audit bundle &#183; offline verifier</text>
+</svg>

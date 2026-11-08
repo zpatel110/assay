@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- ARCHITECTURE_DESIGN.md section 6.4 - Escalation and binding actions. Render with render-svg.mjs (see header there). -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1500 440" width="1500" height="440">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#1f4e79"/>
+    </marker>
+    <marker id="arrow-grey" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#7a7a7a"/>
+    </marker>
+  </defs>
+  <style>
+    text { font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; fill: #1a1a1a; font-size: 15px; }
+    .sub { fill: #3a3a3a; font-size: 14px; }
+    .label { fill: #1f4e79; font-weight: 700; font-size: 13px; letter-spacing: 1.5px; }
+    .caption { fill: #555; font-size: 13px; font-style: italic; }
+    .layer { fill: #fbfbfb; stroke: #b5b5b5; stroke-width: 1; }
+    .box { fill: #f2f2f2; stroke: #9a9a9a; stroke-width: 1; }
+    .good { fill: #e6f2e6; stroke: #2e7d32; stroke-width: 1.2; }
+    .bad { fill: #fbe9e7; stroke: #c00000; stroke-width: 1.2; }
+    .key { fill: #1f4e79; stroke: #1f4e79; stroke-width: 1; }
+    .white { fill: #ffffff; }
+    .edge { stroke: #1f4e79; stroke-width: 1.5; fill: none; marker-end: url(#arrow); }
+    .edge-grey { stroke: #7a7a7a; stroke-width: 1.5; fill: none; stroke-dasharray: 5 4; marker-end: url(#arrow-grey); }
+  </style>
+  <rect width="1500" height="440" fill="#ffffff"/>
+
+  <!-- Escalation -->
+  <rect class="layer" x="30" y="30" width="640" height="380"/>
+  <text class="label" x="50" y="58">ESCALATION</text>
+  <text class="caption" x="650" y="58" text-anchor="end">binding: the default is never accept</text>
+  <text class="caption" x="650" y="76" text-anchor="end">deadline_default excluded from first-pass rates</text>
+
+  <rect class="box" x="60" y="190" width="120" height="44" rx="22"/>
+  <text x="120" y="217" text-anchor="middle">open</text>
+
+  <rect class="good" x="250" y="100" width="190" height="44" rx="6"/>
+  <text x="345" y="127" text-anchor="middle">resolved (accept)</text>
+
+  <rect class="bad" x="250" y="190" width="190" height="44" rx="6"/>
+  <text x="345" y="217" text-anchor="middle">resolved (reject)</text>
+
+  <rect class="box" x="250" y="290" width="190" height="44" rx="6"/>
+  <text x="345" y="317" text-anchor="middle">expired</text>
+
+  <rect class="key" x="500" y="150" width="150" height="64" rx="6"/>
+  <text class="white" x="575" y="177" text-anchor="middle">verdict re-issued</text>
+  <text class="sub white" x="575" y="197" text-anchor="middle">from stored results</text>
+
+  <rect class="box" x="470" y="290" width="180" height="44" rx="6"/>
+  <text x="560" y="317" text-anchor="middle">default: reject | hold</text>
+
+  <path class="edge" d="M180,212 H215 V122 H250"/>
+  <path class="edge" d="M180,212 H250"/>
+  <path class="edge" d="M180,212 H215 V312 H250"/>
+  <path class="edge" d="M440,122 H470 V170 H500"/>
+  <path class="edge" d="M440,212 H470 V194 H500"/>
+  <path class="edge" d="M440,312 H470"/>
+  <path class="edge" d="M560,290 V214"/>
+  <text class="caption" x="568" y="256">reject</text>
+  <path class="edge-grey" d="M560,334 V380 H120 V234"/>
+  <text class="caption" x="340" y="398" text-anchor="middle">hold: re-opens with a new deadline</text>
+
+  <!-- Outcome (binding task) -->
+  <rect class="layer" x="700" y="30" width="770" height="380"/>
+  <text class="label" x="720" y="58">OUTCOME (BINDING TASK)</text>
+  <text class="caption" x="1450" y="58" text-anchor="end">host must not act before accepted</text>
+
+  <rect class="box" x="730" y="190" width="150" height="44" rx="6"/>
+  <text x="805" y="217" text-anchor="middle">recommended</text>
+
+  <rect class="box" x="915" y="190" width="130" height="44" rx="6"/>
+  <text x="980" y="217" text-anchor="middle">escalated</text>
+
+  <rect class="good" x="1085" y="120" width="130" height="44" rx="6"/>
+  <text x="1150" y="147" text-anchor="middle">accepted</text>
+  <text class="caption" x="1150" y="108" text-anchor="middle">human accepts</text>
+
+  <rect class="bad" x="1085" y="250" width="130" height="44" rx="6"/>
+  <text x="1150" y="277" text-anchor="middle">rejected</text>
+  <text class="caption" x="1150" y="314" text-anchor="middle">human rejects &#183; deadline default</text>
+
+  <rect class="key" x="1255" y="120" width="190" height="44" rx="6"/>
+  <text class="white" x="1350" y="147" text-anchor="middle">host executes</text>
+
+  <rect class="box" x="1255" y="210" width="190" height="44" rx="6"/>
+  <text x="1350" y="237" text-anchor="middle">readback: committed</text>
+
+  <rect class="box" x="1085" y="335" width="360" height="62" rx="6"/>
+  <text x="1265" y="360" text-anchor="middle">readback assertion on every signal</text>
+  <text class="sub" x="1265" y="382" text-anchor="middle">expected_within &#183; duplicate &#183; missing &#183; audit samples</text>
+
+  <path class="edge" d="M880,212 H915"/>
+  <path class="edge" d="M1045,212 H1065 V142 H1085"/>
+  <path class="edge" d="M1045,212 H1065 V272 H1085"/>
+  <path class="edge" d="M1215,142 H1255"/>
+  <path class="edge" d="M1350,164 V210"/>
+  <path class="edge" d="M1350,254 V335"/>
+</svg>

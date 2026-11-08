@@ -1,0 +1,125 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- ARCHITECTURE_DESIGN.md section 3 - System context. Render with render-svg.mjs (see header there). -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 960" width="1400" height="960">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#1f4e79"/>
+    </marker>
+    <marker id="arrow-grey" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#7a7a7a"/>
+    </marker>
+  </defs>
+  <style>
+    text { font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; fill: #1a1a1a; font-size: 15px; }
+    .title { font-weight: 700; font-size: 16px; }
+    .sub { fill: #3a3a3a; font-size: 14px; }
+    .label { fill: #1f4e79; font-weight: 700; font-size: 13px; letter-spacing: 1.5px; }
+    .caption { fill: #555; font-size: 13px; font-style: italic; }
+    .layer { fill: #fbfbfb; stroke: #b5b5b5; stroke-width: 1; }
+    .box { fill: #f2f2f2; stroke: #9a9a9a; stroke-width: 1; }
+    .actor { fill: #ffffff; stroke: #1f4e79; stroke-width: 1.5; }
+    .key { fill: #1f4e79; stroke: #1f4e79; stroke-width: 1; }
+    .white { fill: #ffffff; }
+    .strip { fill: #e8eef5; stroke: #c3cfdc; stroke-width: 1; }
+    .edge { stroke: #1f4e79; stroke-width: 1.5; fill: none; marker-end: url(#arrow); }
+    .edge-grey { stroke: #7a7a7a; stroke-width: 1.5; fill: none; stroke-dasharray: 5 4; marker-end: url(#arrow-grey); }
+    .tag { fill: #1f4e79; font-weight: 700; }
+  </style>
+  <rect width="1400" height="960" fill="#ffffff"/>
+
+  <!-- Actors -->
+  <rect class="actor" x="60" y="30" width="360" height="90" rx="6"/>
+  <text class="title" x="240" y="58" text-anchor="middle">Task owner / Orchestrator</text>
+  <text class="sub" x="240" y="82" text-anchor="middle">register task + DoD &#183; assess &#183;</text>
+  <text class="sub" x="240" y="102" text-anchor="middle">resolve &#183; signal &#183; rank</text>
+
+  <rect class="actor" x="480" y="30" width="360" height="90" rx="6"/>
+  <text class="title" x="660" y="58" text-anchor="middle">Worker agent</text>
+  <text class="sub" x="660" y="82" text-anchor="middle">submit outcome</text>
+  <text class="sub" x="660" y="102" text-anchor="middle">(intake only)</text>
+
+  <rect class="actor" x="900" y="30" width="340" height="90" rx="6"/>
+  <text class="title" x="1070" y="58" text-anchor="middle">Auditor</text>
+  <text class="sub" x="1070" y="82" text-anchor="middle">export &#183; verify</text>
+  <text class="sub" x="1070" y="102" text-anchor="middle">(bundle, no Assay needed)</text>
+
+  <path class="edge" d="M240,120 V160"/>
+  <path class="edge" d="M660,120 V160"/>
+  <path class="edge-grey" d="M1240,75 H1310 V888 H1210"/>
+  <text class="caption" x="1326" y="480" text-anchor="middle" transform="rotate(-90 1326 480)">reads the exported bundle &#183; verifies offline</text>
+
+  <!-- SURFACES -->
+  <rect class="layer" x="60" y="160" width="1180" height="100"/>
+  <text class="label" x="80" y="186">SURFACES</text>
+  <rect class="strip" x="90" y="200" width="360" height="40" rx="4"/>
+  <text x="270" y="225" text-anchor="middle">assay (library) &#183; assay (CLI)  <tspan class="tag">R1</tspan></text>
+  <rect class="strip" x="470" y="200" width="360" height="40" rx="4"/>
+  <text x="650" y="225" text-anchor="middle">assay-mcp &#183; assay-hermes  <tspan class="tag">R2</tspan></text>
+  <rect class="strip" x="850" y="200" width="360" height="40" rx="4"/>
+  <text x="1030" y="225" text-anchor="middle">GitHub Action  <tspan class="tag">R3</tspan></text>
+
+  <path class="edge" d="M650,260 V300"/>
+
+  <!-- CORE -->
+  <rect class="layer" x="60" y="300" width="1180" height="340"/>
+  <text class="label" x="80" y="326">CORE</text>
+
+  <rect class="box" x="90" y="345" width="210" height="100" rx="6"/>
+  <text class="title" x="195" y="375" text-anchor="middle">Contract</text>
+  <text class="sub" x="195" y="399" text-anchor="middle">models &#183; schemas</text>
+  <text class="sub" x="195" y="419" text-anchor="middle">DoD loader</text>
+
+  <rect class="box" x="340" y="345" width="210" height="100" rx="6"/>
+  <text class="title" x="445" y="375" text-anchor="middle">Intake</text>
+  <text class="sub" x="445" y="399" text-anchor="middle">tasks &#183; outcomes</text>
+  <text class="sub" x="445" y="419" text-anchor="middle">evidence</text>
+
+  <rect class="box" x="590" y="345" width="430" height="100" rx="6"/>
+  <text class="title" x="805" y="375" text-anchor="middle">Pipeline</text>
+  <text class="sub" x="805" y="399" text-anchor="middle">G0 integrity &#8594; context &#8594; G1 deterministic</text>
+  <text class="sub" x="805" y="419" text-anchor="middle">&#8594; G2 rubric &#8594; G3 human &#8594; decision</text>
+
+  <rect class="key" x="1060" y="345" width="150" height="100" rx="6"/>
+  <text class="title white" x="1135" y="375" text-anchor="middle">Verdict</text>
+  <text class="sub white" x="1135" y="399" text-anchor="middle">signed record</text>
+  <text class="sub white" x="1135" y="419" text-anchor="middle">+ subject</text>
+
+  <path class="edge" d="M300,395 H340"/>
+  <path class="edge" d="M550,395 H590"/>
+  <path class="edge" d="M1020,395 H1060"/>
+
+  <rect class="box" x="90" y="500" width="250" height="110" rx="6"/>
+  <text class="title" x="215" y="532" text-anchor="middle">Escalations</text>
+  <text class="sub" x="215" y="556" text-anchor="middle">deadlines &#183; defaults</text>
+  <text class="sub" x="215" y="576" text-anchor="middle">binding: never accept by default</text>
+
+  <rect class="box" x="380" y="500" width="370" height="110" rx="6"/>
+  <text class="title" x="565" y="532" text-anchor="middle">Calibration</text>
+  <text class="sub" x="565" y="556" text-anchor="middle">signals &#183; audit sample &#183;</text>
+  <text class="sub" x="565" y="576" text-anchor="middle">attribution &#183; checker metrics</text>
+
+  <rect class="box" x="790" y="500" width="230" height="110" rx="6"/>
+  <text class="title" x="905" y="532" text-anchor="middle">Scorecard</text>
+  <text class="sub" x="905" y="556" text-anchor="middle">rank &#183; windows</text>
+  <text class="sub" x="905" y="576" text-anchor="middle">agent &#215; task type &#215; work type</text>
+
+  <path class="edge" d="M1135,445 V555 H1020"/>
+
+  <path class="edge" d="M650,640 V680"/>
+
+  <!-- PLUGINS -->
+  <rect class="layer" x="60" y="680" width="1180" height="100"/>
+  <text class="label" x="80" y="706">PLUGINS</text>
+  <text class="caption" x="1210" y="706" text-anchor="end">entry points</text>
+  <rect class="strip" x="90" y="720" width="1120" height="40" rx="4"/>
+  <text x="650" y="745" text-anchor="middle">CheckRunner &#183; JudgeProvider &#183; EvidenceResolver &#183; ContextResolver &#183; Extractor &#183; Signer &#183; StateStore</text>
+
+  <path class="edge" d="M650,780 V820"/>
+
+  <!-- STORE -->
+  <rect class="layer" x="60" y="820" width="1180" height="115"/>
+  <text class="label" x="80" y="846">STORE</text>
+  <rect class="strip" x="90" y="860" width="1120" height="60" rx="4"/>
+  <text x="650" y="884" text-anchor="middle">SQLite &#183; append-only hash-chained events (source of truth) &#183; projections</text>
+  <text class="sub" x="650" y="906" text-anchor="middle">Audit: bundle export &#183; offline verifier</text>
+</svg>
