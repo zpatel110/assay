@@ -1,0 +1,27 @@
+{
+  "$id": "https://schemas.assay.dev/assay/v0.1/export-request.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "destination": {
+      "default": "bundle.tar",
+      "title": "Destination",
+      "type": "string"
+    },
+    "since_seq": {
+      "anyOf": [
+        {
+          "minimum": 0,
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Since Seq"
+    }
+  },
+  "title": "ExportRequest",
+  "type": "object"
+}

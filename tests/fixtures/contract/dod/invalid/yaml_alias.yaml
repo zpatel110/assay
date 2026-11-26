@@ -1,0 +1,7 @@
+task: yaml-alias
+task_type: &task_type test
+dod:
+  reason: *task_type
+  criteria:
+    - id: review
+      check: human

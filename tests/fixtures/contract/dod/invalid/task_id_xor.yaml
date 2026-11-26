@@ -1,0 +1,6 @@
+task_type: test
+dod:
+  reason: no task identity source
+  criteria:
+    - id: review
+      check: human

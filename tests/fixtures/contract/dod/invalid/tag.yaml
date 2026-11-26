@@ -1,0 +1,7 @@
+task: yaml-tag
+task_type: test
+dod:
+  reason: !!str tagged
+  criteria:
+    - id: review
+      check: human

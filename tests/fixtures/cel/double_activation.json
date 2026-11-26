@@ -1,0 +1,37 @@
+{
+  "kind": "typed_assertion",
+  "source": "context.limit == 8.5",
+  "evidence_identifiers": [],
+  "context_identifiers": [
+    "limit"
+  ],
+  "environment": {
+    "task": {
+      "task_id": "double-activation",
+      "task_type": "test",
+      "work_type": "delivery",
+      "budget": {},
+      "registered_at": "2026-11-15T08:00:00Z"
+    },
+    "outcome": {
+      "actuals": {},
+      "submitted_at": "2026-11-15T09:00:00Z",
+      "attempt": 1,
+      "worker": {
+        "agent_id": "agent-1"
+      }
+    },
+    "evidence": {},
+    "context": {
+      "limit": {
+        "$decimal": "8.5"
+      }
+    }
+  },
+  "activation_golden": {
+    "context": {
+      "limit": 8.5
+    }
+  },
+  "status": "pass"
+}

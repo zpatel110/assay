@@ -1,0 +1,43 @@
+{
+  "path_leaves": [
+    "store.path",
+    "signing.key_dir",
+    "identity.allowed_signers",
+    "identity.trusted_keys",
+    "dod.trusted_root"
+  ],
+  "invalid_cases": [
+    {
+      "id": "co-located-absolute",
+      "tier": "co-located",
+      "value": "/var/lib/assay/value"
+    },
+    {
+      "id": "co-located-relative-escape",
+      "tier": "co-located",
+      "value": "../outside/value"
+    },
+    {
+      "id": "separated-relative-escape",
+      "tier": "separated",
+      "value": "../outside/value"
+    },
+    {
+      "id": "separated-absolute-escape",
+      "tier": "separated",
+      "value": "/var/lib/assay/../outside/value"
+    }
+  ],
+  "valid_cases": [
+    {
+      "id": "co-located-relative",
+      "tier": "co-located",
+      "value": ".assay/value"
+    },
+    {
+      "id": "separated-absolute",
+      "tier": "separated",
+      "value": "/var/lib/assay/value"
+    }
+  ]
+}

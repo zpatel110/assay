@@ -1,0 +1,46 @@
+{
+  "$defs": {
+    "FrozenMapping_str_Annotated_int__FieldInfo_annotation_NoneType__required_True__metadata__Ge_ge_0_____": {
+      "additionalProperties": {
+        "minimum": 0,
+        "type": "integer"
+      },
+      "type": "object"
+    }
+  },
+  "$id": "https://schemas.assay.dev/assay/v0.1/rebuild-report.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "event_count": {
+      "minimum": 0,
+      "title": "Event Count",
+      "type": "integer"
+    },
+    "head_hash": {
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Head Hash",
+      "type": "string"
+    },
+    "head_seq": {
+      "minimum": 0,
+      "title": "Head Seq",
+      "type": "integer"
+    },
+    "projector_versions": {
+      "$ref": "#/$defs/FrozenMapping_str_Annotated_int__FieldInfo_annotation_NoneType__required_True__metadata__Ge_ge_0_____"
+    },
+    "table_counts": {
+      "$ref": "#/$defs/FrozenMapping_str_Annotated_int__FieldInfo_annotation_NoneType__required_True__metadata__Ge_ge_0_____"
+    }
+  },
+  "required": [
+    "event_count",
+    "head_seq",
+    "head_hash",
+    "table_counts",
+    "projector_versions"
+  ],
+  "title": "RebuildReport",
+  "type": "object"
+}

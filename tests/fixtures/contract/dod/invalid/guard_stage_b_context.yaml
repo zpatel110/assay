@@ -1,0 +1,21 @@
+task: guard-stage-b-context
+task_type: test
+dod:
+  reason: guard requires undeclared evidence
+  evidence:
+    report:
+      source: file:report.json
+      state: computed
+    auxiliary:
+      source: file:auxiliary.json
+      state: computed
+  context:
+    flag:
+      resolver: https
+      url: https://context.example.test/flag?id={auxiliary.id}
+  criteria:
+    - id: check
+      check: deterministic
+      assert: report.ok
+      when: context.flag
+      evidence: [report]

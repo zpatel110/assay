@@ -1,0 +1,105 @@
+{
+  "$defs": {
+    "TaskDocumentSource": {
+      "additionalProperties": false,
+      "properties": {
+        "path": {
+          "title": "Path",
+          "type": "string"
+        },
+        "trusted_ref": {
+          "anyOf": [
+            {
+              "maxLength": 256,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Trusted Ref"
+        }
+      },
+      "required": [
+        "path"
+      ],
+      "title": "TaskDocumentSource",
+      "type": "object"
+    }
+  },
+  "$id": "https://schemas.assay.dev/assay/v0.1/register-task-request.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "document": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Document"
+    },
+    "reassess": {
+      "default": false,
+      "title": "Reassess",
+      "type": "boolean"
+    },
+    "sample_evidence_dir": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Sample Evidence Dir"
+    },
+    "signature_file": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Signature File"
+    },
+    "source": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/TaskDocumentSource"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "task_id": {
+      "anyOf": [
+        {
+          "maxLength": 256,
+          "minLength": 1,
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Task Id"
+    }
+  },
+  "title": "RegisterTaskRequest",
+  "type": "object"
+}

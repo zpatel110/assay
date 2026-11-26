@@ -1,0 +1,128 @@
+[
+  {
+    "token": "",
+    "sources": [
+      "call",
+      "cli_flag"
+    ],
+    "code": "invalid_actor",
+    "reason": "empty"
+  },
+  {
+    "token": "   ",
+    "sources": [
+      "call",
+      "cli_flag"
+    ],
+    "code": "invalid_actor",
+    "reason": "empty"
+  },
+  {
+    "token": "worker",
+    "sources": [
+      "call",
+      "cli_flag"
+    ],
+    "code": "invalid_actor",
+    "reason": "missing_separator"
+  },
+  {
+    "token": "worker:a:b",
+    "sources": [
+      "call",
+      "cli_flag"
+    ],
+    "code": "invalid_actor",
+    "reason": "extra_separator"
+  },
+  {
+    "token": "Worker:a",
+    "sources": [
+      "call",
+      "cli_flag"
+    ],
+    "code": "invalid_actor",
+    "reason": "unknown_kind"
+  },
+  {
+    "token": "worker :a",
+    "sources": [
+      "call",
+      "cli_flag"
+    ],
+    "code": "invalid_actor",
+    "reason": "unknown_kind"
+  },
+  {
+    "token": "robot:a",
+    "sources": [
+      "call",
+      "cli_flag"
+    ],
+    "code": "invalid_actor",
+    "reason": "unknown_kind"
+  },
+  {
+    "token": "ASSAY:x",
+    "sources": [
+      "call",
+      "cli_flag"
+    ],
+    "code": "invalid_actor",
+    "reason": "unknown_kind"
+  },
+  {
+    "token": "worker:",
+    "sources": [
+      "call",
+      "cli_flag"
+    ],
+    "code": "invalid_actor",
+    "reason": "id_empty"
+  },
+  {
+    "token": "worker: a",
+    "sources": [
+      "call",
+      "cli_flag"
+    ],
+    "code": "invalid_actor",
+    "reason": "id_whitespace"
+  },
+  {
+    "token": "worker: a",
+    "sources": [
+      "call",
+      "cli_flag"
+    ],
+    "code": "invalid_actor",
+    "reason": "id_whitespace"
+  },
+  {
+    "token": "worker:xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+    "sources": [
+      "call",
+      "cli_flag"
+    ],
+    "code": "invalid_actor",
+    "reason": "id_too_long"
+  },
+  {
+    "token": "worker:a\u0007",
+    "sources": [
+      "call",
+      "cli_flag"
+    ],
+    "code": "invalid_actor",
+    "reason": "id_control_character"
+  },
+  {
+    "token": "assay:sweeper",
+    "sources": [
+      "call",
+      "cli_flag"
+    ],
+    "code": "actor_reserved",
+    "reason": null
+  }
+]

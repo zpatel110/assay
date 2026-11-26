@@ -1,0 +1,14 @@
+{
+  "$id": "https://schemas.assay.dev/assay/v0.1/schema-export-request.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "destination": {
+      "default": "schemas",
+      "title": "Destination",
+      "type": "string"
+    }
+  },
+  "title": "SchemaExportRequest",
+  "type": "object"
+}

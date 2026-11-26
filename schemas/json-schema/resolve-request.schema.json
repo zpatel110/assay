@@ -1,0 +1,43 @@
+{
+  "$id": "https://schemas.assay.dev/assay/v0.1/resolve-request.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "decision": {
+      "enum": [
+        "accept",
+        "reject"
+      ],
+      "title": "Decision",
+      "type": "string"
+    },
+    "escalation_id": {
+      "pattern": "^[0-7][0-9A-HJKMNP-TV-Z]{25}$",
+      "title": "Escalation Id",
+      "type": "string"
+    },
+    "reason": {
+      "title": "Reason",
+      "type": "string"
+    },
+    "signature_file": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Signature File"
+    }
+  },
+  "required": [
+    "escalation_id",
+    "decision",
+    "reason"
+  ],
+  "title": "ResolveRequest",
+  "type": "object"
+}

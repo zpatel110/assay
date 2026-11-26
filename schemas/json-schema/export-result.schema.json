@@ -1,0 +1,46 @@
+{
+  "$id": "https://schemas.assay.dev/assay/v0.1/export-result.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "entry_count": {
+      "minimum": 1,
+      "title": "Entry Count",
+      "type": "integer"
+    },
+    "first_seq": {
+      "minimum": 1,
+      "title": "First Seq",
+      "type": "integer"
+    },
+    "head": {
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Head",
+      "type": "string"
+    },
+    "last_seq": {
+      "minimum": 1,
+      "title": "Last Seq",
+      "type": "integer"
+    },
+    "path": {
+      "title": "Path",
+      "type": "string"
+    },
+    "sha256": {
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Sha256",
+      "type": "string"
+    }
+  },
+  "required": [
+    "path",
+    "first_seq",
+    "last_seq",
+    "head",
+    "sha256",
+    "entry_count"
+  ],
+  "title": "ExportResult",
+  "type": "object"
+}

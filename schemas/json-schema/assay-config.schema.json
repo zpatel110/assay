@@ -1,0 +1,819 @@
+{
+  "$defs": {
+    "AssessmentConfig": {
+      "additionalProperties": false,
+      "properties": {
+        "escalate_after": {
+          "default": 3,
+          "minimum": 1,
+          "title": "Escalate After",
+          "type": "integer"
+        },
+        "max_retries": {
+          "default": 2,
+          "minimum": 0,
+          "title": "Max Retries",
+          "type": "integer"
+        }
+      },
+      "title": "AssessmentConfig",
+      "type": "object"
+    },
+    "AuditConfig": {
+      "additionalProperties": false,
+      "properties": {
+        "flagged_rate": {
+          "default": 5000,
+          "maximum": 10000,
+          "minimum": 0,
+          "title": "Flagged Rate",
+          "type": "integer"
+        },
+        "floor_per_window": {
+          "default": 1,
+          "minimum": 0,
+          "title": "Floor Per Window",
+          "type": "integer"
+        },
+        "new_agent_first_n": {
+          "default": 3,
+          "minimum": 0,
+          "title": "New Agent First N",
+          "type": "integer"
+        },
+        "sample_rate": {
+          "default": 500,
+          "maximum": 10000,
+          "minimum": 0,
+          "title": "Sample Rate",
+          "type": "integer"
+        },
+        "window_days": {
+          "default": 30,
+          "minimum": 1,
+          "title": "Window Days",
+          "type": "integer"
+        }
+      },
+      "title": "AuditConfig",
+      "type": "object"
+    },
+    "BudgetConfig": {
+      "additionalProperties": false,
+      "properties": {
+        "cost": {
+          "anyOf": [
+            {
+              "maxLength": 256,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Cost"
+        },
+        "on_breach": {
+          "default": "escalate",
+          "enum": [
+            "escalate",
+            "record"
+          ],
+          "title": "On Breach",
+          "type": "string"
+        },
+        "tokens": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Tokens"
+        },
+        "wallclock_minutes": {
+          "anyOf": [
+            {
+              "maxLength": 256,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Wallclock Minutes"
+        }
+      },
+      "title": "BudgetConfig",
+      "type": "object"
+    },
+    "CalibrationConfig": {
+      "additionalProperties": false,
+      "properties": {
+        "signal_window": {
+          "default": "30d",
+          "pattern": "^[1-9][0-9]*(?:ms|s|m|h|d)$",
+          "title": "Signal Window",
+          "type": "string"
+        }
+      },
+      "title": "CalibrationConfig",
+      "type": "object"
+    },
+    "DodConfig": {
+      "additionalProperties": false,
+      "properties": {
+        "trusted_ref": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Trusted Ref"
+        },
+        "trusted_root": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Trusted Root"
+        }
+      },
+      "title": "DodConfig",
+      "type": "object"
+    },
+    "EscalationConfig": {
+      "additionalProperties": false,
+      "properties": {
+        "deadline": {
+          "default": "72h",
+          "pattern": "^[1-9][0-9]*(?:ms|s|m|h|d)$",
+          "title": "Deadline",
+          "type": "string"
+        },
+        "default": {
+          "default": "reject",
+          "enum": [
+            "reject",
+            "hold"
+          ],
+          "title": "Default",
+          "type": "string"
+        }
+      },
+      "title": "EscalationConfig",
+      "type": "object"
+    },
+    "EvidenceConfig": {
+      "additionalProperties": false,
+      "properties": {
+        "max_extract_bytes": {
+          "default": 10485760,
+          "minimum": 1,
+          "title": "Max Extract Bytes",
+          "type": "integer"
+        },
+        "max_snapshot_bytes": {
+          "default": 1048576,
+          "minimum": 1,
+          "title": "Max Snapshot Bytes",
+          "type": "integer"
+        },
+        "time_tolerance": {
+          "default": "5m",
+          "pattern": "^[1-9][0-9]*(?:ms|s|m|h|d)$",
+          "title": "Time Tolerance",
+          "type": "string"
+        },
+        "undeclared": {
+          "default": "accept",
+          "enum": [
+            "accept",
+            "reject"
+          ],
+          "title": "Undeclared",
+          "type": "string"
+        }
+      },
+      "title": "EvidenceConfig",
+      "type": "object"
+    },
+    "FollowupConfig": {
+      "additionalProperties": false,
+      "properties": {
+        "allowed": {
+          "default": false,
+          "title": "Allowed",
+          "type": "boolean"
+        },
+        "require_signoff": {
+          "default": false,
+          "title": "Require Signoff",
+          "type": "boolean"
+        }
+      },
+      "title": "FollowupConfig",
+      "type": "object"
+    },
+    "FrozenMapping_str_Annotated_str__StringConstraints__FieldInfo_annotation_NoneType__required_True__json_schema_extra___not_____anyOf____const_____pattern_______BeforeValidator__": {
+      "additionalProperties": {
+        "not": {
+          "anyOf": [
+            {
+              "const": "ASSAY_SIGNING_KEY"
+            },
+            {
+              "pattern": "^ASSAY_MCP_TOKEN_"
+            }
+          ]
+        },
+        "pattern": "^[A-Z_][A-Z0-9_]*$",
+        "type": "string"
+      },
+      "type": "object"
+    },
+    "HttpsResolverConfig": {
+      "additionalProperties": false,
+      "properties": {
+        "allow_hosts": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Allow Hosts",
+          "type": "array"
+        }
+      },
+      "title": "HttpsResolverConfig",
+      "type": "object"
+    },
+    "IdentityConfig": {
+      "additionalProperties": false,
+      "properties": {
+        "allowed_signers": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Allowed Signers"
+        },
+        "require_signature": {
+          "default": [],
+          "items": {
+            "enum": [
+              "resolve",
+              "audit.review",
+              "task.register",
+              "task.cancel"
+            ],
+            "type": "string"
+          },
+          "title": "Require Signature",
+          "type": "array"
+        },
+        "trusted_keys": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Trusted Keys"
+        }
+      },
+      "title": "IdentityConfig",
+      "type": "object"
+    },
+    "IndependenceConfig": {
+      "additionalProperties": false,
+      "properties": {
+        "process": {
+          "default": "strict",
+          "enum": [
+            "strict",
+            "off"
+          ],
+          "title": "Process",
+          "type": "string"
+        }
+      },
+      "title": "IndependenceConfig",
+      "type": "object"
+    },
+    "JudgeConfig": {
+      "additionalProperties": false,
+      "properties": {
+        "base_url": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Base Url"
+        },
+        "distinct_model": {
+          "default": "warn",
+          "enum": [
+            "warn",
+            "strict"
+          ],
+          "title": "Distinct Model",
+          "type": "string"
+        },
+        "max_evidence_tokens": {
+          "default": 32000,
+          "minimum": 1,
+          "title": "Max Evidence Tokens",
+          "type": "integer"
+        },
+        "min_confidence": {
+          "default": 6000,
+          "maximum": 10000,
+          "minimum": 0,
+          "title": "Min Confidence",
+          "type": "integer"
+        },
+        "model": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Model"
+        },
+        "on_injection": {
+          "default": "open",
+          "enum": [
+            "open",
+            "fail",
+            "record"
+          ],
+          "title": "On Injection",
+          "type": "string"
+        },
+        "on_low_confidence": {
+          "default": "record",
+          "enum": [
+            "record",
+            "escalate"
+          ],
+          "title": "On Low Confidence",
+          "type": "string"
+        },
+        "provider": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Provider"
+        },
+        "token_budget": {
+          "default": 250000,
+          "minimum": 1,
+          "title": "Token Budget",
+          "type": "integer"
+        },
+        "variants": {
+          "default": 2,
+          "minimum": 1,
+          "title": "Variants",
+          "type": "integer"
+        }
+      },
+      "title": "JudgeConfig",
+      "type": "object"
+    },
+    "McpConfig": {
+      "additionalProperties": false,
+      "properties": {
+        "http": {
+          "$ref": "#/$defs/McpHttpConfig"
+        },
+        "transport": {
+          "default": "stdio",
+          "enum": [
+            "stdio",
+            "streamable-http"
+          ],
+          "title": "Transport",
+          "type": "string"
+        }
+      },
+      "title": "McpConfig",
+      "type": "object"
+    },
+    "McpHttpConfig": {
+      "additionalProperties": false,
+      "properties": {
+        "bind": {
+          "default": "127.0.0.1",
+          "title": "Bind",
+          "type": "string"
+        }
+      },
+      "title": "McpHttpConfig",
+      "type": "object"
+    },
+    "PolicyConfig": {
+      "additionalProperties": false,
+      "properties": {
+        "max_rework": {
+          "default": 2,
+          "minimum": 0,
+          "title": "Max Rework",
+          "type": "integer"
+        },
+        "min_n": {
+          "default": 5,
+          "minimum": 1,
+          "title": "Min N",
+          "type": "integer"
+        }
+      },
+      "title": "PolicyConfig",
+      "type": "object"
+    },
+    "ProvenanceConfig": {
+      "additionalProperties": false,
+      "properties": {
+        "max_bytes": {
+          "default": 8388608,
+          "minimum": 1,
+          "title": "Max Bytes",
+          "type": "integer"
+        },
+        "mode": {
+          "default": "optional",
+          "enum": [
+            "optional",
+            "required",
+            "retained"
+          ],
+          "title": "Mode",
+          "type": "string"
+        }
+      },
+      "title": "ProvenanceConfig",
+      "type": "object"
+    },
+    "ReadbackConfig": {
+      "additionalProperties": false,
+      "properties": {
+        "expected_within": {
+          "default": "24h",
+          "pattern": "^[1-9][0-9]*(?:ms|s|m|h|d)$",
+          "title": "Expected Within",
+          "type": "string"
+        }
+      },
+      "title": "ReadbackConfig",
+      "type": "object"
+    },
+    "RedactionConfig": {
+      "additionalProperties": false,
+      "properties": {
+        "patterns": {
+          "default": [
+            "(?i)\\bBearer[ \\t]+[A-Za-z0-9._~+/=-]{16,}\\b",
+            "\\bAKIA[0-9A-Z]{16}\\b",
+            "(?i)\\b(?:api[_-]?key|secret|token)[ \\t]*[:=][ \\t]*['\\\"]?[A-Za-z0-9._~+/=-]{16,}",
+            "-----BEGIN (?:RSA |EC |OPENSSH |)PRIVATE KEY-----[\\s\\S]*?-----END (?:RSA |EC |OPENSSH |)PRIVATE KEY-----"
+          ],
+          "items": {
+            "type": "string"
+          },
+          "title": "Patterns",
+          "type": "array"
+        }
+      },
+      "title": "RedactionConfig",
+      "type": "object"
+    },
+    "ResolverConfig": {
+      "additionalProperties": false,
+      "properties": {
+        "credentials": {
+          "$ref": "#/$defs/FrozenMapping_str_Annotated_str__StringConstraints__FieldInfo_annotation_NoneType__required_True__json_schema_extra___not_____anyOf____const_____pattern_______BeforeValidator__"
+        },
+        "https": {
+          "$ref": "#/$defs/HttpsResolverConfig"
+        }
+      },
+      "title": "ResolverConfig",
+      "type": "object"
+    },
+    "RubricConfig": {
+      "additionalProperties": false,
+      "properties": {
+        "always_run": {
+          "default": false,
+          "title": "Always Run",
+          "type": "boolean"
+        }
+      },
+      "title": "RubricConfig",
+      "type": "object"
+    },
+    "SandboxConfig": {
+      "additionalProperties": false,
+      "properties": {
+        "allow_unisolated": {
+          "default": false,
+          "title": "Allow Unisolated",
+          "type": "boolean"
+        },
+        "memory_mb": {
+          "default": 512,
+          "minimum": 1,
+          "title": "Memory Mb",
+          "type": "integer"
+        },
+        "runner": {
+          "default": "subprocess",
+          "enum": [
+            "subprocess",
+            "container"
+          ],
+          "title": "Runner",
+          "type": "string"
+        },
+        "timeout": {
+          "default": "60s",
+          "pattern": "^[1-9][0-9]*(?:ms|s|m|h|d)$",
+          "title": "Timeout",
+          "type": "string"
+        }
+      },
+      "title": "SandboxConfig",
+      "type": "object"
+    },
+    "ScorecardConfig": {
+      "additionalProperties": false,
+      "properties": {
+        "count_deadline_defaults": {
+          "default": false,
+          "title": "Count Deadline Defaults",
+          "type": "boolean"
+        },
+        "weights": {
+          "$ref": "#/$defs/ScorecardWeights"
+        }
+      },
+      "title": "ScorecardConfig",
+      "type": "object"
+    },
+    "ScorecardWeights": {
+      "additionalProperties": false,
+      "properties": {
+        "cost_ratio": {
+          "default": "1",
+          "maxLength": 256,
+          "title": "Cost Ratio",
+          "type": "string"
+        },
+        "first_pass_acceptance": {
+          "default": "1",
+          "maxLength": 256,
+          "title": "First Pass Acceptance",
+          "type": "string"
+        },
+        "latency_ratio": {
+          "default": "1",
+          "maxLength": 256,
+          "title": "Latency Ratio",
+          "type": "string"
+        },
+        "post_acceptance_failure": {
+          "default": "1",
+          "maxLength": 256,
+          "title": "Post Acceptance Failure",
+          "type": "string"
+        },
+        "protocol_adherence": {
+          "default": "1",
+          "maxLength": 256,
+          "title": "Protocol Adherence",
+          "type": "string"
+        },
+        "rubric_score": {
+          "default": "1",
+          "maxLength": 256,
+          "title": "Rubric Score",
+          "type": "string"
+        }
+      },
+      "title": "ScorecardWeights",
+      "type": "object"
+    },
+    "SigningConfig": {
+      "additionalProperties": false,
+      "properties": {
+        "backend": {
+          "default": "file",
+          "enum": [
+            "file",
+            "keyring",
+            "ci-secret"
+          ],
+          "title": "Backend",
+          "type": "string"
+        },
+        "key_dir": {
+          "default": ".assay/keys",
+          "title": "Key Dir",
+          "type": "string"
+        }
+      },
+      "title": "SigningConfig",
+      "type": "object"
+    },
+    "StoreConfig": {
+      "additionalProperties": false,
+      "properties": {
+        "busy_timeout": {
+          "default": "5s",
+          "pattern": "^[1-9][0-9]*(?:ms|s|m|h|d)$",
+          "title": "Busy Timeout",
+          "type": "string"
+        },
+        "inline_max_bytes": {
+          "default": 1048576,
+          "minimum": 0,
+          "title": "Inline Max Bytes",
+          "type": "integer"
+        },
+        "path": {
+          "default": ".assay/assay.db",
+          "title": "Path",
+          "type": "string"
+        }
+      },
+      "title": "StoreConfig",
+      "type": "object"
+    },
+    "TelemetryConfig": {
+      "additionalProperties": false,
+      "properties": {
+        "otel": {
+          "default": false,
+          "title": "Otel",
+          "type": "boolean"
+        }
+      },
+      "title": "TelemetryConfig",
+      "type": "object"
+    },
+    "WorkspaceConfig": {
+      "additionalProperties": false,
+      "properties": {
+        "mode": {
+          "default": "persistent",
+          "enum": [
+            "persistent",
+            "ephemeral"
+          ],
+          "title": "Mode",
+          "type": "string"
+        },
+        "trust_tier": {
+          "default": "co-located",
+          "enum": [
+            "co-located",
+            "separated"
+          ],
+          "title": "Trust Tier",
+          "type": "string"
+        }
+      },
+      "title": "WorkspaceConfig",
+      "type": "object"
+    }
+  },
+  "$id": "https://schemas.assay.dev/assay/v0.1/assay-config.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "actor": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Actor"
+    },
+    "assessment": {
+      "$ref": "#/$defs/AssessmentConfig"
+    },
+    "audit": {
+      "$ref": "#/$defs/AuditConfig"
+    },
+    "budget": {
+      "$ref": "#/$defs/BudgetConfig"
+    },
+    "calibration": {
+      "$ref": "#/$defs/CalibrationConfig"
+    },
+    "dod": {
+      "$ref": "#/$defs/DodConfig"
+    },
+    "escalation": {
+      "$ref": "#/$defs/EscalationConfig"
+    },
+    "evidence": {
+      "$ref": "#/$defs/EvidenceConfig"
+    },
+    "followup": {
+      "$ref": "#/$defs/FollowupConfig"
+    },
+    "identity": {
+      "$ref": "#/$defs/IdentityConfig"
+    },
+    "independence": {
+      "$ref": "#/$defs/IndependenceConfig"
+    },
+    "judge": {
+      "$ref": "#/$defs/JudgeConfig"
+    },
+    "mcp": {
+      "$ref": "#/$defs/McpConfig"
+    },
+    "policy": {
+      "$ref": "#/$defs/PolicyConfig"
+    },
+    "provenance": {
+      "$ref": "#/$defs/ProvenanceConfig"
+    },
+    "readback": {
+      "$ref": "#/$defs/ReadbackConfig"
+    },
+    "redaction": {
+      "$ref": "#/$defs/RedactionConfig"
+    },
+    "resolvers": {
+      "$ref": "#/$defs/ResolverConfig"
+    },
+    "rubric": {
+      "$ref": "#/$defs/RubricConfig"
+    },
+    "sandbox": {
+      "$ref": "#/$defs/SandboxConfig"
+    },
+    "scorecard": {
+      "$ref": "#/$defs/ScorecardConfig"
+    },
+    "signing": {
+      "$ref": "#/$defs/SigningConfig"
+    },
+    "store": {
+      "$ref": "#/$defs/StoreConfig"
+    },
+    "telemetry": {
+      "$ref": "#/$defs/TelemetryConfig"
+    },
+    "workspace": {
+      "$ref": "#/$defs/WorkspaceConfig"
+    }
+  },
+  "title": "AssayConfig",
+  "type": "object"
+}

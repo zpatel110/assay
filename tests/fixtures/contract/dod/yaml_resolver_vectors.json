@@ -1,0 +1,203 @@
+{
+  "vectors": [
+    {
+      "id": "implicit-timestamp",
+      "scalar": "2026-01-01",
+      "expected_type": "implicit_timestamp"
+    },
+    {
+      "id": "yaml-boolean-y-lower",
+      "scalar": "y",
+      "expected_type": "value_error"
+    },
+    {
+      "id": "yaml-boolean-y-upper",
+      "scalar": "Y",
+      "expected_type": "value_error"
+    },
+    {
+      "id": "yaml-boolean-n-lower",
+      "scalar": "n",
+      "expected_type": "value_error"
+    },
+    {
+      "id": "yaml-boolean-n-upper",
+      "scalar": "N",
+      "expected_type": "value_error"
+    },
+    {
+      "id": "yaml-boolean-yes",
+      "scalar": "yes",
+      "expected_type": "value_error"
+    },
+    {
+      "id": "yaml-boolean-on",
+      "scalar": "on",
+      "expected_type": "value_error"
+    },
+    {
+      "id": "yaml-boolean-true-title",
+      "scalar": "True",
+      "expected_type": "value_error"
+    },
+    {
+      "id": "yaml-boolean-off",
+      "scalar": "off",
+      "expected_type": "value_error"
+    },
+    {
+      "id": "yaml-null",
+      "scalar": "Null",
+      "expected_type": "value_error"
+    },
+    {
+      "id": "empty-value",
+      "scalar": "",
+      "expected_type": "value_error"
+    },
+    {
+      "id": "yaml-value",
+      "scalar": "=",
+      "expected_type": "value_error"
+    },
+    {
+      "id": "yaml-merge",
+      "document": "task: yaml-resolver\ntask_type: test\ndod:\n  <<: ignored\n  reason: merge key\n  criteria:\n    - id: review\n      check: human\n",
+      "expected_pointer": "/document/dod",
+      "expected_type": "yaml_merge_key"
+    },
+    {
+      "id": "sexagesimal",
+      "scalar": "1:30",
+      "expected_type": "sexagesimal"
+    },
+    {
+      "id": "leading-zero-octal",
+      "scalar": "010",
+      "expected_type": "non_decimal_integer"
+    },
+    {
+      "id": "hexadecimal",
+      "scalar": "0x1F",
+      "expected_type": "non_decimal_integer"
+    },
+    {
+      "id": "binary",
+      "scalar": "0b101",
+      "expected_type": "non_decimal_integer"
+    },
+    {
+      "id": "negative-hexadecimal",
+      "scalar": "-0x1F",
+      "expected_type": "non_decimal_integer"
+    },
+    {
+      "id": "nan",
+      "scalar": ".nan",
+      "expected_type": "float"
+    },
+    {
+      "id": "positive-infinity",
+      "scalar": ".inf",
+      "expected_type": "float"
+    },
+    {
+      "id": "scientific-notation",
+      "scalar": "1e3",
+      "expected_type": "float"
+    },
+    {
+      "id": "leading-dot",
+      "scalar": ".5",
+      "expected_type": "float"
+    },
+    {
+      "id": "leading-dot-underscored",
+      "scalar": ".5_0",
+      "expected_type": "float"
+    },
+    {
+      "id": "negative-leading-dot-underscored",
+      "scalar": "-.5_0",
+      "expected_type": "float"
+    },
+    {
+      "id": "explicit-positive",
+      "scalar": "+1.0",
+      "expected_type": "float"
+    },
+    {
+      "id": "trailing-dot",
+      "scalar": "1.",
+      "expected_type": "float"
+    },
+    {
+      "id": "implicit-timestamp-single-digit-date",
+      "scalar": "2026-1-1 10:00:00",
+      "expected_type": "implicit_timestamp"
+    },
+    {
+      "id": "underscored-integer-part",
+      "scalar": "1_000.5",
+      "expected_type": "float"
+    },
+    {
+      "id": "underscored-short-integer-part",
+      "scalar": "1_0.5",
+      "expected_type": "float"
+    },
+    {
+      "id": "underscored-fractional-part",
+      "scalar": "1.0_0",
+      "expected_type": "float"
+    },
+    {
+      "id": "explicit-positive-integer",
+      "scalar": "+1",
+      "expected_type": "non_decimal_integer"
+    },
+    {
+      "id": "erratum-multiple-dots",
+      "scalar": "1.2.3",
+      "expected_value": "1.2.3"
+    },
+    {
+      "id": "erratum-dot",
+      "scalar": ".",
+      "expected_value": "."
+    },
+    {
+      "id": "erratum-negative-dot",
+      "scalar": "-.",
+      "expected_value": "-."
+    },
+    {
+      "id": "erratum-positive-dot",
+      "scalar": "+.",
+      "expected_value": "+."
+    },
+    {
+      "id": "erratum-double-trailing-dot",
+      "scalar": "1..",
+      "expected_value": "1.."
+    },
+    {
+      "id": "nested-empty-audit-value",
+      "document": "task: yaml-resolver\ntask_type: test\ndod:\n  reason: nested empty value\n  evidence:\n    audit:\n  criteria:\n    - id: review\n      check: human\n",
+      "expected_pointer": "/document/dod/evidence/audit",
+      "expected_type": "value_error"
+    },
+    {
+      "id": "tilde-explicit-policy-null",
+      "document": "task: yaml-resolver\ntask_type: test\naudit: ~\ndod:\n  reason: explicit null\n  criteria:\n    - id: review\n      check: human\n",
+      "expected_pointer": "/document",
+      "expected_type": "explicit_policy_null"
+    },
+    {
+      "id": "empty-explicit-policy-null",
+      "document": "task: yaml-resolver\ntask_type: test\naudit:\ndod:\n  reason: explicit null\n  criteria:\n    - id: review\n      check: human\n",
+      "expected_pointer": "/document",
+      "expected_type": "explicit_policy_null"
+    }
+  ]
+}

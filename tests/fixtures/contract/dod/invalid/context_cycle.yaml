@@ -1,0 +1,14 @@
+task: context-cycle
+task_type: test
+dod:
+  reason: cyclic context
+  context:
+    first:
+      resolver: https
+      url: https://context.example.test/first?value={context.second}
+    second:
+      resolver: https
+      url: https://context.example.test/second?value={context.first}
+  criteria:
+    - id: review
+      check: human

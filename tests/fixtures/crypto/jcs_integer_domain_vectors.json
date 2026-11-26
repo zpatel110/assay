@@ -1,0 +1,45 @@
+{
+  "valid": [
+    {
+      "id": "positive-boundary",
+      "value": 9007199254740991
+    },
+    {
+      "id": "negative-boundary-nested",
+      "value": {
+        "items": [
+          -9007199254740991
+        ]
+      }
+    },
+    {
+      "id": "booleans-are-not-integers",
+      "value": {
+        "false": false,
+        "true": true
+      }
+    }
+  ],
+  "invalid": [
+    {
+      "id": "positive-outside-domain",
+      "value": 9007199254740992
+    },
+    {
+      "id": "negative-outside-domain-nested",
+      "value": {
+        "items": [
+          -9007199254740992
+        ]
+      }
+    },
+    {
+      "id": "nested-float",
+      "value": {
+        "items": [
+          1.5
+        ]
+      }
+    }
+  ]
+}

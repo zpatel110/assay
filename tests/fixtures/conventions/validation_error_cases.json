@@ -1,0 +1,249 @@
+[
+  {
+    "name": "missing_field",
+    "model": "ProbeInputRequest",
+    "input": {
+      "note": "x"
+    },
+    "expect_field": "/outcome",
+    "expect_errors": [
+      {
+        "pointer": "/outcome",
+        "type": "missing"
+      }
+    ],
+    "expect_error_count": 1
+  },
+  {
+    "name": "nested_list_item",
+    "model": "ProbeInputRequest",
+    "input": {
+      "outcome": "ok",
+      "items": [
+        {
+          "ref": "a"
+        },
+        {
+          "ref": 5
+        }
+      ]
+    },
+    "expect_field": "/items/1/ref",
+    "expect_errors": [
+      {
+        "pointer": "/items/1/ref",
+        "type": "string_type"
+      }
+    ],
+    "expect_error_count": 1
+  },
+  {
+    "name": "model_level_validator",
+    "model": "ProbeInputRequest",
+    "input": {
+      "outcome": "ok",
+      "items": [
+        {
+          "ref": "a"
+        },
+        {
+          "ref": "a"
+        }
+      ]
+    },
+    "expect_field": "",
+    "expect_errors": [
+      {
+        "pointer": "",
+        "type": "value_error"
+      }
+    ],
+    "expect_error_count": 1
+  },
+  {
+    "name": "sentinel_mapping_key",
+    "model": "ProbeInputRequest",
+    "input": {
+      "outcome": "ok",
+      "labels": {
+        "__SENTINEL__": "not-an-int"
+      }
+    },
+    "expect_field": "/labels/*",
+    "expect_errors": [
+      {
+        "pointer": "/labels/*",
+        "type": "int_parsing"
+      }
+    ],
+    "expect_error_count": 1
+  },
+  {
+    "name": "twenty_five_errors",
+    "model": "ProbeInputRequest",
+    "input": {
+      "outcome": "ok",
+      "items": [
+        {
+          "ref": 0
+        },
+        {
+          "ref": 1
+        },
+        {
+          "ref": 2
+        },
+        {
+          "ref": 3
+        },
+        {
+          "ref": 4
+        },
+        {
+          "ref": 5
+        },
+        {
+          "ref": 6
+        },
+        {
+          "ref": 7
+        },
+        {
+          "ref": 8
+        },
+        {
+          "ref": 9
+        },
+        {
+          "ref": 10
+        },
+        {
+          "ref": 11
+        },
+        {
+          "ref": 12
+        },
+        {
+          "ref": 13
+        },
+        {
+          "ref": 14
+        },
+        {
+          "ref": 15
+        },
+        {
+          "ref": 16
+        },
+        {
+          "ref": 17
+        },
+        {
+          "ref": 18
+        },
+        {
+          "ref": 19
+        },
+        {
+          "ref": 20
+        },
+        {
+          "ref": 21
+        },
+        {
+          "ref": 22
+        },
+        {
+          "ref": 23
+        },
+        {
+          "ref": 24
+        }
+      ]
+    },
+    "expect_field": "/items/0/ref",
+    "expect_errors": [
+      {
+        "pointer": "/items/0/ref",
+        "type": "string_type"
+      },
+      {
+        "pointer": "/items/1/ref",
+        "type": "string_type"
+      },
+      {
+        "pointer": "/items/2/ref",
+        "type": "string_type"
+      },
+      {
+        "pointer": "/items/3/ref",
+        "type": "string_type"
+      },
+      {
+        "pointer": "/items/4/ref",
+        "type": "string_type"
+      },
+      {
+        "pointer": "/items/5/ref",
+        "type": "string_type"
+      },
+      {
+        "pointer": "/items/6/ref",
+        "type": "string_type"
+      },
+      {
+        "pointer": "/items/7/ref",
+        "type": "string_type"
+      },
+      {
+        "pointer": "/items/8/ref",
+        "type": "string_type"
+      },
+      {
+        "pointer": "/items/9/ref",
+        "type": "string_type"
+      },
+      {
+        "pointer": "/items/10/ref",
+        "type": "string_type"
+      },
+      {
+        "pointer": "/items/11/ref",
+        "type": "string_type"
+      },
+      {
+        "pointer": "/items/12/ref",
+        "type": "string_type"
+      },
+      {
+        "pointer": "/items/13/ref",
+        "type": "string_type"
+      },
+      {
+        "pointer": "/items/14/ref",
+        "type": "string_type"
+      },
+      {
+        "pointer": "/items/15/ref",
+        "type": "string_type"
+      },
+      {
+        "pointer": "/items/16/ref",
+        "type": "string_type"
+      },
+      {
+        "pointer": "/items/17/ref",
+        "type": "string_type"
+      },
+      {
+        "pointer": "/items/18/ref",
+        "type": "string_type"
+      },
+      {
+        "pointer": "/items/19/ref",
+        "type": "string_type"
+      }
+    ],
+    "expect_error_count": 25
+  }
+]

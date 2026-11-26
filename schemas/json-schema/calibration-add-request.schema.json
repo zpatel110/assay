@@ -1,0 +1,44 @@
+{
+  "$defs": {
+    "FrozenMapping_str_Annotated_int__FieldInfo_annotation_NoneType__required_True__metadata__Ge_ge_0___Le_le_4_____": {
+      "additionalProperties": {
+        "maximum": 4,
+        "minimum": 0,
+        "type": "integer"
+      },
+      "type": "object"
+    }
+  },
+  "$id": "https://schemas.assay.dev/assay/v0.1/calibration-add-request.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "clause_grades": {
+      "$ref": "#/$defs/FrozenMapping_str_Annotated_int__FieldInfo_annotation_NoneType__required_True__metadata__Ge_ge_0___Le_le_4_____"
+    },
+    "evidence_hashes": {
+      "items": {
+        "pattern": "^[0-9a-f]{64}$",
+        "type": "string"
+      },
+      "title": "Evidence Hashes",
+      "type": "array"
+    },
+    "rationale": {
+      "title": "Rationale",
+      "type": "string"
+    },
+    "rubric_id": {
+      "title": "Rubric Id",
+      "type": "string"
+    }
+  },
+  "required": [
+    "rubric_id",
+    "evidence_hashes",
+    "clause_grades",
+    "rationale"
+  ],
+  "title": "CalibrationAddRequest",
+  "type": "object"
+}

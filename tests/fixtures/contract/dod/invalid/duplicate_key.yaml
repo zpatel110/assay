@@ -1,0 +1,8 @@
+task: duplicate-key
+task_type: test
+dod:
+  reason: first
+  reason: second
+  criteria:
+    - id: review
+      check: human

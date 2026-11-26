@@ -1,0 +1,80 @@
+{
+  "vectors": [
+    {
+      "id": "whole_seconds",
+      "source": "text",
+      "value": "2026-11-15T08:10:20Z",
+      "valid": true,
+      "serialized": "2026-11-15T08:10:20Z"
+    },
+    {
+      "id": "fraction_trimmed",
+      "source": "text",
+      "value": "2026-11-15T08:10:20.120000Z",
+      "valid": true,
+      "serialized": "2026-11-15T08:10:20.12Z"
+    },
+    {
+      "id": "python_utc_datetime",
+      "source": "datetime",
+      "value": "2026-11-15T08:10:20.120000+00:00",
+      "valid": true,
+      "serialized": "2026-11-15T08:10:20.12Z"
+    },
+    {
+      "id": "space_separator",
+      "source": "text",
+      "value": "2026-11-15 08:10:20Z",
+      "valid": false
+    },
+    {
+      "id": "lowercase_separators",
+      "source": "text",
+      "value": "2026-11-15t08:10:20z",
+      "valid": false
+    },
+    {
+      "id": "numeric_offset",
+      "source": "text",
+      "value": "2026-11-15T08:10:20+00:00",
+      "valid": false
+    },
+    {
+      "id": "excess_fractional_digits",
+      "source": "text",
+      "value": "2026-11-15T08:10:20.1234567Z",
+      "valid": false
+    },
+    {
+      "id": "hour_24",
+      "source": "text",
+      "value": "2026-02-01T24:00:00Z",
+      "valid": false
+    },
+    {
+      "id": "minute_60",
+      "source": "text",
+      "value": "2026-11-15T08:60:00Z",
+      "valid": false
+    },
+    {
+      "id": "leap_second",
+      "source": "text",
+      "value": "2026-11-15T08:10:60Z",
+      "valid": false
+    },
+    {"id": "unix_integer", "source": "literal", "value": 1700000000, "valid": false},
+    {
+      "id": "naive_datetime",
+      "source": "datetime",
+      "value": "2026-11-15T08:10:20",
+      "valid": false
+    },
+    {
+      "id": "nonzero_offset_datetime",
+      "source": "datetime",
+      "value": "2026-11-15T08:10:20+01:00",
+      "valid": false
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "$id": "https://schemas.assay.dev/assay/v0.1/get-verdict-request.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "verdict_id": {
+      "pattern": "^[0-7][0-9A-HJKMNP-TV-Z]{25}$",
+      "title": "Verdict Id",
+      "type": "string"
+    }
+  },
+  "required": [
+    "verdict_id"
+  ],
+  "title": "GetVerdictRequest",
+  "type": "object"
+}

@@ -1,0 +1,9 @@
+task: yaml-merge-key
+task_type: test
+defaults: &defaults
+  reason: merged
+dod:
+  <<: *defaults
+  criteria:
+    - id: review
+      check: human

@@ -1,0 +1,40 @@
+{
+  "$id": "https://schemas.assay.dev/assay/v0.1/verify-request.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "against": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Against"
+    },
+    "bundle": {
+      "title": "Bundle",
+      "type": "string"
+    },
+    "trusted_keys": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Trusted Keys"
+    }
+  },
+  "required": [
+    "bundle"
+  ],
+  "title": "VerifyRequest",
+  "type": "object"
+}

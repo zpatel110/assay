@@ -1,0 +1,48 @@
+{
+  "signal": {
+    "schema": "assay/v0.1",
+    "signal_id": "01ARZ3NDEKTSV4RRFFQ69G5FAV",
+    "verdict_id": "01ARZ3NDEKTSV4RRFFQ69G5FAW",
+    "kind": "committed",
+    "source": "billing-system",
+    "at": "2026-11-15T08:00:00Z",
+    "reason": "Committed state differs from the accepted proposal.",
+    "criterion_id": null,
+    "gap": false,
+    "withdraws": null
+  },
+  "ordered_escalations": [
+    {
+      "schema": "assay/v0.1",
+      "escalation_id": "01ARZ3NDEKTSV4RRFFQ69G5FAX",
+      "task_id": "task-1",
+      "outcome_id": "outcome-1",
+      "verdict_id": "01ARZ3NDEKTSV4RRFFQ69G5FAW",
+      "criterion_id": null,
+      "trigger": "readback_duplicate",
+      "options": ["accept", "reject", "hold"],
+      "deadline": "2026-11-16T08:00:00Z",
+      "default": "hold",
+      "opened_at": "2026-11-15T08:00:00Z",
+      "reopens": null,
+      "state": "open",
+      "resolution": null
+    },
+    {
+      "schema": "assay/v0.1",
+      "escalation_id": "01ARZ3NDEKTSV4RRFFQ69G5FAY",
+      "task_id": "task-1",
+      "outcome_id": "outcome-1",
+      "verdict_id": "01ARZ3NDEKTSV4RRFFQ69G5FAW",
+      "criterion_id": null,
+      "trigger": "readback_mismatch",
+      "options": ["accept", "reject", "hold"],
+      "deadline": "2026-11-16T08:00:00Z",
+      "default": "hold",
+      "opened_at": "2026-11-15T08:00:00Z",
+      "reopens": null,
+      "state": "open",
+      "resolution": null
+    }
+  ]
+}

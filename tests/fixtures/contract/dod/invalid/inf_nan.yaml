@@ -1,0 +1,7 @@
+task: non-finite
+task_type: test
+dod:
+  reason: .nan
+  criteria:
+    - id: review
+      check: human

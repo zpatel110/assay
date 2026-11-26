@@ -1,0 +1,14 @@
+task: normalized-name-collision
+task_type: software-change
+dod:
+  reason: colliding evidence aliases
+  evidence:
+    perf-trace:
+      source: file:perf-trace.json
+      state: computed
+    perf_trace:
+      source: file:perf_trace.json
+      state: computed
+  criteria:
+    - id: check
+      check: human

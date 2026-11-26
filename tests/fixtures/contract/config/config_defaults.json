@@ -1,0 +1,128 @@
+{
+  "actor": null,
+  "workspace": {
+    "mode": "persistent",
+    "trust_tier": "co-located"
+  },
+  "identity": {
+    "require_signature": [],
+    "allowed_signers": null,
+    "trusted_keys": null
+  },
+  "dod": {
+    "trusted_root": null,
+    "trusted_ref": null
+  },
+  "judge": {
+    "provider": null,
+    "model": null,
+    "base_url": null,
+    "distinct_model": "warn",
+    "variants": 2,
+    "min_confidence": 0.6,
+    "on_low_confidence": "record",
+    "on_injection": "open",
+    "max_evidence_tokens": 32000,
+    "token_budget": 250000
+  },
+  "rubric": {
+    "always_run": false
+  },
+  "assessment": {
+    "max_retries": 2,
+    "escalate_after": 3
+  },
+  "evidence": {
+    "time_tolerance": "5m",
+    "undeclared": "accept",
+    "max_extract_bytes": 10485760,
+    "max_snapshot_bytes": 1048576
+  },
+  "provenance": {
+    "mode": "optional",
+    "max_bytes": 8388608
+  },
+  "readback": {
+    "expected_within": "24h"
+  },
+  "resolvers": {
+    "https": {
+      "allow_hosts": []
+    },
+    "credentials": {}
+  },
+  "budget": {
+    "tokens": null,
+    "wallclock_minutes": null,
+    "cost": null,
+    "on_breach": "escalate"
+  },
+  "escalation": {
+    "deadline": "72h",
+    "default": "reject"
+  },
+  "followup": {
+    "allowed": false,
+    "require_signoff": false
+  },
+  "policy": {
+    "max_rework": 2,
+    "min_n": 5
+  },
+  "scorecard": {
+    "weights": {
+      "first_pass_acceptance": 1,
+      "post_acceptance_failure": 1,
+      "cost_ratio": 1,
+      "latency_ratio": 1,
+      "rubric_score": 1,
+      "protocol_adherence": 1
+    },
+    "count_deadline_defaults": false
+  },
+  "audit": {
+    "sample_rate": 0.05,
+    "window_days": 30,
+    "floor_per_window": 1,
+    "new_agent_first_n": 3,
+    "flagged_rate": 0.5
+  },
+  "calibration": {
+    "signal_window": "30d"
+  },
+  "independence": {
+    "process": "strict"
+  },
+  "sandbox": {
+    "runner": "subprocess",
+    "timeout": "60s",
+    "memory_mb": 512,
+    "allow_unisolated": false
+  },
+  "store": {
+    "path": ".assay/assay.db",
+    "inline_max_bytes": 1048576,
+    "busy_timeout": "5s"
+  },
+  "signing": {
+    "backend": "file",
+    "key_dir": ".assay/keys"
+  },
+  "mcp": {
+    "transport": "stdio",
+    "http": {
+      "bind": "127.0.0.1"
+    }
+  },
+  "redaction": {
+    "patterns": [
+      "(?i)\\bBearer[ \\t]+[A-Za-z0-9._~+/=-]{16,}\\b",
+      "\\bAKIA[0-9A-Z]{16}\\b",
+      "(?i)\\b(?:api[_-]?key|secret|token)[ \\t]*[:=][ \\t]*['\\\"]?[A-Za-z0-9._~+/=-]{16,}",
+      "-----BEGIN (?:RSA |EC |OPENSSH |)PRIVATE KEY-----[\\s\\S]*?-----END (?:RSA |EC |OPENSSH |)PRIVATE KEY-----"
+    ]
+  },
+  "telemetry": {
+    "otel": false
+  }
+}

@@ -1,0 +1,7 @@
+task: implicit-timestamp
+task_type: test
+dod:
+  reason: 2026-01-01
+  criteria:
+    - id: review
+      check: human

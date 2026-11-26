@@ -1,0 +1,26 @@
+{
+  "file_audit_sample_rate": "0.25",
+  "cases": [
+    {
+      "id": "omitted-audit",
+      "prefix": "",
+      "expected_sample_rate": 2500,
+      "expected_source": "file",
+      "expected_override_fields": []
+    },
+    {
+      "id": "empty-audit",
+      "prefix": "audit: {}\n",
+      "expected_sample_rate": 2500,
+      "expected_source": "file",
+      "expected_override_fields": []
+    },
+    {
+      "id": "explicit-audit",
+      "prefix": "audit: {sample_rate: 0.05}\n",
+      "expected_sample_rate": 500,
+      "expected_source": "task",
+      "expected_override_fields": ["audit_sample_rate"]
+    }
+  ]
+}

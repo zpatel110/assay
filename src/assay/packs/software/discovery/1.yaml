@@ -1,0 +1,17 @@
+schema: assay/v0.1
+task_type: software-discovery
+work_type: discovery
+followup:
+  allowed: true
+dod:
+  reason: built-in software discovery starter
+  criteria:
+    - id: findings-recorded
+      check: deterministic
+      assert: has(results.findings)
+      evidence: [results]
+    - id: target-outcome
+      check: deterministic
+      gating: false
+      assert: results.target_met == true
+      evidence: [results]

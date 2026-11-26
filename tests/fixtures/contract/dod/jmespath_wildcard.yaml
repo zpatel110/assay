@@ -1,0 +1,12 @@
+task: jmespath-wildcard
+task_type: test
+dod:
+  reason: wildcard projection is valid JMESPath
+  context:
+    items:
+      resolver: https
+      url: https://context.example.test/items
+      select: a[*].b
+  criteria:
+    - id: review
+      check: human

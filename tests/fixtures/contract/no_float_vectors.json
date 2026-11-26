@@ -1,0 +1,27 @@
+{
+  "json_rejection_vectors": [
+    {"id": "root_float", "source": "literal", "value": 1.25},
+    {"id": "bytes", "source": "bytes", "value": "bytes"},
+    {
+      "id": "datetime",
+      "source": "datetime",
+      "value": "2026-11-15T08:10:20+00:00"
+    },
+    {
+      "id": "nested_float",
+      "source": "literal",
+      "value": {"nested": [1, 2.5]}
+    },
+    {
+      "id": "integer_above_canonical_limit",
+      "source": "literal",
+      "value": 9007199254740992
+    }
+  ],
+  "recursive_float_vectors": [
+    {"id": "root", "value": 1.25},
+    {"id": "nested_list", "value": [1, 2.5]},
+    {"id": "nested_object", "value": {"outer": {"inner": 2.5}}},
+    {"id": "mixed_tree", "value": {"outer": [1, {"inner": 2.5}]}}
+  ]
+}

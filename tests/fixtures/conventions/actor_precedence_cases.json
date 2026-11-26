@@ -1,0 +1,8 @@
+[
+  {"name": "assessor_default_direct", "assessor_default": "orchestrator:host", "intake_default": null, "call": null, "via": "direct", "write": true, "expected": "orchestrator:host"},
+  {"name": "intake_default_over_assessor", "assessor_default": "orchestrator:host", "intake_default": "worker:w1", "call": null, "via": "intake", "write": true, "expected": "worker:w1"},
+  {"name": "call_over_intake", "assessor_default": "orchestrator:host", "intake_default": "worker:w1", "call": "human:h", "via": "intake", "write": true, "expected": "human:h"},
+  {"name": "call_over_assessor_then_default", "assessor_default": "orchestrator:host", "intake_default": null, "call": "worker:a7", "via": "direct", "write": true, "expected": "worker:a7", "next_call_expected": "orchestrator:host"},
+  {"name": "no_actor_write", "assessor_default": null, "intake_default": null, "call": null, "via": "direct", "write": true, "expected_error": "actor_required"},
+  {"name": "no_actor_read", "assessor_default": null, "intake_default": null, "call": null, "via": "direct", "write": false, "expected": null}
+]

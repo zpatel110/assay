@@ -1,0 +1,8 @@
+task: invalid-author
+task_type: test
+author: owner
+dod:
+  reason: author is service-owned
+  criteria:
+    - id: review
+      check: human

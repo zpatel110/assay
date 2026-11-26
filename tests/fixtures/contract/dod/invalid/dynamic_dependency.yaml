@@ -1,0 +1,13 @@
+task: dynamic-dependency
+task_type: test
+dod:
+  reason: computed evidence dependency
+  evidence:
+    report:
+      source: file:report.json
+      state: computed
+  criteria:
+    - id: check
+      check: deterministic
+      assert: report[context.key]
+      evidence: [report]

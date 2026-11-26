@@ -1,0 +1,210 @@
+{
+  "$defs": {
+    "CheckerGroup": {
+      "additionalProperties": false,
+      "properties": {
+        "acceptance_precision": {
+          "$ref": "#/$defs/RateReading"
+        },
+        "audit_disagreement": {
+          "$ref": "#/$defs/RateReading"
+        },
+        "evaluation_error_count": {
+          "minimum": 0,
+          "title": "Evaluation Error Count",
+          "type": "integer"
+        },
+        "gap_count": {
+          "minimum": 0,
+          "title": "Gap Count",
+          "type": "integer"
+        },
+        "injection_suspected_count": {
+          "minimum": 0,
+          "title": "Injection Suspected Count",
+          "type": "integer"
+        },
+        "leaks_by_criterion": {
+          "$ref": "#/$defs/FrozenMapping_Annotated_str__StringConstraints__AfterValidator__Annotated_int__FieldInfo_annotation_NoneType__required_True__metadata__Ge_ge_0_____"
+        },
+        "readback_leaks": {
+          "minimum": 0,
+          "title": "Readback Leaks",
+          "type": "integer"
+        },
+        "reassessment_comparison": {
+          "$ref": "#/$defs/RateReading"
+        },
+        "rubric_human_agreement": {
+          "$ref": "#/$defs/RateReading"
+        },
+        "standard": {
+          "$ref": "#/$defs/StandardIdentity"
+        },
+        "task_type": {
+          "title": "Task Type",
+          "type": "string"
+        }
+      },
+      "required": [
+        "task_type",
+        "standard",
+        "acceptance_precision",
+        "audit_disagreement",
+        "rubric_human_agreement",
+        "readback_leaks",
+        "leaks_by_criterion",
+        "gap_count",
+        "evaluation_error_count",
+        "injection_suspected_count",
+        "reassessment_comparison"
+      ],
+      "title": "CheckerGroup",
+      "type": "object"
+    },
+    "FrozenMapping_Annotated_str__StringConstraints__AfterValidator__Annotated_int__FieldInfo_annotation_NoneType__required_True__metadata__Ge_ge_0_____": {
+      "additionalProperties": {
+        "minimum": 0,
+        "type": "integer"
+      },
+      "propertyNames": {
+        "maxLength": 256,
+        "minLength": 1
+      },
+      "type": "object"
+    },
+    "RateReading": {
+      "additionalProperties": false,
+      "properties": {
+        "confidence_half_width": {
+          "anyOf": [
+            {
+              "maximum": 10000,
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Confidence Half Width"
+        },
+        "disagreement_penalty": {
+          "anyOf": [
+            {
+              "maximum": 10000,
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Disagreement Penalty"
+        },
+        "n": {
+          "minimum": 0,
+          "title": "N",
+          "type": "integer"
+        },
+        "statistical_half_width": {
+          "anyOf": [
+            {
+              "maximum": 10000,
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Statistical Half Width"
+        },
+        "value": {
+          "anyOf": [
+            {
+              "maximum": 10000,
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Value"
+        }
+      },
+      "required": [
+        "value",
+        "n",
+        "confidence_half_width"
+      ],
+      "title": "RateReading",
+      "type": "object"
+    },
+    "StandardIdentity": {
+      "additionalProperties": false,
+      "properties": {
+        "hash": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Hash",
+          "type": "string"
+        },
+        "ref": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Ref"
+        },
+        "version": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Version"
+        }
+      },
+      "required": [
+        "ref",
+        "version",
+        "hash"
+      ],
+      "title": "StandardIdentity",
+      "type": "object"
+    }
+  },
+  "$id": "https://schemas.assay.dev/assay/v0.1/checker-report.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "groups": {
+      "items": {
+        "$ref": "#/$defs/CheckerGroup"
+      },
+      "title": "Groups",
+      "type": "array"
+    },
+    "schema": {
+      "const": "assay/v0.1",
+      "default": "assay/v0.1",
+      "title": "Schema",
+      "type": "string"
+    }
+  },
+  "required": [
+    "groups"
+  ],
+  "title": "CheckerReport",
+  "type": "object"
+}

@@ -1,0 +1,16 @@
+{
+  "$id": "https://schemas.assay.dev/assay/v0.1/backup-request.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "destination": {
+      "title": "Destination",
+      "type": "string"
+    }
+  },
+  "required": [
+    "destination"
+  ],
+  "title": "BackupRequest",
+  "type": "object"
+}

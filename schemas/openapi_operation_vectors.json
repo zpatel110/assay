@@ -1,0 +1,154 @@
+{
+  "operations": [
+    {
+      "operation_id": "init",
+      "path": "/v0/init",
+      "request_model": "InitializeWorkspaceRequest",
+      "result_model": "InitializeWorkspaceResult"
+    },
+    {
+      "operation_id": "task.register",
+      "path": "/v0/task.register",
+      "request_model": "RegisterTaskRequest",
+      "result_model": "RegisterTaskResult"
+    },
+    {
+      "operation_id": "task.cancel",
+      "path": "/v0/task.cancel",
+      "request_model": "CancelTaskRequest",
+      "result_model": "CancelTaskResult"
+    },
+    {
+      "operation_id": "outcome.submit",
+      "path": "/v0/outcome.submit",
+      "request_model": "SubmitOutcomeRequest",
+      "result_model": "SubmitOutcomeResult"
+    },
+    {
+      "operation_id": "assess",
+      "path": "/v0/assess",
+      "request_model": "AssessRequest",
+      "result_model": "AssessResult"
+    },
+    {
+      "operation_id": "verdict.show",
+      "path": "/v0/verdict.show",
+      "request_model": "GetVerdictRequest",
+      "result_model": "GetVerdictResult"
+    },
+    {
+      "operation_id": "verdict.import",
+      "path": "/v0/verdict.import",
+      "request_model": "ImportVerdictRequest",
+      "result_model": "ImportVerdictResult"
+    },
+    {
+      "operation_id": "key.rotate",
+      "path": "/v0/key.rotate",
+      "request_model": "RotateKeyRequest",
+      "result_model": "RotateKeyResult"
+    },
+    {
+      "operation_id": "resolve",
+      "path": "/v0/resolve",
+      "request_model": "ResolveRequest",
+      "result_model": "ResolveResult"
+    },
+    {
+      "operation_id": "escalation.list",
+      "path": "/v0/escalation.list",
+      "request_model": "EscalationQuery",
+      "result_model": "EscalationListResult"
+    },
+    {
+      "operation_id": "signal",
+      "path": "/v0/signal",
+      "request_model": "SignalRequest",
+      "result_model": "SignalResult"
+    },
+    {
+      "operation_id": "audit.list",
+      "path": "/v0/audit.list",
+      "request_model": "AuditQuery",
+      "result_model": "AuditListResult"
+    },
+    {
+      "operation_id": "audit.review",
+      "path": "/v0/audit.review",
+      "request_model": "AuditReviewRequest",
+      "result_model": "AuditReview"
+    },
+    {
+      "operation_id": "followup.ack",
+      "path": "/v0/followup.ack",
+      "request_model": "FollowupAckRequest",
+      "result_model": "Followup"
+    },
+    {
+      "operation_id": "scorecard.rank",
+      "path": "/v0/scorecard.rank",
+      "request_model": "RankQuery",
+      "result_model": "RankResult"
+    },
+    {
+      "operation_id": "scorecard.show",
+      "path": "/v0/scorecard.show",
+      "request_model": "ScorecardQuery",
+      "result_model": "ScorecardShowResult"
+    },
+    {
+      "operation_id": "report.checker",
+      "path": "/v0/report.checker",
+      "request_model": "CheckerReportQuery",
+      "result_model": "CheckerReport"
+    },
+    {
+      "operation_id": "report.layer_mix",
+      "path": "/v0/report.layer_mix",
+      "request_model": "LayerMixQuery",
+      "result_model": "LayerMixReport"
+    },
+    {
+      "operation_id": "calibrate.add",
+      "path": "/v0/calibrate.add",
+      "request_model": "CalibrationAddRequest",
+      "result_model": "CalibrationExample"
+    },
+    {
+      "operation_id": "calibrate.run",
+      "path": "/v0/calibrate.run",
+      "request_model": "CalibrationRunRequest",
+      "result_model": "CalibrationRunReport"
+    },
+    {
+      "operation_id": "export",
+      "path": "/v0/export",
+      "request_model": "ExportRequest",
+      "result_model": "ExportResult"
+    },
+    {
+      "operation_id": "verify",
+      "path": "/v0/verify",
+      "request_model": "VerifyRequest",
+      "result_model": "VerifyReport"
+    },
+    {
+      "operation_id": "backup",
+      "path": "/v0/backup",
+      "request_model": "BackupRequest",
+      "result_model": "BackupReport"
+    },
+    {
+      "operation_id": "rebuild",
+      "path": "/v0/rebuild",
+      "request_model": "EmptyRequest",
+      "result_model": "RebuildReport"
+    },
+    {
+      "operation_id": "schema.export",
+      "path": "/v0/schema.export",
+      "request_model": "SchemaExportRequest",
+      "result_model": "SchemaExportResult"
+    }
+  ]
+}

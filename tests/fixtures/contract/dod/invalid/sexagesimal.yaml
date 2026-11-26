@@ -1,0 +1,7 @@
+task: sexagesimal
+task_type: test
+dod:
+  reason: 1:30
+  criteria:
+    - id: review
+      check: human

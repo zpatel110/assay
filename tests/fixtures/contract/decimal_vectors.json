@@ -1,0 +1,57 @@
+{
+  "text_vectors": [
+    {"id": "zero", "value": "0", "valid": true},
+    {"id": "zero_fraction", "value": "0.0", "valid": true},
+    {"id": "zero_fraction_preserved", "value": "0.00", "valid": true},
+    {"id": "positive_integer", "value": "1", "valid": true},
+    {"id": "positive_fraction_preserved", "value": "1.2300", "valid": true},
+    {"id": "negative_fraction", "value": "-12.500", "valid": true},
+    {"id": "empty", "value": "", "valid": false},
+    {"id": "leading_plus", "value": "+1", "valid": false},
+    {"id": "leading_zero", "value": "01", "valid": false},
+    {"id": "negative_zero", "value": "-0", "valid": false},
+    {"id": "negative_zero_fraction", "value": "-0.0", "valid": false},
+    {"id": "negative_zero_long_fraction", "value": "-0.000", "valid": false},
+    {"id": "trailing_decimal_point", "value": "1.", "valid": false},
+    {"id": "missing_integer_part", "value": ".5", "valid": false},
+    {"id": "exponent", "value": "1e3", "valid": false},
+    {"id": "nan_text", "value": "nan", "valid": false},
+    {"id": "underscore", "value": "1_000", "valid": false}
+  ],
+  "input_vectors": [
+    {"id": "integer", "source": "integer", "value": 1, "expected": "1"},
+    {"id": "decimal", "source": "decimal", "value": "1.2300", "expected": "1.2300"},
+    {"id": "text", "source": "text", "value": "2.500", "expected": "2.500"},
+    {"id": "decimal_lexeme", "source": "decimal_lexeme", "value": "3.400", "expected": "3.400"},
+    {
+      "id": "maximum_canonical_integer",
+      "source": "integer",
+      "value": 9007199254740991,
+      "expected": "9007199254740991"
+    }
+  ],
+  "invalid_input_vectors": [
+    {"id": "boolean", "source": "literal", "value": true, "error_type": "float"},
+    {"id": "binary_float", "source": "literal", "value": 1.5, "error_type": "float"},
+    {"id": "nan_decimal", "source": "decimal", "value": "NaN", "error_type": "float"},
+    {
+      "id": "infinity_decimal",
+      "source": "decimal",
+      "value": "Infinity",
+      "error_type": "float"
+    },
+    {"id": "list", "source": "literal", "value": [1], "error_type": "decimal_input"},
+    {
+      "id": "object",
+      "source": "literal",
+      "value": {"amount": 1},
+      "error_type": "decimal_input"
+    },
+    {
+      "id": "integer_above_canonical_limit",
+      "source": "integer",
+      "value": 9007199254740992,
+      "error_type": "integer"
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+task: duplicate-policy
+task_type: test
+audit:
+  sample_rate: 0.05
+audit.sample_rate: 0.10
+dod:
+  reason: policy appears in two forms
+  criteria:
+    - id: review
+      check: human

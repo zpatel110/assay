@@ -1,0 +1,34 @@
+{
+  "valid_credential_environment_names": [
+    "ASSAY_EXAMPLE_TOKEN",
+    "EXTERNAL_API_KEY"
+  ],
+  "reserved_credential_environment_names": [
+    "ASSAY_SIGNING_KEY",
+    "ASSAY_MCP_TOKEN_OWNER",
+    "ASSAY_MCP_TOKEN_WORKER",
+    "ASSAY_MCP_TOKEN_"
+  ],
+  "nested_layer_cases": [
+    {
+      "environment": {
+        "resolvers": {
+          "https": {
+            "allow_hosts": [
+              "example.test"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "environment": {
+        "resolvers.https": {
+          "allow_hosts": [
+            "example.test"
+          ]
+        }
+      }
+    }
+  ]
+}

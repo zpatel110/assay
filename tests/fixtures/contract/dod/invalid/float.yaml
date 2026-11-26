@@ -1,0 +1,7 @@
+task: invalid-float
+task_type: test
+dod:
+  reason: 1e3
+  criteria:
+    - id: review
+      check: human

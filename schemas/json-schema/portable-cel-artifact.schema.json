@@ -1,0 +1,235 @@
+{
+  "$defs": {
+    "AssertionTypeEnv": {
+      "additionalProperties": false,
+      "properties": {
+        "environment_digest": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Environment Digest",
+          "type": "string"
+        },
+        "profile": {
+          "const": "assay/cel-profile-v1",
+          "default": "assay/cel-profile-v1",
+          "title": "Profile",
+          "type": "string"
+        },
+        "schema": {
+          "const": "assay/cel-type-env-v1",
+          "default": "assay/cel-type-env-v1",
+          "title": "Schema",
+          "type": "string"
+        },
+        "variables": {
+          "items": {
+            "$ref": "#/$defs/CelVariableDecl"
+          },
+          "title": "Variables",
+          "type": "array"
+        }
+      },
+      "required": [
+        "variables",
+        "environment_digest"
+      ],
+      "title": "AssertionTypeEnv",
+      "type": "object"
+    },
+    "CelFieldDecl": {
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "type": {
+          "$ref": "#/$defs/CelTypeRef"
+        }
+      },
+      "required": [
+        "name",
+        "type"
+      ],
+      "title": "CelFieldDecl",
+      "type": "object"
+    },
+    "CelTypeRef": {
+      "additionalProperties": false,
+      "properties": {
+        "element": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/CelTypeRef"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "fields": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/CelFieldDecl"
+          },
+          "title": "Fields",
+          "type": "array"
+        },
+        "key": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/CelTypeRef"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "kind": {
+          "enum": [
+            "dyn",
+            "null",
+            "bool",
+            "int",
+            "double",
+            "string",
+            "timestamp",
+            "duration",
+            "list",
+            "map",
+            "object"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "object_name": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Object Name"
+        },
+        "value": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/CelTypeRef"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "required": [
+        "kind"
+      ],
+      "title": "CelTypeRef",
+      "type": "object"
+    },
+    "CelVariableDecl": {
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "type": {
+          "$ref": "#/$defs/CelTypeRef"
+        }
+      },
+      "required": [
+        "name",
+        "type"
+      ],
+      "title": "CelVariableDecl",
+      "type": "object"
+    }
+  },
+  "$id": "https://schemas.assay.dev/assay/v0.1/portable-cel-artifact.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "artifact_digest": {
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Artifact Digest",
+      "type": "string"
+    },
+    "checked_expr_b64url": {
+      "title": "Checked Expr B64Url",
+      "type": "string"
+    },
+    "checked_expr_descriptor_sha256": {
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Checked Expr Descriptor Sha256",
+      "type": "string"
+    },
+    "checked_expr_sha256": {
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Checked Expr Sha256",
+      "type": "string"
+    },
+    "direct_context_roots": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Direct Context Roots",
+      "type": "array"
+    },
+    "direct_evidence_roots": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Direct Evidence Roots",
+      "type": "array"
+    },
+    "profile": {
+      "const": "assay/cel-profile-v1",
+      "default": "assay/cel-profile-v1",
+      "title": "Profile",
+      "type": "string"
+    },
+    "profile_sha256": {
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Profile Sha256",
+      "type": "string"
+    },
+    "rewritten": {
+      "title": "Rewritten",
+      "type": "string"
+    },
+    "schema": {
+      "const": "assay/cel-artifact-v1",
+      "default": "assay/cel-artifact-v1",
+      "title": "Schema",
+      "type": "string"
+    },
+    "source": {
+      "title": "Source",
+      "type": "string"
+    },
+    "type_environment": {
+      "$ref": "#/$defs/AssertionTypeEnv"
+    }
+  },
+  "required": [
+    "profile_sha256",
+    "checked_expr_descriptor_sha256",
+    "source",
+    "rewritten",
+    "type_environment",
+    "checked_expr_b64url",
+    "checked_expr_sha256",
+    "direct_evidence_roots",
+    "direct_context_roots",
+    "artifact_digest"
+  ],
+  "title": "PortableCelArtifact",
+  "type": "object"
+}

@@ -1,0 +1,155 @@
+{
+  "$defs": {
+    "CelFieldDecl": {
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "type": {
+          "$ref": "#/$defs/CelTypeRef"
+        }
+      },
+      "required": [
+        "name",
+        "type"
+      ],
+      "title": "CelFieldDecl",
+      "type": "object"
+    },
+    "CelTypeRef": {
+      "additionalProperties": false,
+      "properties": {
+        "element": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/CelTypeRef"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "fields": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/CelFieldDecl"
+          },
+          "title": "Fields",
+          "type": "array"
+        },
+        "key": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/CelTypeRef"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "kind": {
+          "enum": [
+            "dyn",
+            "null",
+            "bool",
+            "int",
+            "double",
+            "string",
+            "timestamp",
+            "duration",
+            "list",
+            "map",
+            "object"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "object_name": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Object Name"
+        },
+        "value": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/CelTypeRef"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "required": [
+        "kind"
+      ],
+      "title": "CelTypeRef",
+      "type": "object"
+    },
+    "CelVariableDecl": {
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "type": {
+          "$ref": "#/$defs/CelTypeRef"
+        }
+      },
+      "required": [
+        "name",
+        "type"
+      ],
+      "title": "CelVariableDecl",
+      "type": "object"
+    }
+  },
+  "$id": "https://schemas.assay.dev/assay/v0.1/assertion-type-env.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "environment_digest": {
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Environment Digest",
+      "type": "string"
+    },
+    "profile": {
+      "const": "assay/cel-profile-v1",
+      "default": "assay/cel-profile-v1",
+      "title": "Profile",
+      "type": "string"
+    },
+    "schema": {
+      "const": "assay/cel-type-env-v1",
+      "default": "assay/cel-type-env-v1",
+      "title": "Schema",
+      "type": "string"
+    },
+    "variables": {
+      "items": {
+        "$ref": "#/$defs/CelVariableDecl"
+      },
+      "title": "Variables",
+      "type": "array"
+    }
+  },
+  "required": [
+    "variables",
+    "environment_digest"
+  ],
+  "title": "AssertionTypeEnv",
+  "type": "object"
+}

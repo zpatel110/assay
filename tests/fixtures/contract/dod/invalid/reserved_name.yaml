@@ -1,0 +1,13 @@
+task: reserved-name
+task_type: software-change
+dod:
+  reason: reserved evidence root
+  evidence:
+    context:
+      source: file:context.json
+      state: computed
+  criteria:
+    - id: check
+      check: deterministic
+      assert: context.ok
+      evidence: [context]

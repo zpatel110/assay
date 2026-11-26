@@ -1,0 +1,8 @@
+task: nested-extends
+task_type: test
+dod:
+  extends: packs/test/nested@1
+  reason: nested template extension
+  criteria:
+    - id: review
+      check: human

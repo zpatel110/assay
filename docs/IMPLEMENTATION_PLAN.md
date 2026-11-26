@@ -1,7 +1,7 @@
 # Assay Implementation Plan
 
-> **Status:** Revised draft v0.3, 8 Nov 2026
-> **Sources:** `ARCHITECTURE_DESIGN.md` v0.8 (AD) and `solution-architecture.md` v0.12 (SA)
+> **Status:** Accepted v0.7 on 2026-11-25 by Zahid Patel, after review. Prior status: Revised draft v0.7, 8 Nov 2026. v0.7 hands portable CEL artifacts, presence-aware task policy, staged evidence merging, and event-complete readback closure to the existing R1 tasks; scope and ordering remain unchanged.
+> **Sources:** `ARCHITECTURE_DESIGN.md` v0.12 (AD) and `solution-architecture.md` v0.16 (SA)
 > **Authority:** The architecture documents govern product behavior. This plan governs implementation order and git checkpoints.
 > **Delivery decision:** There is no external early-tester or prerelease build before R1. The SA step-3 point is an internal, fully tested checkpoint. The corresponding upstream delivery and risk text is updated with this plan.
 
@@ -30,7 +30,7 @@ Coding rules:
 
 ## 2. Low-level design packets
 
-Low-level design is produced just in time, not as one speculative R1 document. Each packet lives under `docs/implementation-design/`, has `Draft`, `In review`, `Accepted`, or `Superseded` status, and records its controlling AD/SA references.
+Low-level design is produced just in time, not as one speculative R1 document. Each packet lives under `docs/implementation-design/`, has `Draft`, `Ready for owner review`, `In review`, `Accepted`, or `Superseded` status, and records its controlling AD/SA references. `Ready for owner review` is not acceptance.
 
 The project owner accepts each packet only after an independent fresh-context review confirms that it:
 
@@ -50,7 +50,7 @@ An implementing agent may draft a packet but may not self-accept it. Acceptance 
 | **LLD-06** | `05-pipeline-verdict-failures.md` | Gate inputs/results, context timing, decision table, assessment failure taxonomy, verdict assembly/commit | R1-19 |
 | **LLD-07** | `06-judge-rubric.md` | Prompt contract, budget calculation, provider adapters, variants, confidence, injection and retries | R1-35 |
 | **LLD-08** | `07-identity-escalation-readback.md` | Trust/identity enforcement, SSH requests, escalation/deadline state machines, binding/readback lifecycle | R1-25 |
-| **LLD-09** | `08-scorecard-audit-ci.md` | Facts/windows/ranking, signals/audit/calibration, bundles/import, ephemeral CI state and producer trust | R1-43 |
+| **LLD-09** | `08-scorecard-audit-ci.md` | Facts/windows/ranking, signals/audit/calibration, bundles/import, ephemeral CI state and producer trust | R1-22 |
 
 LLD-01 and LLD-02 are committed to `main` with this plan before `release/r1` is created. LLD-03 through LLD-09 are authored and accepted on `release/r1` immediately before their first consuming task. A packet change after acceptance requires owner re-acceptance and an impact check against completed consumers.
 
@@ -134,11 +134,11 @@ Live Anthropic, OpenAI-compatible, keyring, container, GitHub, MCP-client, and H
 
 ### R1-04: CEL platform spike and runner seam
 
-- **Refs:** AD §7.2, TD-04; SA FR-C2, FR-C7, NFR-5.
+- **Refs:** AD §7.2; TD-04, TD-44; SA FR-C2, FR-C7, NFR-5.
 - **Depends:** R1-01, R1-03.
-- **Build:** Prove `cel-expr-python` compile/type-check behavior on target platforms and `cel-python` fallback behind one `CheckRunner` protocol.
-- **Acceptance:** Both engines pass null, missing-key, collision, `has()`, timestamp, and duration conformance fixtures and report their implementation/version.
-- **Verify:** CEL conformance suite on macOS arm64, Linux x86_64, and Linux aarch64 fallback.
+- **Build:** Use `cel-expr-python` as the only built-in engine behind the `CheckRunner` protocol; prove that it produces and consumes the versioned portable checked-expression artifact, type environment and direct-root activation; exercise explicit compare-before-execute with a test runner that recompiles.
+- **Acceptance:** The built-in engine emits byte-identical canonical artifact bytes/digests against committed goldens, passes null/missing/collision/`has()`/timestamp/duration/multiline/macro fixtures, and fails closed on unsupported artifacts and on a divergent recompile from the test runner before execution starts.
+- **Verify:** Run artifact-byte and execution goldens locally on macOS x86_64 (this machine); configure CI for Linux x86_64 (`ubuntu-latest`) and standard GitHub-hosted arm runners (`ubuntu-24.04-arm`, `macos-latest`). Do not add a paid or self-hosted runner.
 
 ## R1-B — Contract step
 
@@ -152,35 +152,35 @@ Live Anthropic, OpenAI-compatible, keyring, container, GitHub, MCP-client, and H
 
 ### R1-06: Entity models and event envelope
 
-- **Refs:** AD §5.1, §7.9; SA FR-B1–B7, FR-D1–D5, FR-F1.
+- **Refs:** AD §5.1, §7.2, §7.9; TD-44; SA FR-B1–B7, FR-D1–D5, FR-F1.
 - **Depends:** R1-05.
-- **Build:** Model Task, DoD, Criterion, Outcome, Artifact, EvidenceItem, Verdict, AssessmentRecord, Escalation, Signal, AuditReview, Followup, Key, Scorecard, and Event; reserve nullable `sealed`.
-- **Acceptance:** Every entity carries its required identity/schema fields and invalid state combinations fail validation.
-- **Verify:** Model fixtures for all valid/invalid states and schema generation smoke tests.
+- **Build:** Model Task, DoD, portable CEL artifact/type environment, Criterion, Outcome, Artifact, EvidenceItem/readback manifest, Verdict, AssessmentRecord, Escalation, Signal/result with ordered escalations, every readback leak/closure payload, AuditReview, Followup, Key, Scorecard, and Event; reserve nullable `sealed`.
+- **Acceptance:** Every entity carries its required identity/schema fields; portable artifact/closure signal-id invariants and all other invalid state combinations fail validation.
+- **Verify:** Valid/invalid model fixtures, portable-artifact canonical-byte/schema goldens, every readback closure reason, duplicate+mismatch ordered-result fixture, and schema generation smoke tests.
 
 ### R1-07: Configuration contract
 
-- **Refs:** AD §7.16; SA NFR-6, NFR-7.
+- **Refs:** AD §7.16; TD-44; SA NFR-6, NFR-7.
 - **Depends:** R1-05.
-- **Build:** Model every documented configuration key, default, enum, task-level marker, environment name, workspace mode, trust tier, and signing backend without implementing runtime side effects.
-- **Acceptance:** Unknown keys and mistyped values fail; generated defaults match AD §7.16 exactly.
-- **Verify:** Configuration schema and default-golden tests.
+- **Build:** Model every documented configuration key/default/enum, presence-aware canonical task override, environment name, workspace mode, trust tier, and signing backend without implementing runtime side effects.
+- **Acceptance:** Unknown/mistyped/explicit-null task policy fails; omitted task policy remains absent; generated defaults match AD §7.16 exactly.
+- **Verify:** Configuration schema/default goldens and leaf-level precedence cases proving configured audit survives omission and explicit task audit overrides it.
 
 ### R1-08: Pure DoD normalization and standard identity
 
-- **Refs:** AD §5.2, §6.1, §7.1; TD-05, TD-06, TD-32; SA FR-A1–A7, FR-A9, FR-A11.
+- **Refs:** AD §5.2, §6.1, §7.1, §7.16; TD-05, TD-06, TD-32, TD-44; SA FR-A1–A7, FR-A9, FR-A11.
 - **Depends:** R1-04, R1-05, R1-06.
-- **Build:** Parse canonical/shorthand YAML, resolve built-in/entry-point templates, normalize evidence identifiers, and calculate body/standard hashes. Registration-owned version/author fields remain service inputs, not file fields.
-- **Acceptance:** Architecture examples normalize deterministically; template versions are immutable; reserved and normalized-name collisions fail.
-- **Verify:** DoD fixture and standard-hash golden tests.
+- **Build:** Parse canonical/shorthand YAML without policy defaults, preserve task-policy presence, resolve built-in/entry-point templates, normalize evidence identifiers, resolve configuration leaves, and calculate body/standard hashes. Registration-owned version/author fields remain service inputs, not file fields.
+- **Acceptance:** Architecture examples normalize deterministically; omitted policy does not override config; template versions are immutable; reserved/normalized-name collisions fail.
+- **Verify:** DoD/standard-hash goldens plus omitted/empty/explicit policy precedence fixtures.
 
 ### R1-09: Assertion environment and compilation
 
-- **Refs:** AD §7.2; TD-04, TD-06, TD-07; SA FR-A5, FR-C2.
+- **Refs:** AD §7.2; TD-04, TD-06, TD-07, TD-44; SA FR-A5, FR-C1, FR-C2.
 - **Depends:** R1-04, R1-08.
-- **Build:** Define evidence/context/outcome/task/readback CEL environments, rewrite single-evidence identifiers, and compile `assert`, `when`, and readback expressions without I/O.
-- **Acceptance:** Syntax, unknown-variable, reserved-name, and typed-part errors fail deterministically at compile time.
-- **Verify:** Expression conformance suite; sample-evidence execution is deferred to R1-33 after extractors exist.
+- **Build:** Define the pinned CEL profile/descriptor, canonical typed environments, direct-root activation, deterministic checked-expression normalization/protobuf bytes, domain-separated artifact/aggregate digests, guard plans, startup compatibility and fail-closed load/execute behavior for `assert`, `when`, and readback expressions without I/O. The startup set is open-task current DoDs, submitted/unassessed outcome DoDs, and every non-cancelled readback-expectation DoD, including terminal expectations that can receive duplicate signals; an explicit reassessment target outside that set receives the same preflight before work begins.
+- **Acceptance:** Persisted artifacts are executable without hidden state; artifact bytes match the committed golden and execute on cel-expr-python; every member of that startup set and every explicit reassessment target is checked before its write/work path; syntax/unknown/reserved/collision/typed-part, corruption, unsupported-version/profile/overload and recompile-mismatch faults are deterministic and never source-fallback.
+- **Verify:** Artifact preimage/protobuf/type-environment/activation goldens, cel-expr-python load/execute suite and the recompile-spy suite, active/submitted/pending/terminal/cancelled readback startup compatibility matrix, reassessment-target preflight, and mutation tests; sample-evidence execution remains R1-33.
 
 ### R1-10: Published interface schemas
 
@@ -202,7 +202,7 @@ Live Anthropic, OpenAI-compatible, keyring, container, GitHub, MCP-client, and H
 
 - [ ] Every AD §5 YAML shape and the article shorthand validates.
 - [ ] JSON, OpenAPI, and MCP schemas regenerate without drift.
-- [ ] CEL conformance passes on primary and fallback runners.
+- [ ] CEL conformance passes on the built-in cel-expr-python runner, and a divergent recompile fails closed.
 - [ ] `assay init` creates a usable skeleton.
 - [ ] Baseline lint, typing, tests, licences, and package build pass.
 
@@ -222,9 +222,9 @@ Only the capabilities needed by one reduced S2 fixture are implemented here: fil
 
 - **Refs:** AD §7.8, §7.9; TD-14, TD-15.
 - **Depends:** LLD-03, R1-05, R1-06.
-- **Build:** Implement RFC 8785, SHA-256, Ed25519, secure file keys, key IDs, and key-created event payloads.
-- **Acceptance:** Golden vectors verify across processes; changing any signed field invalidates the signature; private key mode is restricted.
-- **Verify:** Canonicalization/signature golden and permission tests.
+- **Build:** Implement RFC 8785, SHA-256, Ed25519, strict canonical Base64UrlNoPad codecs, secure file keys, key IDs, key-created event payloads, and LLD-03 chain/key/signature report models.
+- **Acceptance:** Golden vectors verify across processes; changing any signed field invalidates the signature; padded/alternate/non-canonical or wrong-length key/signature encodings fail; private key mode is restricted.
+- **Verify:** Canonicalization/signature, malformed Base64UrlNoPad, chain/timeline/report golden, and permission tests.
 
 ### R1-14: Minimal SQLite event store
 
@@ -254,46 +254,46 @@ Only the capabilities needed by one reduced S2 fixture are implemented here: fil
 
 - **Refs:** AD §6.2 step 1; TD-18, TD-19, TD-36; SA FR-B1–B7.
 - **Depends:** R1-12, R1-14, R1-15, R1-16.
-- **Build:** Implement `Assessor.submit_outcome`, `Intake.submit_outcome`, and CLI submission with hashing, mutable snapshots, redaction seam, manifest hash, idempotency, and a shared-fetch result that R1-21 can pass directly into assessment.
-- **Acceptance:** Identical replay returns the stored result; changed content under the same IDs returns `idempotency_conflict`; outcome worker cannot be a DoD author.
-- **Verify:** Intake integration tests over real file/HTTP sources.
+- **Build:** Implement `Assessor.submit_outcome`, `Intake.submit_outcome`, and CLI submission with hashing, mutable snapshots, redaction seam, manifest hash and idempotency. For `submit --assess`, create the request-scoped LLD-05 `SharedFetch`, retain immutable bytes and manifest-keyed mutable snapshots/content failures under its canonical source/material keys, and hand ownership through R1-21 without recording it.
+- **Acceptance:** Identical replay returns the stored result; changed content under the same IDs returns `idempotency_conflict`; outcome worker cannot be a DoD author; standalone submit retains no cache, while submit+assess exposes one open operation-owned cache and no global/cross-assessment state.
+- **Verify:** Real file/HTTP intake integration plus shared-fetch key, retained-byte/snapshot, deterministic-failure, dependency-non-cache and close/zeroization/spool-cleanup tests.
 
 ### R1-18: Static and HTTPS context resolution
 
-- **Refs:** AD §7.7; TD-07; SA FR-A5.
+- **Refs:** AD §6.2 steps 2–3, §7.7; TD-07, TD-44; SA FR-A5, FR-C1.
 - **Depends:** R1-09, R1-15, R1-17.
-- **Build:** Resolve static/caller/HTTPS JSON bindings after extraction, safely interpolate evidence, apply JMESPath selection, and record source/hash.
-- **Acceptance:** Evidence cannot alter the configured host; a dependency error is typed separately from a missing caller value.
-- **Verify:** Context integration tests with a local server and caller-supplied values.
+- **Build:** Implement the staged context port for static/caller/HTTPS JSON bindings: consume the persisted topological order, safely interpolate the supplied extracted-evidence map, carry prior Stage-A context into Stage B, apply JMESPath selection, and record source/hash.
+- **Acceptance:** Evidence cannot alter the configured host; Stage B receives the caller-supplied collision-checked Stage-A+Stage-B extraction and prior context; a dependency error is typed separately from a missing caller value.
+- **Verify:** Local-server/caller context tests for Stage-A transitive dependencies, Stage-B interpolation from Stage-A evidence, stable order, and duplicate-key rejection.
 
 ### R1-19: Gate 0 integrity for the slice
 
-- **Refs:** AD §6.2 step 2; TD-08, TD-19, TD-36; SA FR-C1, FR-C7.
-- **Depends:** LLD-06, R1-15, R1-17.
-- **Build:** Check required presence, source, immutable rehash, mutable snapshot/drift, timestamp window, state, and deterministic criterion applicability.
-- **Acceptance:** A first-fetch content fault becomes a criterion failure; dependency outage is an assessment failure input; all applicable criteria receive results.
-- **Verify:** Gate-0 reason-code conformance tests.
+- **Refs:** AD §6.2 steps 2–3; TD-08, TD-19, TD-36, TD-44; SA FR-C1, FR-C7.
+- **Depends:** LLD-06, R1-04, R1-15, R1-17, R1-18.
+- **Build:** Execute the persisted two-stage plan: prepare/check/extract Stage A, resolve guard context, run the portable guard once, skip without Stage B when false, otherwise prepare Stage B and resolve its context over the collision-checked merged extraction. Check required presence, source, immutable rehash, mutable snapshot/drift, timestamp window, and state in the owning stage.
+- **Acceptance:** False guards make no Stage-B port call; true guards expose Stage-A extraction to Stage-B context; a first-fetch content fault becomes a criterion failure, dependency outage is an assessment failure input, and all applicable criteria receive results.
+- **Verify:** Gate-0 reason-code plus staged call-order, false/true guard, transitive-context, Stage-B merge, collision, and fault-attribution conformance tests.
 
 ### R1-20: Gate 1 CEL evaluation
 
-- **Refs:** AD §6.2 step 4, §7.2; TD-04, TD-06; SA FR-C2, FR-C7.
+- **Refs:** AD §6.2 steps 2–4, §7.2; TD-04, TD-06, TD-44; SA FR-C1, FR-C2, FR-C7.
 - **Depends:** R1-04, R1-09, R1-18, R1-19.
-- **Build:** Evaluate deterministic criteria through the selected runner and record observed/expected values, skipped criteria, and `evaluation_error`.
-- **Acceptance:** Identical evidence/context/DoD inputs produce byte-equivalent Gate-0/1 results.
-- **Verify:** Deterministic-gate fixture suite on both CEL implementations.
+- **Build:** Evaluate deterministic assertions through the selected runner using only the Stage-A+Stage-B execution context prepared by R1-19; record observed/expected values, condition-false skips, and `evaluation_error` without re-resolving or re-merging dependencies.
+- **Acceptance:** Identical evidence/context/DoD inputs produce byte-equivalent Gate-0/1 results and cel-expr-python consumes the persisted artifacts and direct-root activation.
+- **Verify:** Deterministic-gate fixture suite on cel-expr-python, including assertions that consume evidence extracted in both stages.
 
 ### R1-21: Slice decision, assessment record, and signed commit
 
 - **Refs:** AD §6.2 step 7, §7.4, §7.8–§7.9; TD-10, TD-14, TD-17, TD-31.
 - **Depends:** R1-13, R1-14, R1-19, R1-20.
-- **Build:** Derive accepted/rejected for Gates 0–1, assemble subject/context/assessment/effective configuration, sign with chain position, compare-and-append one record verdict plus minimal scorecard fact, and complete `outcome submit --assess` by passing the intake fetch result directly into the pipeline.
-- **Acceptance:** Rejection lists every failure; signed subject is self-contained; two concurrent slice assessments commit one record verdict; `--assess` uses the same fetched bytes for intake and assessment; evidence resolution and Gates 0–1 complete before the write transaction begins.
-- **Verify:** Verdict golden, signature, concurrent-assess, and rollback-on-precondition tests.
+- **Build:** Derive accepted/rejected for Gates 0–1, assemble subject/context/assessment/effective configuration, sign with chain position, compare-and-append one record verdict plus minimal scorecard fact, and complete `outcome submit --assess` by passing the same explicit LLD-05 `SharedFetch` through LLD-06 pipeline ingress and every stage request.
+- **Acceptance:** Rejection lists every failure; signed subject is self-contained; two concurrent slice assessments commit one record verdict; `--assess` uses the same immutable bytes/mutable snapshot entries for intake and assessment; standalone assessments create distinct caches; all paths join workers and close the operation-owned cache; evidence resolution and Gates 0–1 complete before the write transaction begins.
+- **Verify:** Verdict golden, signature, concurrent-assess, rollback-on-precondition, stage-cache identity/single-flight, no-cross-assessment reuse, and success/failure cleanup tests.
 
 ### R1-22: Minimal scorecard rank
 
 - **Refs:** AD §7.10; TD-26, TD-40; SA FR-E1, FR-E5, FR-E7.
-- **Depends:** R1-21.
+- **Depends:** LLD-09, R1-21.
 - **Build:** Derive one delivery fact from the verdict subject and return JSON rank with `n`; defer full windows/confidence to R1-47.
 - **Acceptance:** The S2 worker appears in rank after its record verdict and a reassessment-like test fact cannot enter the projection.
 - **Verify:** Projection and CLI/library rank tests.
@@ -301,10 +301,10 @@ Only the capabilities needed by one reduced S2 fixture are implemented here: fil
 ### R1-23: Initial export and offline verification
 
 - **Refs:** AD §6.8, §7.13; TD-14–TD-16.
-- **Depends:** R1-13, R1-14, R1-16, R1-21.
-- **Build:** Export the slice events, DoD, standard, verdict, keys, and head; verify chain/signature/DoD hashes with bundle keys or pinned keys; expose `assay.audit.verify`.
-- **Acceptance:** A clean process with no workspace/store verifies the S2 bundle and reports whether keys were pinned.
-- **Verify:** Bundle golden, tamper, trusted-key, and importable-verifier tests.
+- **Depends:** LLD-09, R1-13, R1-14, R1-16, R1-21.
+- **Build:** Export the slice events, DoD, standard, verdict, keys, and head; verify chain/signature/DoD hashes with bundle keys or pinned keys; expose `assay.audit.verify` returning LLD-02 `VerifyReport` composed from LLD-03 `ChainReport`, `KeyTimeline`, ordered `SignatureReport` values and optional `TrustedKeySet`.
+- **Acceptance:** A clean process with no workspace/store verifies the S2 bundle, enforces chain-position key validity, and reports nested chain/signature/timeline detail plus whether keys were pinned.
+- **Verify:** Bundle golden, chain-position/retired-key, malformed trusted-key/Base64UrlNoPad, tamper, nested-report invariant, and importable-verifier tests.
 
 ### Checkpoint V — Thin vertical slice
 
@@ -344,11 +344,11 @@ Only the capabilities needed by one reduced S2 fixture are implemented here: fil
 
 ### R1-27: Complete projections, upcasters, rebuild, and backup
 
-- **Refs:** AD §7.1, §7.9; TD-09, TD-15, TD-17.
+- **Refs:** AD §6.4, §7.1, §7.9; TD-09, TD-15, TD-17, TD-44.
 - **Depends:** LLD-03, LLD-04, R1-14.
-- **Build:** Add all projection tables/reducers, payload-version upcasters, deterministic rebuild, SQLite online backup, and key rotation that appends `key.created` and `key.retired` without removing old public keys.
-- **Acceptance:** Deleting projections and rebuilding reproduces query-visible state; backup taken during writes opens consistently; pre- and post-rotation verdicts verify against the key active when each was issued.
-- **Verify:** Replay equivalence, old-payload, concurrent-backup, and key-rotation tests.
+- **Build:** Add all projection tables/reducers, payload-version upcasters, deterministic rebuild, SQLite online backup, and key rotation that appends `key.created` and `key.retired` without removing old public keys. Readback reducers implement LLD-08's exact transition/companion matrix, including `committed|not_executed → leaked`, fact-only already-leaked paths, and non-null duplicate `first_signal_id`.
+- **Acceptance:** Deleting projections and rebuilding reproduces query-visible state; closure occurs exactly on readback state change and leaked rows can never emit missing; backup taken during writes opens consistently; pre- and post-rotation verdicts verify against the key active when each was issued.
+- **Verify:** Replay equivalence, every readback reason/pre-state/companion and late-signal vector, null/FK rejection, old-payload, concurrent-backup, and key-rotation tests.
 
 ### R1-28: Generic atomic compare-and-append
 
@@ -456,11 +456,11 @@ Only the capabilities needed by one reduced S2 fixture are implemented here: fil
 
 ### R1-41: Task cancellation
 
-- **Refs:** AD §6.9; TD-30; SA FR-I6.
+- **Refs:** AD §6.9; TD-30, TD-44; SA FR-I6.
 - **Depends:** R1-26, R1-27, R1-28, R1-38.
-- **Build:** Atomically cancel task, open escalations, pending readback expectations, and unassessed outcomes; refuse future intake/assessment.
-- **Acceptance:** Issued verdicts and scorecard facts remain unchanged; worker cancellation is refused.
-- **Verify:** Cancellation state-machine and transaction tests.
+- **Build:** In one ordered batch append `task.cancelled`; `escalation.cancelled` for open escalations by id; `readback.closed(reason=task_cancelled, signal_id=null)` for pending expectations by verdict id; then `outcome.withdrawn` for submitted/unassessed outcomes by submission/id; refuse future intake/assessment.
+- **Acceptance:** The batch is atomic and replayable; issued verdicts and scorecard facts remain unchanged; no cancellation leak is recorded; worker cancellation is refused.
+- **Verify:** Cancellation ordering, closure signal-id invariant, reducer replay, authorization, and injected-rollback transaction tests.
 
 ### R1-42: Record verdict and re-assessment
 
@@ -474,8 +474,8 @@ Only the capabilities needed by one reduced S2 fixture are implemented here: fil
 
 - **Refs:** AD §9.2; TD-37, TD-40; SA FR-D3, FR-E1.
 - **Depends:** LLD-09, R1-22, R1-23, R1-24, R1-27, R1-28.
-- **Build:** Read `identity.trusted_keys`, verify pinned keys and optional chain segment, enforce verdict/outcome exclusivity, append `verdict.imported`, derive facts from signed subject, and derive attempt as one more than held record verdicts when the exporter could not count it.
-- **Acceptance:** Import is idempotent, missing/untrusted keys are refused, derived attempt is deterministic, and races with local assessment yield exactly one record verdict/fact.
+- **Build:** Read `identity.trusted_keys`, verify pinned keys and optional chain segment, enforce signed-subject exclusivity, append `verdict.imported` without rewriting its signed bytes, derive facts from the signed subject, and derive a separate effective attempt as one more than held record verdicts when the exporter could not count it; store that effective value only in the local fact and import report.
+- **Acceptance:** Import is idempotent, missing/untrusted keys are refused, signed attempt remains unchanged, effective attempt is deterministic, and races with local assessment yield exactly one record verdict/fact.
 - **Verify:** Import, bad-key, bad-segment, and concurrent-local/import tests.
 
 ### R1-44: Discovery and followups
@@ -562,11 +562,11 @@ Only the capabilities needed by one reduced S2 fixture are implemented here: fil
 
 ### R1-51: Deterministic full and incremental audit bundles
 
-- **Refs:** AD §6.8, §7.13; TD-16; SA FR-F3, FR-F4.
+- **Refs:** AD §6.8, §7.2, §7.13; TD-16, TD-44; SA FR-F3, FR-F4.
 - **Depends:** R1-23, R1-27, R1-43, R1-50.
-- **Build:** Export deterministic tar bundles, standards, versions, verdicts, keys, head, incremental previous head, and verify `--against`.
-- **Acceptance:** Verification states trust tier and key trust source; tampered, truncated, rewritten, or discontinuous bundles fail.
-- **Verify:** Byte-identical export, incremental-chain, pinned-key, and against-witness tests.
+- **Build:** Export deterministic tar bundles, standards/DoDs with complete portable CEL artifacts, evidence/readback manifests, verdicts, keys, head and incremental previous head; verify artifact canonical bytes/type environments/domain digests and readback closure motifs without compiling or executing CEL; support `--against`.
+- **Acceptance:** Full/incremental bundles close over every referenced DoD/artifact/manifest; verification states trust tier/key source and rejects missing/altered/source-only artifacts plus tampered, malformed-closure, truncated, rewritten, or discontinuous bundles.
+- **Verify:** Byte-identical export, artifact mutation/missing-reference, readback terminal-batch, incremental-chain, pinned-key, and against-witness tests.
 
 ### R1-52: Retained provenance
 
@@ -578,11 +578,11 @@ Only the capabilities needed by one reduced S2 fixture are implemented here: fil
 
 ### R1-53: Binding readback lifecycle
 
-- **Refs:** AD §6.4, §7.11–§7.12; TD-23, TD-38; SA FR-I5.
+- **Refs:** AD §6.4, §7.2, §7.9, §7.11–§7.12; TD-23, TD-38, TD-44; SA FR-I5.
 - **Depends:** R1-39, R1-41, R1-48, R1-51.
-- **Build:** Resolve declared committed evidence, compare proposal/commit, and record early, mismatch, duplicate, missing, `not_executed`, and cancellation closure.
-- **Acceptance:** Different, duplicate, or overdue readback records a surface leak immediately; `not_executed` closes without a leak.
-- **Verify:** Frozen-clock readback state-machine suite.
+- **Build:** Resolve declared external committed evidence, execute the persisted portable readback artifact, choose at most one mismatch per signal with `early > evaluation_error > assertion_false`, and append the exact atomic signal/leak/escalation/`readback.closed` batches for success, mismatch, duplicate, duplicate+mismatch, missing, `not_executed`, and cancellation; return ordered escalation tuples.
+- **Acceptance:** Every transition is event-complete/replayable with exact closure reason and signal-id nullability; mismatch/duplicate transitions to leaked and cannot later emit missing; one signal cannot record two mismatch reasons; duplicate+mismatch opens and returns two escalations in fixed order; `not_executed`/cancellation close without leak.
+- **Verify:** Frozen-clock state-machine, mismatch-precedence, atomic rollback/race, closure replay, no-late-missing, signal-id invariant, portable-artifact digest, and ordered-escalation suites.
 
 ### R1-54: Structured logs and OpenTelemetry
 

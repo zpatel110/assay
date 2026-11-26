@@ -1,0 +1,61 @@
+{
+  "vectors": [
+    {
+      "id": "inline_non_bmp_key_and_declared_nulls",
+      "preimage_hex": "41535341592d45564944454e43452d4d414e49464553542d5631007b2261637475616c73223a7b22636f7374223a6e756c6c2c22746f6b656e73223a6e756c6c2c2277616c6c636c6f636b5f6d696e75746573223a6e756c6c7d2c22617274696661637473223a5b5d2c2265766964656e6365223a5b7b22657874726163745f6572726f72223a6e756c6c2c2266657463685f6572726f72223a6e756c6c2c2266657463685f7374617465223a227265736f6c766564222c22696e6c696e65223a7b226465636c617265645f6e756c6c223a6e756c6c2c22f0908080223a6e756c6c2c22ee8080223a22626d70227d2c226d656469615f74797065223a226170706c69636174696f6e2f6a736f6e222c226d757461626c65223a66616c73652c226e616d65223a22696e6c696e652d7265706f7274222c2270726f64756365645f6174223a6e756c6c2c2270726f64756365645f61745f736f75726365223a6e756c6c2c2270726f6475636572223a7b226964223a22776f726b65722d31222c226b696e64223a22776f726b6572222c2272756c657365745f736f7572636564223a6e756c6c2c2272756e5f6964223a6e756c6c2c22776f726b666c6f775f726566223a6e756c6c2c22776f726b666c6f775f736861223a6e756c6c7d2c2270726f64756365725f756e70696e6e6564223a66616c73652c22726566223a6e756c6c2c22736861323536223a2261616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161222c2273697a65223a322c22736e617073686f74223a6e756c6c2c22736f757263655f6472696674223a226e6f745f636865636b6564222c22736f757263655f6d61746368223a22756e6465636c61726564222c227374617465223a22636f6d7075746564227d5d2c22666f6c6c6f77757073223a5b5d2c226f7574636f6d655f6964223a226f7574636f6d652d696e6c696e65222c2270726f76656e616e6365223a6e756c6c2c227375626d697373696f6e5f646f645f76657273696f6e223a312c227461736b5f6964223a227461736b2d696e6c696e65222c22776f726b6572223a7b226167656e745f6964223a22776f726b65722d31222c226d6f64656c223a6e756c6c2c2270726f7669646572223a6e756c6c2c2276657273696f6e223a6e756c6c7d7d",
+      "digest": "283129243e1ad0ca7d8b84986a0faa7b967d930fe8440899e93b381184565aab",
+      "value": {
+        "task_id": "task-inline",
+        "outcome_id": "outcome-inline",
+        "submission_dod_version": 1,
+        "worker": {
+          "agent_id": "worker-1",
+          "model": null,
+          "provider": null,
+          "version": null
+        },
+        "artifacts": [],
+        "evidence": [
+          {
+            "name": "inline-report",
+            "media_type": "application/json",
+            "ref": null,
+            "inline": {
+              "declared_null": null,
+              "𐀀": null,
+              "": "bmp"
+            },
+            "fetch_state": "resolved",
+            "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "size": 2,
+            "producer": {
+              "kind": "worker",
+              "id": "worker-1",
+              "workflow_ref": null,
+              "workflow_sha": null,
+              "run_id": null,
+              "ruleset_sourced": null
+            },
+            "produced_at": null,
+            "produced_at_source": null,
+            "state": "computed",
+            "source_match": "undeclared",
+            "mutable": false,
+            "snapshot": null,
+            "extract_error": null,
+            "fetch_error": null,
+            "source_drift": "not_checked",
+            "producer_unpinned": false
+          }
+        ],
+        "provenance": null,
+        "actuals": {
+          "tokens": null,
+          "wallclock_minutes": null,
+          "cost": null
+        },
+        "followups": []
+      }
+    }
+  ]
+}

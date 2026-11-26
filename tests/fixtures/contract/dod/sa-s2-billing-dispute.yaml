@@ -1,0 +1,48 @@
+schema: assay/v0.1
+task: resolve-billing-dispute-4821
+task_type: billing-dispute
+work_type: delivery
+assigned_to: support-agent-3
+dod:
+  reason: confirmation window raised from 24h to 48h after policy change
+  extends: packs/business-ops/billing-dispute@1
+  evidence:
+    refund-record: {source: https://refunds.acme.internal/api/refunds/*, state: recommended}
+    crm-record: {source: https://crm.acme.internal/api/cases/*, state: observed}
+    message-log: {source: https://crm.acme.internal/api/messages/*, state: observed}
+  context:
+    policy_limit:
+      resolver: https
+      url: https://policy.acme.internal/refund-limit?tier={crm_record.customer.tier}
+      select: limit
+      timeout: 5s
+  criteria:
+    - id: within-policy
+      check: deterministic
+      assert: refund_record.amount <= context.policy_limit
+      evidence: [refund-record, crm-record]
+    - id: crm-updated
+      check: deterministic
+      assert: crm_record.status == "resolved" && has(crm_record.resolution_notes)
+      evidence: [crm-record]
+    - id: customer-confirmed
+      check: deterministic
+      assert: message_log.confirmation_received_within_hours <= 48
+      evidence: [message-log]
+    - id: tone
+      check: rubric
+      rubric: Empathetic, takes ownership, no blame on the customer, follows brand voice guide.
+      threshold: 0.8
+      evidence: [message-log]
+    - id: large-refund-signoff
+      check: human
+      when: refund_record.amount > 500
+      binding: true
+      evidence: [refund-record, message-log]
+  readback:
+    evidence:
+      refund-record: {source: https://refunds.acme.internal/api/refunds/*, state: committed}
+    assert: committed.refund_record.amount == proposal.refund_record.amount
+    expected_within: 24h
+budget: {tokens: 150_000, wallclock_minutes: 30}
+audit: {sample_rate: 0.05}

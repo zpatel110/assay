@@ -1,0 +1,6541 @@
+{
+  "$defs": {
+    "Actor": {
+      "additionalProperties": false,
+      "description": "A recorded or caller-supplied actor, written ``KIND:ID``.",
+      "properties": {
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "kind": {
+          "enum": [
+            "human",
+            "orchestrator",
+            "worker",
+            "assay"
+          ],
+          "title": "Kind",
+          "type": "string"
+        }
+      },
+      "required": [
+        "kind",
+        "id"
+      ],
+      "title": "Actor",
+      "type": "object"
+    },
+    "Actuals": {
+      "additionalProperties": false,
+      "properties": {
+        "cost": {
+          "anyOf": [
+            {
+              "maxLength": 256,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Cost"
+        },
+        "tokens": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Tokens"
+        },
+        "wallclock_minutes": {
+          "anyOf": [
+            {
+              "maxLength": 256,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Wallclock Minutes"
+        }
+      },
+      "title": "Actuals",
+      "type": "object"
+    },
+    "Artifact": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "media_type": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Media Type"
+        },
+        "producer": {
+          "$ref": "#/$defs/ArtifactProducer"
+        },
+        "ref": {
+          "title": "Ref",
+          "type": "string"
+        },
+        "sha256": {
+          "anyOf": [
+            {
+              "pattern": "^[0-9a-f]{64}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Sha256"
+        },
+        "type": {
+          "title": "Type",
+          "type": "string"
+        },
+        "version": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Version"
+        }
+      },
+      "required": [
+        "id",
+        "type",
+        "ref",
+        "producer"
+      ],
+      "title": "Artifact",
+      "type": "object"
+    },
+    "ArtifactProducer": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "kind": {
+          "enum": [
+            "worker",
+            "resolver",
+            "git",
+            "github-actions",
+            "human"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "ruleset_sourced": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Ruleset Sourced"
+        },
+        "run_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Run Id"
+        },
+        "workflow_ref": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Workflow Ref"
+        },
+        "workflow_sha": {
+          "anyOf": [
+            {
+              "pattern": "^[0-9a-f]{40}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Workflow Sha"
+        }
+      },
+      "required": [
+        "kind",
+        "id"
+      ],
+      "title": "ArtifactProducer",
+      "type": "object"
+    },
+    "AssertionTypeEnv": {
+      "additionalProperties": false,
+      "properties": {
+        "environment_digest": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Environment Digest",
+          "type": "string"
+        },
+        "profile": {
+          "const": "assay/cel-profile-v1",
+          "default": "assay/cel-profile-v1",
+          "title": "Profile",
+          "type": "string"
+        },
+        "schema": {
+          "const": "assay/cel-type-env-v1",
+          "default": "assay/cel-type-env-v1",
+          "title": "Schema",
+          "type": "string"
+        },
+        "variables": {
+          "items": {
+            "$ref": "#/$defs/CelVariableDecl"
+          },
+          "title": "Variables",
+          "type": "array"
+        }
+      },
+      "required": [
+        "variables",
+        "environment_digest"
+      ],
+      "title": "AssertionTypeEnv",
+      "type": "object"
+    },
+    "AssessmentConfig": {
+      "additionalProperties": false,
+      "properties": {
+        "escalate_after": {
+          "default": 3,
+          "minimum": 1,
+          "title": "Escalate After",
+          "type": "integer"
+        },
+        "max_retries": {
+          "default": 2,
+          "minimum": 0,
+          "title": "Max Retries",
+          "type": "integer"
+        }
+      },
+      "title": "AssessmentConfig",
+      "type": "object"
+    },
+    "AssessmentFailedV1": {
+      "additionalProperties": false,
+      "properties": {
+        "cause": {
+          "$ref": "#/$defs/AssessmentFailureCauseV1"
+        },
+        "consecutive_failures": {
+          "minimum": 1,
+          "title": "Consecutive Failures",
+          "type": "integer"
+        },
+        "criterion_id": {
+          "anyOf": [
+            {
+              "maxLength": 256,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Criterion Id"
+        },
+        "failure_id": {
+          "pattern": "^[0-7][0-9A-HJKMNP-TV-Z]{25}$",
+          "title": "Failure Id",
+          "type": "string"
+        },
+        "gate": {
+          "anyOf": [
+            {
+              "maximum": 3,
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Gate"
+        },
+        "internal_attempts": {
+          "minimum": 1,
+          "title": "Internal Attempts",
+          "type": "integer"
+        },
+        "outcome_id": {
+          "maxLength": 256,
+          "minLength": 1,
+          "title": "Outcome Id",
+          "type": "string"
+        },
+        "task_id": {
+          "maxLength": 256,
+          "minLength": 1,
+          "title": "Task Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "failure_id",
+        "task_id",
+        "outcome_id",
+        "cause",
+        "internal_attempts",
+        "consecutive_failures"
+      ],
+      "title": "AssessmentFailedV1",
+      "type": "object"
+    },
+    "AssessmentFailureCauseV1": {
+      "additionalProperties": false,
+      "properties": {
+        "code": {
+          "title": "Code",
+          "type": "string"
+        },
+        "criterion_id": {
+          "anyOf": [
+            {
+              "maxLength": 256,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Criterion Id"
+        },
+        "dependency": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Dependency"
+        },
+        "gate": {
+          "anyOf": [
+            {
+              "maximum": 3,
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Gate"
+        },
+        "retryable": {
+          "title": "Retryable",
+          "type": "boolean"
+        },
+        "safe_message": {
+          "title": "Safe Message",
+          "type": "string"
+        }
+      },
+      "required": [
+        "code",
+        "retryable",
+        "safe_message"
+      ],
+      "title": "AssessmentFailureCauseV1",
+      "type": "object"
+    },
+    "AssessmentRecord": {
+      "additionalProperties": false,
+      "properties": {
+        "check_runner": {
+          "title": "Check Runner",
+          "type": "string"
+        },
+        "check_runner_version": {
+          "title": "Check Runner Version",
+          "type": "string"
+        },
+        "context_values": {
+          "items": {
+            "$ref": "#/$defs/ContextValueRecord"
+          },
+          "title": "Context Values",
+          "type": "array"
+        },
+        "criteria": {
+          "items": {
+            "$ref": "#/$defs/CriterionResultRecord"
+          },
+          "title": "Criteria",
+          "type": "array"
+        },
+        "effective_configuration": {
+          "$ref": "#/$defs/EffectivePolicy"
+        },
+        "executed_artifact_digests": {
+          "items": {
+            "pattern": "^[0-9a-f]{64}$",
+            "type": "string"
+          },
+          "title": "Executed Artifact Digests",
+          "type": "array"
+        },
+        "prior_failure_ids": {
+          "default": [],
+          "items": {
+            "pattern": "^[0-7][0-9A-HJKMNP-TV-Z]{25}$",
+            "type": "string"
+          },
+          "title": "Prior Failure Ids",
+          "type": "array"
+        },
+        "schema": {
+          "const": "assay/v0.1",
+          "default": "assay/v0.1",
+          "title": "Schema",
+          "type": "string"
+        },
+        "trust_tier": {
+          "enum": [
+            "co-located",
+            "separated"
+          ],
+          "title": "Trust Tier",
+          "type": "string"
+        },
+        "warnings": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/SafeError"
+          },
+          "title": "Warnings",
+          "type": "array"
+        }
+      },
+      "required": [
+        "criteria",
+        "context_values",
+        "check_runner",
+        "check_runner_version",
+        "executed_artifact_digests",
+        "trust_tier",
+        "effective_configuration"
+      ],
+      "title": "AssessmentRecord",
+      "type": "object"
+    },
+    "AuditPolicy": {
+      "additionalProperties": false,
+      "properties": {
+        "sample_rate": {
+          "default": 500,
+          "maximum": 10000,
+          "minimum": 0,
+          "title": "Sample Rate",
+          "type": "integer"
+        }
+      },
+      "title": "AuditPolicy",
+      "type": "object"
+    },
+    "AuditRequestedV1": {
+      "additionalProperties": false,
+      "properties": {
+        "review": {
+          "$ref": "#/$defs/AuditReview"
+        },
+        "selection": {
+          "$ref": "#/$defs/AuditSelection"
+        }
+      },
+      "required": [
+        "review",
+        "selection"
+      ],
+      "title": "AuditRequestedV1",
+      "type": "object"
+    },
+    "AuditReview": {
+      "additionalProperties": false,
+      "properties": {
+        "audit_id": {
+          "pattern": "^[0-7][0-9A-HJKMNP-TV-Z]{25}$",
+          "title": "Audit Id",
+          "type": "string"
+        },
+        "criterion_id": {
+          "anyOf": [
+            {
+              "maxLength": 256,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Criterion Id"
+        },
+        "gap": {
+          "default": false,
+          "title": "Gap",
+          "type": "boolean"
+        },
+        "reason": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Reason"
+        },
+        "requested_at": {
+          "format": "date-time",
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T(?:[01][0-9]|2[0-3]):[0-5][0-9]:[0-5][0-9](?:\\.[0-9]{1,6})?Z$",
+          "title": "Requested At",
+          "type": "string"
+        },
+        "result": {
+          "anyOf": [
+            {
+              "enum": [
+                "agree",
+                "disagree"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Result"
+        },
+        "reviewer": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Actor"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "schema": {
+          "const": "assay/v0.1",
+          "default": "assay/v0.1",
+          "title": "Schema",
+          "type": "string"
+        },
+        "verdict_id": {
+          "pattern": "^[0-7][0-9A-HJKMNP-TV-Z]{25}$",
+          "title": "Verdict Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "audit_id",
+        "verdict_id",
+        "requested_at"
+      ],
+      "title": "AuditReview",
+      "type": "object"
+    },
+    "AuditReviewedV1": {
+      "additionalProperties": false,
+      "properties": {
+        "review": {
+          "$ref": "#/$defs/AuditReview"
+        },
+        "signed_request": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/SignedRequestProof"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "required": [
+        "review"
+      ],
+      "title": "AuditReviewedV1",
+      "type": "object"
+    },
+    "AuditSelection": {
+      "additionalProperties": false,
+      "properties": {
+        "algorithm": {
+          "const": "audit-v1",
+          "default": "audit-v1",
+          "title": "Algorithm",
+          "type": "string"
+        },
+        "effective_rate": {
+          "maximum": 10000,
+          "minimum": 0,
+          "title": "Effective Rate",
+          "type": "integer"
+        },
+        "reason": {
+          "enum": [
+            "base_rate",
+            "window_floor",
+            "new_agent_first_n",
+            "flagged"
+          ],
+          "title": "Reason",
+          "type": "string"
+        },
+        "seed_prefix": {
+          "pattern": "^[0-9a-f]{16}$",
+          "title": "Seed Prefix",
+          "type": "string"
+        }
+      },
+      "required": [
+        "seed_prefix",
+        "effective_rate",
+        "reason"
+      ],
+      "title": "AuditSelection",
+      "type": "object"
+    },
+    "Budget": {
+      "additionalProperties": false,
+      "properties": {
+        "cost": {
+          "anyOf": [
+            {
+              "maxLength": 256,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Cost"
+        },
+        "tokens": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Tokens"
+        },
+        "wallclock_minutes": {
+          "anyOf": [
+            {
+              "maxLength": 256,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Wallclock Minutes"
+        }
+      },
+      "title": "Budget",
+      "type": "object"
+    },
+    "BudgetConfig": {
+      "additionalProperties": false,
+      "properties": {
+        "cost": {
+          "anyOf": [
+            {
+              "maxLength": 256,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Cost"
+        },
+        "on_breach": {
+          "default": "escalate",
+          "enum": [
+            "escalate",
+            "record"
+          ],
+          "title": "On Breach",
+          "type": "string"
+        },
+        "tokens": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Tokens"
+        },
+        "wallclock_minutes": {
+          "anyOf": [
+            {
+              "maxLength": 256,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Wallclock Minutes"
+        }
+      },
+      "title": "BudgetConfig",
+      "type": "object"
+    },
+    "CalibrationConfig": {
+      "additionalProperties": false,
+      "properties": {
+        "signal_window": {
+          "default": "30d",
+          "pattern": "^[1-9][0-9]*(?:ms|s|m|h|d)$",
+          "title": "Signal Window",
+          "type": "string"
+        }
+      },
+      "title": "CalibrationConfig",
+      "type": "object"
+    },
+    "CalibrationExample": {
+      "additionalProperties": false,
+      "properties": {
+        "clause_grades": {
+          "$ref": "#/$defs/FrozenMapping_str_int_"
+        },
+        "evidence_hashes": {
+          "items": {
+            "pattern": "^[0-9a-f]{64}$",
+            "type": "string"
+          },
+          "title": "Evidence Hashes",
+          "type": "array"
+        },
+        "example_id": {
+          "pattern": "^[0-7][0-9A-HJKMNP-TV-Z]{25}$",
+          "title": "Example Id",
+          "type": "string"
+        },
+        "rationale": {
+          "title": "Rationale",
+          "type": "string"
+        },
+        "recorded_at": {
+          "format": "date-time",
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T(?:[01][0-9]|2[0-3]):[0-5][0-9]:[0-5][0-9](?:\\.[0-9]{1,6})?Z$",
+          "title": "Recorded At",
+          "type": "string"
+        },
+        "rubric_id": {
+          "title": "Rubric Id",
+          "type": "string"
+        },
+        "schema": {
+          "const": "assay/v0.1",
+          "default": "assay/v0.1",
+          "title": "Schema",
+          "type": "string"
+        }
+      },
+      "required": [
+        "example_id",
+        "rubric_id",
+        "evidence_hashes",
+        "clause_grades",
+        "rationale",
+        "recorded_at"
+      ],
+      "title": "CalibrationExample",
+      "type": "object"
+    },
+    "CalibrationExampleAddedV1": {
+      "additionalProperties": false,
+      "properties": {
+        "example": {
+          "$ref": "#/$defs/CalibrationExample"
+        }
+      },
+      "required": [
+        "example"
+      ],
+      "title": "CalibrationExampleAddedV1",
+      "type": "object"
+    },
+    "CalibrationRunCompletedV1": {
+      "additionalProperties": false,
+      "properties": {
+        "completed_at": {
+          "format": "date-time",
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T(?:[01][0-9]|2[0-3]):[0-5][0-9]:[0-5][0-9](?:\\.[0-9]{1,6})?Z$",
+          "title": "Completed At",
+          "type": "string"
+        },
+        "report": {
+          "$ref": "#/$defs/CalibrationRunReport"
+        },
+        "run_id": {
+          "pattern": "^[0-7][0-9A-HJKMNP-TV-Z]{25}$",
+          "title": "Run Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "run_id",
+        "report",
+        "completed_at"
+      ],
+      "title": "CalibrationRunCompletedV1",
+      "type": "object"
+    },
+    "CalibrationRunFailedV1": {
+      "additionalProperties": false,
+      "properties": {
+        "error": {
+          "$ref": "#/$defs/ErrorDetail"
+        },
+        "failed_at": {
+          "format": "date-time",
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T(?:[01][0-9]|2[0-3]):[0-5][0-9]:[0-5][0-9](?:\\.[0-9]{1,6})?Z$",
+          "title": "Failed At",
+          "type": "string"
+        },
+        "run_id": {
+          "pattern": "^[0-7][0-9A-HJKMNP-TV-Z]{25}$",
+          "title": "Run Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "run_id",
+        "error",
+        "failed_at"
+      ],
+      "title": "CalibrationRunFailedV1",
+      "type": "object"
+    },
+    "CalibrationRunReport": {
+      "additionalProperties": false,
+      "properties": {
+        "agreement": {
+          "maximum": 10000,
+          "minimum": 0,
+          "title": "Agreement",
+          "type": "integer"
+        },
+        "completed_at": {
+          "format": "date-time",
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T(?:[01][0-9]|2[0-3]):[0-5][0-9]:[0-5][0-9](?:\\.[0-9]{1,6})?Z$",
+          "title": "Completed At",
+          "type": "string"
+        },
+        "example_count": {
+          "minimum": 1,
+          "title": "Example Count",
+          "type": "integer"
+        },
+        "per_clause": {
+          "$ref": "#/$defs/FrozenMapping_str_Annotated_int__FieldInfo_annotation_NoneType__required_True__metadata__Ge_ge_0___Le_le_10000_____AfterValidator__"
+        },
+        "rubric_id": {
+          "title": "Rubric Id",
+          "type": "string"
+        },
+        "run_id": {
+          "pattern": "^[0-7][0-9A-HJKMNP-TV-Z]{25}$",
+          "title": "Run Id",
+          "type": "string"
+        },
+        "schema": {
+          "const": "assay/v0.1",
+          "default": "assay/v0.1",
+          "title": "Schema",
+          "type": "string"
+        },
+        "started_at": {
+          "format": "date-time",
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T(?:[01][0-9]|2[0-3]):[0-5][0-9]:[0-5][0-9](?:\\.[0-9]{1,6})?Z$",
+          "title": "Started At",
+          "type": "string"
+        }
+      },
+      "required": [
+        "run_id",
+        "rubric_id",
+        "example_count",
+        "agreement",
+        "per_clause",
+        "started_at",
+        "completed_at"
+      ],
+      "title": "CalibrationRunReport",
+      "type": "object"
+    },
+    "CalibrationRunStartedV1": {
+      "additionalProperties": false,
+      "properties": {
+        "example_ids": {
+          "items": {
+            "pattern": "^[0-7][0-9A-HJKMNP-TV-Z]{25}$",
+            "type": "string"
+          },
+          "title": "Example Ids",
+          "type": "array"
+        },
+        "rubric_id": {
+          "title": "Rubric Id",
+          "type": "string"
+        },
+        "run_id": {
+          "pattern": "^[0-7][0-9A-HJKMNP-TV-Z]{25}$",
+          "title": "Run Id",
+          "type": "string"
+        },
+        "started_at": {
+          "format": "date-time",
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T(?:[01][0-9]|2[0-3]):[0-5][0-9]:[0-5][0-9](?:\\.[0-9]{1,6})?Z$",
+          "title": "Started At",
+          "type": "string"
+        }
+      },
+      "required": [
+        "run_id",
+        "rubric_id",
+        "example_ids",
+        "started_at"
+      ],
+      "title": "CalibrationRunStartedV1",
+      "type": "object"
+    },
+    "CelFieldDecl": {
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "type": {
+          "$ref": "#/$defs/CelTypeRef"
+        }
+      },
+      "required": [
+        "name",
+        "type"
+      ],
+      "title": "CelFieldDecl",
+      "type": "object"
+    },
+    "CelTypeRef": {
+      "additionalProperties": false,
+      "properties": {
+        "element": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/CelTypeRef"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "fields": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/CelFieldDecl"
+          },
+          "title": "Fields",
+          "type": "array"
+        },
+        "key": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/CelTypeRef"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "kind": {
+          "enum": [
+            "dyn",
+            "null",
+            "bool",
+            "int",
+            "double",
+            "string",
+            "timestamp",
+            "duration",
+            "list",
+            "map",
+            "object"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "object_name": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Object Name"
+        },
+        "value": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/CelTypeRef"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "required": [
+        "kind"
+      ],
+      "title": "CelTypeRef",
+      "type": "object"
+    },
+    "CelVariableDecl": {
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "type": {
+          "$ref": "#/$defs/CelTypeRef"
+        }
+      },
+      "required": [
+        "name",
+        "type"
+      ],
+      "title": "CelVariableDecl",
+      "type": "object"
+    },
+    "CompiledCriterion": {
+      "additionalProperties": false,
+      "properties": {
+        "assertion": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/PortableCelArtifact"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "criterion": {
+          "$ref": "#/$defs/Criterion"
+        },
+        "guard": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/PortableCelArtifact"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "guard_dependencies": {
+          "$ref": "#/$defs/GuardDependencyPlan"
+        }
+      },
+      "required": [
+        "criterion",
+        "guard_dependencies"
+      ],
+      "title": "CompiledCriterion",
+      "type": "object"
+    },
+    "ContextBinding": {
+      "additionalProperties": false,
+      "properties": {
+        "resolver": {
+          "title": "Resolver",
+          "type": "string"
+        },
+        "select": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Select"
+        },
+        "timeout": {
+          "default": "5s",
+          "pattern": "^[1-9][0-9]*(?:ms|s|m|h|d)$",
+          "title": "Timeout",
+          "type": "string"
+        },
+        "url": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Url"
+        },
+        "value": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ExtractedValue"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "required": [
+        "resolver"
+      ],
+      "title": "ContextBinding",
+      "type": "object"
+    },
+    "ContextValueRecord": {
+      "additionalProperties": false,
+      "properties": {
+        "mode": {
+          "enum": [
+            "live",
+            "reused"
+          ],
+          "title": "Mode",
+          "type": "string"
+        },
+        "name": {
+          "maxLength": 256,
+          "minLength": 1,
+          "title": "Name",
+          "type": "string"
+        },
+        "resolver": {
+          "title": "Resolver",
+          "type": "string"
+        },
+        "response_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Response Sha256",
+          "type": "string"
+        },
+        "source": {
+          "title": "Source",
+          "type": "string"
+        },
+        "value": {
+          "$ref": "#/$defs/ExtractedValue"
+        }
+      },
+      "required": [
+        "name",
+        "value",
+        "resolver",
+        "source",
+        "response_sha256",
+        "mode"
+      ],
+      "title": "ContextValueRecord",
+      "type": "object"
+    },
+    "Criterion": {
+      "additionalProperties": false,
+      "properties": {
+        "assert": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Assert"
+        },
+        "binding": {
+          "default": false,
+          "title": "Binding",
+          "type": "boolean"
+        },
+        "check": {
+          "enum": [
+            "deterministic",
+            "rubric",
+            "human"
+          ],
+          "title": "Check",
+          "type": "string"
+        },
+        "deadline": {
+          "anyOf": [
+            {
+              "pattern": "^[1-9][0-9]*(?:ms|s|m|h|d)$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Deadline"
+        },
+        "evidence": {
+          "default": [],
+          "items": {
+            "maxLength": 256,
+            "minLength": 1,
+            "type": "string"
+          },
+          "title": "Evidence",
+          "type": "array"
+        },
+        "gating": {
+          "default": true,
+          "title": "Gating",
+          "type": "boolean"
+        },
+        "id": {
+          "maxLength": 256,
+          "minLength": 1,
+          "title": "Id",
+          "type": "string"
+        },
+        "min_state": {
+          "anyOf": [
+            {
+              "enum": [
+                "modeled",
+                "predicted",
+                "recommended",
+                "computed",
+                "observed"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Min State"
+        },
+        "on_timeout": {
+          "anyOf": [
+            {
+              "enum": [
+                "reject",
+                "hold"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "On Timeout"
+        },
+        "rubric": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Rubric"
+        },
+        "runner": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Runner"
+        },
+        "runner_sha256": {
+          "anyOf": [
+            {
+              "pattern": "^[0-9a-f]{64}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Runner Sha256"
+        },
+        "threshold": {
+          "anyOf": [
+            {
+              "maximum": 10000,
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Threshold"
+        },
+        "when": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "When"
+        }
+      },
+      "required": [
+        "id",
+        "check"
+      ],
+      "title": "Criterion",
+      "type": "object"
+    },
+    "CriterionResultRecord": {
+      "additionalProperties": false,
+      "properties": {
+        "check": {
+          "enum": [
+            "integrity",
+            "deterministic",
+            "rubric",
+            "human",
+            "policy"
+          ],
+          "title": "Check",
+          "type": "string"
+        },
+        "criterion_id": {
+          "maxLength": 256,
+          "minLength": 1,
+          "title": "Criterion Id",
+          "type": "string"
+        },
+        "escalation_id": {
+          "anyOf": [
+            {
+              "pattern": "^[0-7][0-9A-HJKMNP-TV-Z]{25}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Escalation Id"
+        },
+        "evidence": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/EvidenceUse"
+          },
+          "title": "Evidence",
+          "type": "array"
+        },
+        "expected": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/JsonValue"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "gating": {
+          "title": "Gating",
+          "type": "boolean"
+        },
+        "observed": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/JsonValue"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "reason": {
+          "title": "Reason",
+          "type": "string"
+        },
+        "rubric": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/RubricAssessment"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "status": {
+          "enum": [
+            "pass",
+            "fail",
+            "skipped",
+            "informational",
+            "open"
+          ],
+          "title": "Status",
+          "type": "string"
+        }
+      },
+      "required": [
+        "criterion_id",
+        "check",
+        "gating",
+        "status",
+        "reason"
+      ],
+      "title": "CriterionResultRecord",
+      "type": "object"
+    },
+    "DecimalLexeme": {
+      "additionalProperties": false,
+      "description": "Tagged exact decimal parsed from YAML or other lexical input.",
+      "properties": {
+        "kind": {
+          "const": "decimal",
+          "default": "decimal",
+          "title": "Kind",
+          "type": "string"
+        },
+        "text": {
+          "maxLength": 256,
+          "title": "Text",
+          "type": "string"
+        }
+      },
+      "required": [
+        "text"
+      ],
+      "title": "DecimalLexeme",
+      "type": "object"
+    },
+    "DefinitionOfDone": {
+      "additionalProperties": false,
+      "properties": {
+        "author": {
+          "$ref": "#/$defs/Actor"
+        },
+        "body_hash": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Body Hash",
+          "type": "string"
+        },
+        "compilation": {
+          "$ref": "#/$defs/DodCompilation"
+        },
+        "context": {
+          "$ref": "#/$defs/FrozenMapping_Annotated_str__StringConstraints__AfterValidator__ContextBinding_"
+        },
+        "criteria": {
+          "items": {
+            "$ref": "#/$defs/Criterion"
+          },
+          "title": "Criteria",
+          "type": "array"
+        },
+        "evidence": {
+          "$ref": "#/$defs/FrozenMapping_Annotated_str__StringConstraints__AfterValidator__SourceDecl_"
+        },
+        "readback": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ReadbackContract"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "reason": {
+          "title": "Reason",
+          "type": "string"
+        },
+        "recorded_at": {
+          "format": "date-time",
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T(?:[01][0-9]|2[0-3]):[0-5][0-9]:[0-5][0-9](?:\\.[0-9]{1,6})?Z$",
+          "title": "Recorded At",
+          "type": "string"
+        },
+        "schema": {
+          "const": "assay/v0.1",
+          "default": "assay/v0.1",
+          "title": "Schema",
+          "type": "string"
+        },
+        "standard": {
+          "$ref": "#/$defs/StandardIdentity"
+        },
+        "task_id": {
+          "maxLength": 256,
+          "minLength": 1,
+          "title": "Task Id",
+          "type": "string"
+        },
+        "version": {
+          "minimum": 1,
+          "title": "Version",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "task_id",
+        "version",
+        "author",
+        "reason",
+        "recorded_at",
+        "standard",
+        "evidence",
+        "context",
+        "criteria",
+        "readback",
+        "compilation",
+        "body_hash"
+      ],
+      "title": "DefinitionOfDone",
+      "type": "object"
+    },
+    "DodCompilation": {
+      "additionalProperties": false,
+      "properties": {
+        "compilation_digest": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Compilation Digest",
+          "type": "string"
+        },
+        "criteria": {
+          "items": {
+            "$ref": "#/$defs/CompiledCriterion"
+          },
+          "title": "Criteria",
+          "type": "array"
+        },
+        "evidence_aliases": {
+          "items": {
+            "$ref": "#/$defs/EvidenceAlias"
+          },
+          "title": "Evidence Aliases",
+          "type": "array"
+        },
+        "readback": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/PortableCelArtifact"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "schema": {
+          "const": "assay/compilation-v1",
+          "default": "assay/compilation-v1",
+          "title": "Schema",
+          "type": "string"
+        }
+      },
+      "required": [
+        "evidence_aliases",
+        "criteria",
+        "compilation_digest"
+      ],
+      "title": "DodCompilation",
+      "type": "object"
+    },
+    "DodVersionRecordedV1": {
+      "additionalProperties": false,
+      "properties": {
+        "assigned_to": {
+          "anyOf": [
+            {
+              "maxLength": 256,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Assigned To"
+        },
+        "dod": {
+          "$ref": "#/$defs/DefinitionOfDone"
+        },
+        "previous_version": {
+          "minimum": 1,
+          "title": "Previous Version",
+          "type": "integer"
+        },
+        "signed_request": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/SignedRequestProof"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "standard_recorded": {
+          "title": "Standard Recorded",
+          "type": "boolean"
+        },
+        "task_id": {
+          "maxLength": 256,
+          "minLength": 1,
+          "title": "Task Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "task_id",
+        "dod",
+        "previous_version",
+        "assigned_to",
+        "standard_recorded"
+      ],
+      "title": "DodVersionRecordedV1",
+      "type": "object"
+    },
+    "EffectiveAuditPolicy": {
+      "additionalProperties": false,
+      "properties": {
+        "flagged_rate": {
+          "maximum": 10000,
+          "minimum": 0,
+          "title": "Flagged Rate",
+          "type": "integer"
+        },
+        "floor_per_window": {
+          "minimum": 0,
+          "title": "Floor Per Window",
+          "type": "integer"
+        },
+        "new_agent_first_n": {
+          "minimum": 0,
+          "title": "New Agent First N",
+          "type": "integer"
+        },
+        "sample_rate": {
+          "maximum": 10000,
+          "minimum": 0,
+          "title": "Sample Rate",
+          "type": "integer"
+        },
+        "window_days": {
+          "minimum": 1,
+          "title": "Window Days",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "sample_rate",
+        "window_days",
+        "floor_per_window",
+        "new_agent_first_n",
+        "flagged_rate"
+      ],
+      "title": "EffectiveAuditPolicy",
+      "type": "object"
+    },
+    "EffectiveJudgePolicy": {
+      "additionalProperties": false,
+      "properties": {
+        "base_url_origin": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Base Url Origin"
+        },
+        "distinct_model": {
+          "enum": [
+            "warn",
+            "strict"
+          ],
+          "title": "Distinct Model",
+          "type": "string"
+        },
+        "max_evidence_tokens": {
+          "minimum": 1,
+          "title": "Max Evidence Tokens",
+          "type": "integer"
+        },
+        "min_confidence": {
+          "maximum": 10000,
+          "minimum": 0,
+          "title": "Min Confidence",
+          "type": "integer"
+        },
+        "model": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Model"
+        },
+        "on_injection": {
+          "enum": [
+            "open",
+            "fail",
+            "record"
+          ],
+          "title": "On Injection",
+          "type": "string"
+        },
+        "on_low_confidence": {
+          "enum": [
+            "record",
+            "escalate"
+          ],
+          "title": "On Low Confidence",
+          "type": "string"
+        },
+        "provider": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Provider"
+        },
+        "token_budget": {
+          "minimum": 1,
+          "title": "Token Budget",
+          "type": "integer"
+        },
+        "variants": {
+          "minimum": 1,
+          "title": "Variants",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "provider",
+        "model",
+        "base_url_origin",
+        "distinct_model",
+        "variants",
+        "min_confidence",
+        "on_low_confidence",
+        "on_injection",
+        "max_evidence_tokens",
+        "token_budget"
+      ],
+      "title": "EffectiveJudgePolicy",
+      "type": "object"
+    },
+    "EffectivePolicy": {
+      "additionalProperties": false,
+      "properties": {
+        "assessment": {
+          "$ref": "#/$defs/AssessmentConfig"
+        },
+        "audit": {
+          "$ref": "#/$defs/EffectiveAuditPolicy"
+        },
+        "budget": {
+          "$ref": "#/$defs/BudgetConfig"
+        },
+        "calibration": {
+          "$ref": "#/$defs/CalibrationConfig"
+        },
+        "escalation": {
+          "$ref": "#/$defs/EscalationConfig"
+        },
+        "evidence": {
+          "$ref": "#/$defs/EvidenceConfig"
+        },
+        "followup": {
+          "$ref": "#/$defs/FollowupConfig"
+        },
+        "independence": {
+          "$ref": "#/$defs/IndependenceConfig"
+        },
+        "judge": {
+          "$ref": "#/$defs/EffectiveJudgePolicy"
+        },
+        "policy": {
+          "$ref": "#/$defs/PolicyConfig"
+        },
+        "provenance": {
+          "$ref": "#/$defs/ProvenanceConfig"
+        },
+        "readback": {
+          "$ref": "#/$defs/ReadbackConfig"
+        },
+        "rubric": {
+          "$ref": "#/$defs/RubricConfig"
+        },
+        "sandbox": {
+          "$ref": "#/$defs/SandboxConfig"
+        },
+        "workspace": {
+          "$ref": "#/$defs/WorkspaceConfig"
+        }
+      },
+      "required": [
+        "workspace",
+        "judge",
+        "rubric",
+        "assessment",
+        "evidence",
+        "provenance",
+        "readback",
+        "budget",
+        "escalation",
+        "followup",
+        "policy",
+        "audit",
+        "calibration",
+        "independence",
+        "sandbox"
+      ],
+      "title": "EffectivePolicy",
+      "type": "object"
+    },
+    "ErrorDetail": {
+      "additionalProperties": false,
+      "description": "The serialized form of an error or warning; every field is registry-checked (D1–D4).",
+      "properties": {
+        "code": {
+          "anyOf": [
+            {
+              "enum": [
+                "cli_usage",
+                "input_unreadable",
+                "input_malformed",
+                "bundle_unreadable",
+                "validation_failed",
+                "context_value_missing",
+                "snapshot_too_large",
+                "judge_budget_exceeded",
+                "invalid_actor",
+                "actor_reserved",
+                "actor_required",
+                "operation_forbidden",
+                "independence_violation",
+                "signature_required",
+                "signature_missing",
+                "signature_malformed",
+                "signature_namespace_mismatch",
+                "signature_body_mismatch",
+                "signature_workspace_mismatch",
+                "signature_expired",
+                "signature_invalid",
+                "signature_nonce_reused",
+                "untrusted_verdict",
+                "trusted_keys_missing",
+                "trusted_keys_invalid",
+                "chain_segment_invalid",
+                "not_found",
+                "idempotency_conflict",
+                "task_cancelled",
+                "record_verdict_exists",
+                "readback_cancelled",
+                "readback_already_closed",
+                "state_conflict",
+                "facade_closed",
+                "configuration_error",
+                "judge_not_configured",
+                "pack_not_found",
+                "plugin_not_found",
+                "plugin_duplicate",
+                "plugin_invalid",
+                "template_author_unavailable",
+                "assessment_failed",
+                "dependency_failure",
+                "store_busy",
+                "store_failure",
+                "integrity_failure",
+                "compiled_artifact_corrupt",
+                "compiled_artifact_digest_mismatch",
+                "compiled_type_environment_mismatch",
+                "compiled_contract_invalid",
+                "compiled_recompile_mismatch",
+                "compiled_artifact_unsupported",
+                "compiled_artifact_version_unsupported",
+                "compiled_profile_unsupported",
+                "key_permissions",
+                "signer_unavailable",
+                "plugin_failure",
+                "canonicalization_failed",
+                "activation_contract_invalid",
+                "shared_fetch_closed",
+                "shared_fetch_scope_mismatch",
+                "internal_error",
+                "interrupted",
+                "output_failure",
+                "decision_rejected",
+                "decision_escalated"
+              ],
+              "type": "string"
+            },
+            {
+              "enum": [
+                "separation_writable_path",
+                "separation_unverified",
+                "judge_model_unknown",
+                "sweep_conflict"
+              ],
+              "type": "string"
+            }
+          ],
+          "title": "Code"
+        },
+        "context": {
+          "patternProperties": {
+            "^[a-z][a-z0-9_]{0,63}$": {
+              "$ref": "#/$defs/JsonValue"
+            }
+          },
+          "title": "Context",
+          "type": "object"
+        },
+        "field": {
+          "anyOf": [
+            {
+              "maxLength": 256,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Field"
+        },
+        "message": {
+          "maxLength": 512,
+          "minLength": 1,
+          "title": "Message",
+          "type": "string"
+        },
+        "retryable": {
+          "default": false,
+          "title": "Retryable",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "code",
+        "message"
+      ],
+      "title": "ErrorDetail",
+      "type": "object"
+    },
+    "Escalation": {
+      "additionalProperties": false,
+      "properties": {
+        "criterion_id": {
+          "anyOf": [
+            {
+              "maxLength": 256,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Criterion Id"
+        },
+        "deadline": {
+          "format": "date-time",
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T(?:[01][0-9]|2[0-3]):[0-5][0-9]:[0-5][0-9](?:\\.[0-9]{1,6})?Z$",
+          "title": "Deadline",
+          "type": "string"
+        },
+        "default": {
+          "enum": [
+            "reject",
+            "hold"
+          ],
+          "title": "Default",
+          "type": "string"
+        },
+        "escalation_id": {
+          "pattern": "^[0-7][0-9A-HJKMNP-TV-Z]{25}$",
+          "title": "Escalation Id",
+          "type": "string"
+        },
+        "opened_at": {
+          "format": "date-time",
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T(?:[01][0-9]|2[0-3]):[0-5][0-9]:[0-5][0-9](?:\\.[0-9]{1,6})?Z$",
+          "title": "Opened At",
+          "type": "string"
+        },
+        "options": {
+          "items": {
+            "enum": [
+              "accept",
+              "reject",
+              "hold"
+            ],
+            "type": "string"
+          },
+          "title": "Options",
+          "type": "array"
+        },
+        "outcome_id": {
+          "maxLength": 256,
+          "minLength": 1,
+          "title": "Outcome Id",
+          "type": "string"
+        },
+        "reopens": {
+          "anyOf": [
+            {
+              "pattern": "^[0-7][0-9A-HJKMNP-TV-Z]{25}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Reopens"
+        },
+        "resolution": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/EscalationResolution"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "schema": {
+          "const": "assay/v0.1",
+          "default": "assay/v0.1",
+          "title": "Schema",
+          "type": "string"
+        },
+        "state": {
+          "enum": [
+            "open",
+            "resolved",
+            "expired",
+            "cancelled"
+          ],
+          "title": "State",
+          "type": "string"
+        },
+        "task_id": {
+          "maxLength": 256,
+          "minLength": 1,
+          "title": "Task Id",
+          "type": "string"
+        },
+        "trigger": {
+          "anyOf": [
+            {
+              "enum": [
+                "budget_breach",
+                "low_confidence",
+                "injection_suspected",
+                "binding",
+                "followup_signoff",
+                "assessment_failed",
+                "readback_mismatch",
+                "readback_duplicate",
+                "readback_missing"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Trigger"
+        },
+        "verdict_id": {
+          "anyOf": [
+            {
+              "pattern": "^[0-7][0-9A-HJKMNP-TV-Z]{25}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Verdict Id"
+        }
+      },
+      "required": [
+        "escalation_id",
+        "task_id",
+        "outcome_id",
+        "verdict_id",
+        "criterion_id",
+        "trigger",
+        "options",
+        "deadline",
+        "default",
+        "opened_at",
+        "state"
+      ],
+      "title": "Escalation",
+      "type": "object"
+    },
+    "EscalationCancelledV1": {
+      "additionalProperties": false,
+      "properties": {
+        "escalation_id": {
+          "pattern": "^[0-7][0-9A-HJKMNP-TV-Z]{25}$",
+          "title": "Escalation Id",
+          "type": "string"
+        },
+        "reason": {
+          "const": "task_cancelled",
+          "title": "Reason",
+          "type": "string"
+        },
+        "task_id": {
+          "maxLength": 256,
+          "minLength": 1,
+          "title": "Task Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "escalation_id",
+        "task_id",
+        "reason"
+      ],
+      "title": "EscalationCancelledV1",
+      "type": "object"
+    },
+    "EscalationConfig": {
+      "additionalProperties": false,
+      "properties": {
+        "deadline": {
+          "default": "72h",
+          "pattern": "^[1-9][0-9]*(?:ms|s|m|h|d)$",
+          "title": "Deadline",
+          "type": "string"
+        },
+        "default": {
+          "default": "reject",
+          "enum": [
+            "reject",
+            "hold"
+          ],
+          "title": "Default",
+          "type": "string"
+        }
+      },
+      "title": "EscalationConfig",
+      "type": "object"
+    },
+    "EscalationExpiredV1": {
+      "additionalProperties": false,
+      "properties": {
+        "deadline": {
+          "format": "date-time",
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T(?:[01][0-9]|2[0-3]):[0-5][0-9]:[0-5][0-9](?:\\.[0-9]{1,6})?Z$",
+          "title": "Deadline",
+          "type": "string"
+        },
+        "default": {
+          "enum": [
+            "reject",
+            "hold"
+          ],
+          "title": "Default",
+          "type": "string"
+        },
+        "escalation_id": {
+          "pattern": "^[0-7][0-9A-HJKMNP-TV-Z]{25}$",
+          "title": "Escalation Id",
+          "type": "string"
+        },
+        "reissued_verdict_id": {
+          "anyOf": [
+            {
+              "pattern": "^[0-7][0-9A-HJKMNP-TV-Z]{25}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Reissued Verdict Id"
+        },
+        "reopened_escalation_id": {
+          "anyOf": [
+            {
+              "pattern": "^[0-7][0-9A-HJKMNP-TV-Z]{25}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Reopened Escalation Id"
+        }
+      },
+      "required": [
+        "escalation_id",
+        "deadline",
+        "default"
+      ],
+      "title": "EscalationExpiredV1",
+      "type": "object"
+    },
+    "EscalationOpenedV1": {
+      "additionalProperties": false,
+      "properties": {
+        "escalation": {
+          "$ref": "#/$defs/Escalation"
+        }
+      },
+      "required": [
+        "escalation"
+      ],
+      "title": "EscalationOpenedV1",
+      "type": "object"
+    },
+    "EscalationResolution": {
+      "additionalProperties": false,
+      "properties": {
+        "actor": {
+          "$ref": "#/$defs/Actor"
+        },
+        "at": {
+          "format": "date-time",
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T(?:[01][0-9]|2[0-3]):[0-5][0-9]:[0-5][0-9](?:\\.[0-9]{1,6})?Z$",
+          "title": "At",
+          "type": "string"
+        },
+        "decision": {
+          "enum": [
+            "accept",
+            "reject",
+            "hold"
+          ],
+          "title": "Decision",
+          "type": "string"
+        },
+        "reason": {
+          "title": "Reason",
+          "type": "string"
+        }
+      },
+      "required": [
+        "actor",
+        "decision",
+        "reason",
+        "at"
+      ],
+      "title": "EscalationResolution",
+      "type": "object"
+    },
+    "EscalationResolvedV1": {
+      "additionalProperties": false,
+      "properties": {
+        "escalation_id": {
+          "pattern": "^[0-7][0-9A-HJKMNP-TV-Z]{25}$",
+          "title": "Escalation Id",
+          "type": "string"
+        },
+        "reissued_verdict_id": {
+          "anyOf": [
+            {
+              "pattern": "^[0-7][0-9A-HJKMNP-TV-Z]{25}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Reissued Verdict Id"
+        },
+        "resolution": {
+          "$ref": "#/$defs/EscalationResolution"
+        },
+        "signed_request": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/SignedRequestProof"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "required": [
+        "escalation_id",
+        "resolution",
+        "reissued_verdict_id"
+      ],
+      "title": "EscalationResolvedV1",
+      "type": "object"
+    },
+    "EventActor": {
+      "additionalProperties": false,
+      "description": "Recorded event actor plus its asserted/signed identity strength.",
+      "properties": {
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "identity": {
+          "enum": [
+            "asserted",
+            "signed"
+          ],
+          "title": "Identity",
+          "type": "string"
+        },
+        "kind": {
+          "enum": [
+            "human",
+            "orchestrator",
+            "worker",
+            "assay"
+          ],
+          "title": "Kind",
+          "type": "string"
+        }
+      },
+      "required": [
+        "kind",
+        "id",
+        "identity"
+      ],
+      "title": "EventActor",
+      "type": "object"
+    },
+    "EvidenceAlias": {
+      "additionalProperties": false,
+      "properties": {
+        "alias": {
+          "pattern": "^[A-Za-z_][A-Za-z0-9_]*$",
+          "title": "Alias",
+          "type": "string"
+        },
+        "original": {
+          "maxLength": 256,
+          "minLength": 1,
+          "title": "Original",
+          "type": "string"
+        }
+      },
+      "required": [
+        "original",
+        "alias"
+      ],
+      "title": "EvidenceAlias",
+      "type": "object"
+    },
+    "EvidenceConfig": {
+      "additionalProperties": false,
+      "properties": {
+        "max_extract_bytes": {
+          "default": 10485760,
+          "minimum": 1,
+          "title": "Max Extract Bytes",
+          "type": "integer"
+        },
+        "max_snapshot_bytes": {
+          "default": 1048576,
+          "minimum": 1,
+          "title": "Max Snapshot Bytes",
+          "type": "integer"
+        },
+        "time_tolerance": {
+          "default": "5m",
+          "pattern": "^[1-9][0-9]*(?:ms|s|m|h|d)$",
+          "title": "Time Tolerance",
+          "type": "string"
+        },
+        "undeclared": {
+          "default": "accept",
+          "enum": [
+            "accept",
+            "reject"
+          ],
+          "title": "Undeclared",
+          "type": "string"
+        }
+      },
+      "title": "EvidenceConfig",
+      "type": "object"
+    },
+    "EvidenceFailure": {
+      "additionalProperties": false,
+      "properties": {
+        "code": {
+          "enum": [
+            "missing_evidence",
+            "source_mismatch",
+            "malformed_evidence",
+            "integrity",
+            "evidence_time",
+            "evidence_state",
+            "provenance_missing",
+            "provenance_invalid",
+            "evidence_too_large"
+          ],
+          "title": "Code",
+          "type": "string"
+        },
+        "detail": {
+          "title": "Detail",
+          "type": "string"
+        }
+      },
+      "required": [
+        "code",
+        "detail"
+      ],
+      "title": "EvidenceFailure",
+      "type": "object"
+    },
+    "EvidenceItem": {
+      "additionalProperties": false,
+      "properties": {
+        "extract_error": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/SafeError"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "fetch_error": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/SafeError"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "fetch_state": {
+          "enum": [
+            "not_fetched",
+            "resolved",
+            "failed"
+          ],
+          "title": "Fetch State",
+          "type": "string"
+        },
+        "inline": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/JsonValue"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "media_type": {
+          "title": "Media Type",
+          "type": "string"
+        },
+        "mutable": {
+          "title": "Mutable",
+          "type": "boolean"
+        },
+        "name": {
+          "maxLength": 256,
+          "minLength": 1,
+          "title": "Name",
+          "type": "string"
+        },
+        "produced_at": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T(?:[01][0-9]|2[0-3]):[0-5][0-9]:[0-5][0-9](?:\\.[0-9]{1,6})?Z$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Produced At"
+        },
+        "produced_at_source": {
+          "anyOf": [
+            {
+              "enum": [
+                "resolver",
+                "worker"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Produced At Source"
+        },
+        "producer": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ArtifactProducer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "producer_unpinned": {
+          "default": false,
+          "title": "Producer Unpinned",
+          "type": "boolean"
+        },
+        "ref": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Ref"
+        },
+        "sha256": {
+          "anyOf": [
+            {
+              "pattern": "^[0-9a-f]{64}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Sha256"
+        },
+        "size": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Size"
+        },
+        "snapshot": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ExtractedValue"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "source_drift": {
+          "default": "not_checked",
+          "enum": [
+            "true",
+            "false",
+            "unknown",
+            "not_checked"
+          ],
+          "title": "Source Drift",
+          "type": "string"
+        },
+        "source_match": {
+          "enum": [
+            "declared",
+            "undeclared",
+            "mismatch"
+          ],
+          "title": "Source Match",
+          "type": "string"
+        },
+        "state": {
+          "enum": [
+            "modeled",
+            "predicted",
+            "recommended",
+            "computed",
+            "observed"
+          ],
+          "title": "State",
+          "type": "string"
+        }
+      },
+      "required": [
+        "name",
+        "media_type",
+        "fetch_state",
+        "state",
+        "source_match",
+        "mutable"
+      ],
+      "title": "EvidenceItem",
+      "type": "object"
+    },
+    "EvidenceManifest": {
+      "additionalProperties": false,
+      "properties": {
+        "actuals": {
+          "$ref": "#/$defs/Actuals"
+        },
+        "artifacts": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/Artifact"
+          },
+          "title": "Artifacts",
+          "type": "array"
+        },
+        "evidence": {
+          "items": {
+            "$ref": "#/$defs/EvidenceItem"
+          },
+          "title": "Evidence",
+          "type": "array"
+        },
+        "followups": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/FollowupProposal"
+          },
+          "title": "Followups",
+          "type": "array"
+        },
+        "manifest_hash": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Manifest Hash",
+          "type": "string"
+        },
+        "outcome_id": {
+          "maxLength": 256,
+          "minLength": 1,
+          "title": "Outcome Id",
+          "type": "string"
+        },
+        "provenance": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/OutcomeProvenance"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "submission_dod_version": {
+          "minimum": 1,
+          "title": "Submission Dod Version",
+          "type": "integer"
+        },
+        "task_id": {
+          "maxLength": 256,
+          "minLength": 1,
+          "title": "Task Id",
+          "type": "string"
+        },
+        "worker": {
+          "$ref": "#/$defs/WorkerIdentity"
+        }
+      },
+      "required": [
+        "task_id",
+        "outcome_id",
+        "submission_dod_version",
+        "worker",
+        "evidence",
+        "actuals",
+        "manifest_hash"
+      ],
+      "title": "EvidenceManifest",
+      "type": "object"
+    },
+    "EvidenceUse": {
+      "additionalProperties": false,
+      "properties": {
+        "failures": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/EvidenceFailure"
+          },
+          "title": "Failures",
+          "type": "array"
+        },
+        "name": {
+          "maxLength": 256,
+          "minLength": 1,
+          "title": "Name",
+          "type": "string"
+        },
+        "producer": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ArtifactProducer"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "ref": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Ref"
+        },
+        "sha256": {
+          "anyOf": [
+            {
+              "pattern": "^[0-9a-f]{64}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Sha256"
+        },
+        "source_drift": {
+          "enum": [
+            "true",
+            "false",
+            "unknown",
+            "not_checked"
+          ],
+          "title": "Source Drift",
+          "type": "string"
+        },
+        "source_match": {
+          "enum": [
+            "declared",
+            "undeclared",
+            "mismatch"
+          ],
+          "title": "Source Match",
+          "type": "string"
+        },
+        "state": {
+          "enum": [
+            "modeled",
+            "predicted",
+            "recommended",
+            "computed",
+            "observed"
+          ],
+          "title": "State",
+          "type": "string"
+        }
+      },
+      "required": [
+        "name",
+        "ref",
+        "sha256",
+        "source_match",
+        "state",
+        "producer",
+        "source_drift"
+      ],
+      "title": "EvidenceUse",
+      "type": "object"
+    },
+    "ExtractedValue": {
+      "anyOf": [
+        {
+          "type": "boolean"
+        },
+        {
+          "type": "integer"
+        },
+        {
+          "type": "string"
+        },
+        {
+          "$ref": "#/$defs/DecimalLexeme"
+        },
+        {
+          "items": {
+            "$ref": "#/$defs/ExtractedValue"
+          },
+          "type": "array"
+        },
+        {
+          "$ref": "#/$defs/FrozenMapping_str_ExtractedValue_"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "FollowupAcknowledgedV1": {
+      "additionalProperties": false,
+      "properties": {
+        "followup_id": {
+          "pattern": "^[0-7][0-9A-HJKMNP-TV-Z]{25}$",
+          "title": "Followup Id",
+          "type": "string"
+        },
+        "task_id": {
+          "maxLength": 256,
+          "minLength": 1,
+          "title": "Task Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "followup_id",
+        "task_id"
+      ],
+      "title": "FollowupAcknowledgedV1",
+      "type": "object"
+    },
+    "FollowupConfig": {
+      "additionalProperties": false,
+      "properties": {
+        "allowed": {
+          "default": false,
+          "title": "Allowed",
+          "type": "boolean"
+        },
+        "require_signoff": {
+          "default": false,
+          "title": "Require Signoff",
+          "type": "boolean"
+        }
+      },
+      "title": "FollowupConfig",
+      "type": "object"
+    },
+    "FollowupPolicy": {
+      "additionalProperties": false,
+      "properties": {
+        "allowed": {
+          "default": false,
+          "title": "Allowed",
+          "type": "boolean"
+        }
+      },
+      "title": "FollowupPolicy",
+      "type": "object"
+    },
+    "FollowupProposal": {
+      "additionalProperties": false,
+      "properties": {
+        "followup_id": {
+          "pattern": "^[0-7][0-9A-HJKMNP-TV-Z]{25}$",
+          "title": "Followup Id",
+          "type": "string"
+        },
+        "rationale": {
+          "title": "Rationale",
+          "type": "string"
+        },
+        "template": {
+          "title": "Template",
+          "type": "string"
+        },
+        "title": {
+          "title": "Title",
+          "type": "string"
+        }
+      },
+      "required": [
+        "followup_id",
+        "title",
+        "rationale",
+        "template"
+      ],
+      "title": "FollowupProposal",
+      "type": "object"
+    },
+    "FrozenMapping_Annotated_str__StringConstraints__AfterValidator__ContextBinding_": {
+      "additionalProperties": {
+        "$ref": "#/$defs/ContextBinding"
+      },
+      "propertyNames": {
+        "maxLength": 256,
+        "minLength": 1
+      },
+      "type": "object"
+    },
+    "FrozenMapping_Annotated_str__StringConstraints__AfterValidator__ReadbackSourceDecl_": {
+      "additionalProperties": {
+        "$ref": "#/$defs/ReadbackSourceDecl"
+      },
+      "propertyNames": {
+        "maxLength": 256,
+        "minLength": 1
+      },
+      "type": "object"
+    },
+    "FrozenMapping_Annotated_str__StringConstraints__AfterValidator__SourceDecl_": {
+      "additionalProperties": {
+        "$ref": "#/$defs/SourceDecl"
+      },
+      "propertyNames": {
+        "maxLength": 256,
+        "minLength": 1
+      },
+      "type": "object"
+    },
+    "FrozenMapping_Annotated_str__StringConstraints__Annotated_str__StringConstraints__": {
+      "patternProperties": {
+        "^[a-z][a-z0-9_]{0,63}$": {
+          "pattern": "^[a-z][a-z0-9_]{0,63}$",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "FrozenMapping_str_Annotated_int__FieldInfo_annotation_NoneType__required_True__metadata__Ge_ge_0___Le_le_10000_____AfterValidator__": {
+      "additionalProperties": {
+        "maximum": 10000,
+        "minimum": 0,
+        "type": "integer"
+      },
+      "type": "object"
+    },
+    "FrozenMapping_str_ExtractedValue_": {
+      "additionalProperties": {
+        "$ref": "#/$defs/ExtractedValue"
+      },
+      "type": "object"
+    },
+    "FrozenMapping_str_JsonValue_": {
+      "additionalProperties": {
+        "$ref": "#/$defs/JsonValue"
+      },
+      "type": "object"
+    },
+    "FrozenMapping_str_int_": {
+      "additionalProperties": {
+        "type": "integer"
+      },
+      "type": "object"
+    },
+    "GuardDependencyPlan": {
+      "additionalProperties": false,
+      "properties": {
+        "criterion_id": {
+          "maxLength": 256,
+          "minLength": 1,
+          "title": "Criterion Id",
+          "type": "string"
+        },
+        "guard_context_roots": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Guard Context Roots",
+          "type": "array"
+        },
+        "guard_evidence_roots": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Guard Evidence Roots",
+          "type": "array"
+        },
+        "stage_a_context_order": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Stage A Context Order",
+          "type": "array"
+        },
+        "stage_a_evidence": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Stage A Evidence",
+          "type": "array"
+        },
+        "stage_b_context_order": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Stage B Context Order",
+          "type": "array"
+        },
+        "stage_b_evidence": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Stage B Evidence",
+          "type": "array"
+        }
+      },
+      "required": [
+        "criterion_id",
+        "guard_evidence_roots",
+        "guard_context_roots",
+        "stage_a_evidence",
+        "stage_a_context_order",
+        "stage_b_evidence",
+        "stage_b_context_order"
+      ],
+      "title": "GuardDependencyPlan",
+      "type": "object"
+    },
+    "IndependenceConfig": {
+      "additionalProperties": false,
+      "properties": {
+        "process": {
+          "default": "strict",
+          "enum": [
+            "strict",
+            "off"
+          ],
+          "title": "Process",
+          "type": "string"
+        }
+      },
+      "title": "IndependenceConfig",
+      "type": "object"
+    },
+    "JsonValue": {
+      "anyOf": [
+        {
+          "type": "boolean"
+        },
+        {
+          "type": "integer"
+        },
+        {
+          "type": "string"
+        },
+        {
+          "items": {
+            "$ref": "#/$defs/JsonValue"
+          },
+          "type": "array"
+        },
+        {
+          "$ref": "#/$defs/FrozenMapping_str_JsonValue_"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "KeyCreatedV1": {
+      "additionalProperties": false,
+      "properties": {
+        "backend": {
+          "enum": [
+            "file",
+            "keyring",
+            "ci-secret"
+          ],
+          "title": "Backend",
+          "type": "string"
+        },
+        "created_at": {
+          "format": "date-time",
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T(?:[01][0-9]|2[0-3]):[0-5][0-9]:[0-5][0-9](?:\\.[0-9]{1,6})?Z$",
+          "title": "Created At",
+          "type": "string"
+        },
+        "key_id": {
+          "pattern": "^[0-9a-f]{16}$",
+          "title": "Key Id",
+          "type": "string"
+        },
+        "public_key": {
+          "title": "Public Key",
+          "type": "string"
+        }
+      },
+      "required": [
+        "key_id",
+        "public_key",
+        "backend",
+        "created_at"
+      ],
+      "title": "KeyCreatedV1",
+      "type": "object"
+    },
+    "KeyRetiredV1": {
+      "additionalProperties": false,
+      "properties": {
+        "key_id": {
+          "pattern": "^[0-9a-f]{16}$",
+          "title": "Key Id",
+          "type": "string"
+        },
+        "replacement_key_id": {
+          "pattern": "^[0-9a-f]{16}$",
+          "title": "Replacement Key Id",
+          "type": "string"
+        },
+        "retired_at": {
+          "format": "date-time",
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T(?:[01][0-9]|2[0-3]):[0-5][0-9]:[0-5][0-9](?:\\.[0-9]{1,6})?Z$",
+          "title": "Retired At",
+          "type": "string"
+        }
+      },
+      "required": [
+        "key_id",
+        "replacement_key_id",
+        "retired_at"
+      ],
+      "title": "KeyRetiredV1",
+      "type": "object"
+    },
+    "Outcome": {
+      "additionalProperties": false,
+      "properties": {
+        "actuals": {
+          "$ref": "#/$defs/Actuals"
+        },
+        "artifacts": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/Artifact"
+          },
+          "title": "Artifacts",
+          "type": "array"
+        },
+        "attempt": {
+          "minimum": 1,
+          "title": "Attempt",
+          "type": "integer"
+        },
+        "evidence": {
+          "items": {
+            "$ref": "#/$defs/EvidenceItem"
+          },
+          "title": "Evidence",
+          "type": "array"
+        },
+        "followups": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/FollowupProposal"
+          },
+          "title": "Followups",
+          "type": "array"
+        },
+        "manifest_hash": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Manifest Hash",
+          "type": "string"
+        },
+        "outcome_id": {
+          "maxLength": 256,
+          "minLength": 1,
+          "title": "Outcome Id",
+          "type": "string"
+        },
+        "provenance": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/OutcomeProvenance"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "schema": {
+          "const": "assay/v0.1",
+          "default": "assay/v0.1",
+          "title": "Schema",
+          "type": "string"
+        },
+        "state": {
+          "default": "submitted",
+          "enum": [
+            "submitted",
+            "assessed",
+            "withdrawn"
+          ],
+          "title": "State",
+          "type": "string"
+        },
+        "submission_dod_version": {
+          "minimum": 1,
+          "title": "Submission Dod Version",
+          "type": "integer"
+        },
+        "submitted_at": {
+          "format": "date-time",
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T(?:[01][0-9]|2[0-3]):[0-5][0-9]:[0-5][0-9](?:\\.[0-9]{1,6})?Z$",
+          "title": "Submitted At",
+          "type": "string"
+        },
+        "task_id": {
+          "maxLength": 256,
+          "minLength": 1,
+          "title": "Task Id",
+          "type": "string"
+        },
+        "worker": {
+          "$ref": "#/$defs/WorkerIdentity"
+        }
+      },
+      "required": [
+        "task_id",
+        "outcome_id",
+        "attempt",
+        "worker",
+        "evidence",
+        "manifest_hash",
+        "submitted_at",
+        "submission_dod_version"
+      ],
+      "title": "Outcome",
+      "type": "object"
+    },
+    "OutcomeProvenance": {
+      "additionalProperties": false,
+      "properties": {
+        "error": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/SafeError"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "sha256": {
+          "anyOf": [
+            {
+              "pattern": "^[0-9a-f]{64}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Sha256"
+        },
+        "size": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Size"
+        },
+        "span_count": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Span Count"
+        },
+        "spans": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/JsonValue"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "spans_ref": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Spans Ref"
+        },
+        "stored_sha256": {
+          "anyOf": [
+            {
+              "pattern": "^[0-9a-f]{64}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Stored Sha256"
+        },
+        "trace_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Trace Id"
+        }
+      },
+      "title": "OutcomeProvenance",
+      "type": "object"
+    },
+    "OutcomeSignal": {
+      "additionalProperties": false,
+      "properties": {
+        "at": {
+          "format": "date-time",
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T(?:[01][0-9]|2[0-3]):[0-5][0-9]:[0-5][0-9](?:\\.[0-9]{1,6})?Z$",
+          "title": "At",
+          "type": "string"
+        },
+        "criterion_id": {
+          "anyOf": [
+            {
+              "maxLength": 256,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Criterion Id"
+        },
+        "gap": {
+          "default": false,
+          "title": "Gap",
+          "type": "boolean"
+        },
+        "kind": {
+          "enum": [
+            "reopened",
+            "rolled_back",
+            "complaint",
+            "defect",
+            "confirmed_good",
+            "committed",
+            "not_executed"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "reason": {
+          "title": "Reason",
+          "type": "string"
+        },
+        "schema": {
+          "const": "assay/v0.1",
+          "default": "assay/v0.1",
+          "title": "Schema",
+          "type": "string"
+        },
+        "signal_id": {
+          "pattern": "^[0-7][0-9A-HJKMNP-TV-Z]{25}$",
+          "title": "Signal Id",
+          "type": "string"
+        },
+        "source": {
+          "title": "Source",
+          "type": "string"
+        },
+        "verdict_id": {
+          "pattern": "^[0-7][0-9A-HJKMNP-TV-Z]{25}$",
+          "title": "Verdict Id",
+          "type": "string"
+        },
+        "withdraws": {
+          "anyOf": [
+            {
+              "pattern": "^[0-7][0-9A-HJKMNP-TV-Z]{25}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Withdraws"
+        }
+      },
+      "required": [
+        "signal_id",
+        "verdict_id",
+        "kind",
+        "source",
+        "at",
+        "reason"
+      ],
+      "title": "OutcomeSignal",
+      "type": "object"
+    },
+    "OutcomeSubmittedV1": {
+      "additionalProperties": false,
+      "properties": {
+        "evidence_manifest": {
+          "$ref": "#/$defs/EvidenceManifest"
+        },
+        "outcome": {
+          "$ref": "#/$defs/Outcome"
+        },
+        "submission_request_hash": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Submission Request Hash",
+          "type": "string"
+        }
+      },
+      "required": [
+        "outcome",
+        "evidence_manifest",
+        "submission_request_hash"
+      ],
+      "title": "OutcomeSubmittedV1",
+      "type": "object"
+    },
+    "OutcomeWithdrawnV1": {
+      "additionalProperties": false,
+      "properties": {
+        "outcome_id": {
+          "maxLength": 256,
+          "minLength": 1,
+          "title": "Outcome Id",
+          "type": "string"
+        },
+        "reason": {
+          "const": "task_cancelled",
+          "title": "Reason",
+          "type": "string"
+        },
+        "task_id": {
+          "maxLength": 256,
+          "minLength": 1,
+          "title": "Task Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "task_id",
+        "outcome_id",
+        "reason"
+      ],
+      "title": "OutcomeWithdrawnV1",
+      "type": "object"
+    },
+    "PolicyConfig": {
+      "additionalProperties": false,
+      "properties": {
+        "max_rework": {
+          "default": 2,
+          "minimum": 0,
+          "title": "Max Rework",
+          "type": "integer"
+        },
+        "min_n": {
+          "default": 5,
+          "minimum": 1,
+          "title": "Min N",
+          "type": "integer"
+        }
+      },
+      "title": "PolicyConfig",
+      "type": "object"
+    },
+    "PortableCelArtifact": {
+      "additionalProperties": false,
+      "properties": {
+        "artifact_digest": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Artifact Digest",
+          "type": "string"
+        },
+        "checked_expr_b64url": {
+          "title": "Checked Expr B64Url",
+          "type": "string"
+        },
+        "checked_expr_descriptor_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Checked Expr Descriptor Sha256",
+          "type": "string"
+        },
+        "checked_expr_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Checked Expr Sha256",
+          "type": "string"
+        },
+        "direct_context_roots": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Direct Context Roots",
+          "type": "array"
+        },
+        "direct_evidence_roots": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Direct Evidence Roots",
+          "type": "array"
+        },
+        "profile": {
+          "const": "assay/cel-profile-v1",
+          "default": "assay/cel-profile-v1",
+          "title": "Profile",
+          "type": "string"
+        },
+        "profile_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Profile Sha256",
+          "type": "string"
+        },
+        "rewritten": {
+          "title": "Rewritten",
+          "type": "string"
+        },
+        "schema": {
+          "const": "assay/cel-artifact-v1",
+          "default": "assay/cel-artifact-v1",
+          "title": "Schema",
+          "type": "string"
+        },
+        "source": {
+          "title": "Source",
+          "type": "string"
+        },
+        "type_environment": {
+          "$ref": "#/$defs/AssertionTypeEnv"
+        }
+      },
+      "required": [
+        "profile_sha256",
+        "checked_expr_descriptor_sha256",
+        "source",
+        "rewritten",
+        "type_environment",
+        "checked_expr_b64url",
+        "checked_expr_sha256",
+        "direct_evidence_roots",
+        "direct_context_roots",
+        "artifact_digest"
+      ],
+      "title": "PortableCelArtifact",
+      "type": "object"
+    },
+    "ProvenanceConfig": {
+      "additionalProperties": false,
+      "properties": {
+        "max_bytes": {
+          "default": 8388608,
+          "minimum": 1,
+          "title": "Max Bytes",
+          "type": "integer"
+        },
+        "mode": {
+          "default": "optional",
+          "enum": [
+            "optional",
+            "required",
+            "retained"
+          ],
+          "title": "Mode",
+          "type": "string"
+        }
+      },
+      "title": "ProvenanceConfig",
+      "type": "object"
+    },
+    "ReadbackClosedV1": {
+      "additionalProperties": false,
+      "properties": {
+        "reason": {
+          "enum": [
+            "committed",
+            "mismatch",
+            "duplicate",
+            "not_executed",
+            "missing",
+            "task_cancelled"
+          ],
+          "title": "Reason",
+          "type": "string"
+        },
+        "signal_id": {
+          "anyOf": [
+            {
+              "pattern": "^[0-7][0-9A-HJKMNP-TV-Z]{25}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Signal Id"
+        },
+        "verdict_id": {
+          "pattern": "^[0-7][0-9A-HJKMNP-TV-Z]{25}$",
+          "title": "Verdict Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "verdict_id",
+        "reason"
+      ],
+      "title": "ReadbackClosedV1",
+      "type": "object"
+    },
+    "ReadbackConfig": {
+      "additionalProperties": false,
+      "properties": {
+        "expected_within": {
+          "default": "24h",
+          "pattern": "^[1-9][0-9]*(?:ms|s|m|h|d)$",
+          "title": "Expected Within",
+          "type": "string"
+        }
+      },
+      "title": "ReadbackConfig",
+      "type": "object"
+    },
+    "ReadbackContract": {
+      "additionalProperties": false,
+      "properties": {
+        "assert": {
+          "title": "Assert",
+          "type": "string"
+        },
+        "evidence": {
+          "$ref": "#/$defs/FrozenMapping_Annotated_str__StringConstraints__AfterValidator__ReadbackSourceDecl_"
+        },
+        "expected_within": {
+          "pattern": "^[1-9][0-9]*(?:ms|s|m|h|d)$",
+          "title": "Expected Within",
+          "type": "string"
+        }
+      },
+      "required": [
+        "evidence",
+        "assert",
+        "expected_within"
+      ],
+      "title": "ReadbackContract",
+      "type": "object"
+    },
+    "ReadbackDuplicateV1": {
+      "additionalProperties": false,
+      "properties": {
+        "escalation_id": {
+          "pattern": "^[0-7][0-9A-HJKMNP-TV-Z]{25}$",
+          "title": "Escalation Id",
+          "type": "string"
+        },
+        "first_signal_id": {
+          "pattern": "^[0-7][0-9A-HJKMNP-TV-Z]{25}$",
+          "title": "First Signal Id",
+          "type": "string"
+        },
+        "signal_id": {
+          "pattern": "^[0-7][0-9A-HJKMNP-TV-Z]{25}$",
+          "title": "Signal Id",
+          "type": "string"
+        },
+        "verdict_id": {
+          "pattern": "^[0-7][0-9A-HJKMNP-TV-Z]{25}$",
+          "title": "Verdict Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "verdict_id",
+        "signal_id",
+        "first_signal_id",
+        "escalation_id"
+      ],
+      "title": "ReadbackDuplicateV1",
+      "type": "object"
+    },
+    "ReadbackEvidenceItem": {
+      "additionalProperties": false,
+      "properties": {
+        "extract_error": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/SafeError"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "extracted": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ExtractedValue"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "fetch_error": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/SafeError"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "fetch_state": {
+          "enum": [
+            "not_fetched",
+            "resolved",
+            "failed"
+          ],
+          "title": "Fetch State",
+          "type": "string"
+        },
+        "media_type": {
+          "title": "Media Type",
+          "type": "string"
+        },
+        "name": {
+          "maxLength": 256,
+          "minLength": 1,
+          "title": "Name",
+          "type": "string"
+        },
+        "produced_at": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T(?:[01][0-9]|2[0-3]):[0-5][0-9]:[0-5][0-9](?:\\.[0-9]{1,6})?Z$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Produced At"
+        },
+        "produced_at_source": {
+          "anyOf": [
+            {
+              "enum": [
+                "resolver",
+                "host"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Produced At Source"
+        },
+        "producer": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ArtifactProducer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "ref": {
+          "title": "Ref",
+          "type": "string"
+        },
+        "sha256": {
+          "anyOf": [
+            {
+              "pattern": "^[0-9a-f]{64}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Sha256"
+        },
+        "size": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Size"
+        },
+        "source_match": {
+          "enum": [
+            "declared",
+            "mismatch"
+          ],
+          "title": "Source Match",
+          "type": "string"
+        },
+        "state": {
+          "const": "committed",
+          "default": "committed",
+          "title": "State",
+          "type": "string"
+        }
+      },
+      "required": [
+        "name",
+        "media_type",
+        "ref",
+        "fetch_state",
+        "source_match"
+      ],
+      "title": "ReadbackEvidenceItem",
+      "type": "object"
+    },
+    "ReadbackEvidenceManifest": {
+      "additionalProperties": false,
+      "properties": {
+        "evidence": {
+          "items": {
+            "$ref": "#/$defs/ReadbackEvidenceItem"
+          },
+          "minItems": 1,
+          "title": "Evidence",
+          "type": "array"
+        },
+        "manifest_hash": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Manifest Hash",
+          "type": "string"
+        },
+        "schema": {
+          "const": "assay/v0.1",
+          "default": "assay/v0.1",
+          "title": "Schema",
+          "type": "string"
+        },
+        "signal_id": {
+          "pattern": "^[0-7][0-9A-HJKMNP-TV-Z]{25}$",
+          "title": "Signal Id",
+          "type": "string"
+        },
+        "verdict_id": {
+          "pattern": "^[0-7][0-9A-HJKMNP-TV-Z]{25}$",
+          "title": "Verdict Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "verdict_id",
+        "signal_id",
+        "evidence",
+        "manifest_hash"
+      ],
+      "title": "ReadbackEvidenceManifest",
+      "type": "object"
+    },
+    "ReadbackMismatchDiagnosticsV1": {
+      "additionalProperties": false,
+      "properties": {
+        "artifact_digest": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Artifact Digest",
+          "type": "string"
+        },
+        "assertion_reason": {
+          "title": "Assertion Reason",
+          "type": "string"
+        },
+        "assertion_status": {
+          "enum": [
+            "pass",
+            "assertion_false",
+            "evaluation_error"
+          ],
+          "title": "Assertion Status",
+          "type": "string"
+        },
+        "early": {
+          "title": "Early",
+          "type": "boolean"
+        },
+        "evidence_failure_codes": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Evidence Failure Codes",
+          "type": "array"
+        },
+        "expected": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/JsonValue"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "manifest_hash": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Manifest Hash",
+          "type": "string"
+        },
+        "observed": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/JsonValue"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "required": [
+        "manifest_hash",
+        "artifact_digest",
+        "early",
+        "assertion_status",
+        "assertion_reason"
+      ],
+      "title": "ReadbackMismatchDiagnosticsV1",
+      "type": "object"
+    },
+    "ReadbackMismatchV1": {
+      "additionalProperties": false,
+      "properties": {
+        "diagnostics": {
+          "$ref": "#/$defs/ReadbackMismatchDiagnosticsV1"
+        },
+        "escalation_id": {
+          "pattern": "^[0-7][0-9A-HJKMNP-TV-Z]{25}$",
+          "title": "Escalation Id",
+          "type": "string"
+        },
+        "reason": {
+          "enum": [
+            "early",
+            "evaluation_error",
+            "assertion_false"
+          ],
+          "title": "Reason",
+          "type": "string"
+        },
+        "signal_id": {
+          "pattern": "^[0-7][0-9A-HJKMNP-TV-Z]{25}$",
+          "title": "Signal Id",
+          "type": "string"
+        },
+        "verdict_id": {
+          "pattern": "^[0-7][0-9A-HJKMNP-TV-Z]{25}$",
+          "title": "Verdict Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "verdict_id",
+        "signal_id",
+        "reason",
+        "diagnostics",
+        "escalation_id"
+      ],
+      "title": "ReadbackMismatchV1",
+      "type": "object"
+    },
+    "ReadbackMissingV1": {
+      "additionalProperties": false,
+      "properties": {
+        "due_at": {
+          "format": "date-time",
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T(?:[01][0-9]|2[0-3]):[0-5][0-9]:[0-5][0-9](?:\\.[0-9]{1,6})?Z$",
+          "title": "Due At",
+          "type": "string"
+        },
+        "escalation_id": {
+          "pattern": "^[0-7][0-9A-HJKMNP-TV-Z]{25}$",
+          "title": "Escalation Id",
+          "type": "string"
+        },
+        "verdict_id": {
+          "pattern": "^[0-7][0-9A-HJKMNP-TV-Z]{25}$",
+          "title": "Verdict Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "verdict_id",
+        "due_at",
+        "escalation_id"
+      ],
+      "title": "ReadbackMissingV1",
+      "type": "object"
+    },
+    "ReadbackSourceDecl": {
+      "additionalProperties": false,
+      "properties": {
+        "max_tokens": {
+          "anyOf": [
+            {
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Max Tokens"
+        },
+        "mutable": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Mutable"
+        },
+        "source": {
+          "title": "Source",
+          "type": "string"
+        },
+        "state": {
+          "const": "committed",
+          "title": "State",
+          "type": "string"
+        },
+        "workflow": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Workflow"
+        }
+      },
+      "required": [
+        "source",
+        "state"
+      ],
+      "title": "ReadbackSourceDecl",
+      "type": "object"
+    },
+    "RubricAssessment": {
+      "additionalProperties": false,
+      "properties": {
+        "aggregate_score": {
+          "maximum": 10000,
+          "minimum": 0,
+          "title": "Aggregate Score",
+          "type": "integer"
+        },
+        "confidence": {
+          "anyOf": [
+            {
+              "maximum": 10000,
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Confidence"
+        },
+        "confidence_status": {
+          "enum": [
+            "measured",
+            "unmeasured"
+          ],
+          "title": "Confidence Status",
+          "type": "string"
+        },
+        "injection_matches": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Injection Matches",
+          "type": "array"
+        },
+        "injection_suspected": {
+          "title": "Injection Suspected",
+          "type": "boolean"
+        },
+        "model": {
+          "title": "Model",
+          "type": "string"
+        },
+        "prompt_template_hash": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Prompt Template Hash",
+          "type": "string"
+        },
+        "provider": {
+          "title": "Provider",
+          "type": "string"
+        },
+        "sampling_parameters": {
+          "$ref": "#/$defs/FrozenMapping_str_JsonValue_"
+        },
+        "truncated": {
+          "title": "Truncated",
+          "type": "boolean"
+        },
+        "truncation_cuts": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/TruncationCut"
+          },
+          "title": "Truncation Cuts",
+          "type": "array"
+        },
+        "variants": {
+          "items": {
+            "$ref": "#/$defs/RubricVariantRecord"
+          },
+          "title": "Variants",
+          "type": "array"
+        }
+      },
+      "required": [
+        "provider",
+        "model",
+        "prompt_template_hash",
+        "sampling_parameters",
+        "variants",
+        "aggregate_score",
+        "confidence",
+        "confidence_status",
+        "injection_suspected",
+        "injection_matches",
+        "truncated"
+      ],
+      "title": "RubricAssessment",
+      "type": "object"
+    },
+    "RubricConfig": {
+      "additionalProperties": false,
+      "properties": {
+        "always_run": {
+          "default": false,
+          "title": "Always Run",
+          "type": "boolean"
+        }
+      },
+      "title": "RubricConfig",
+      "type": "object"
+    },
+    "RubricVariantRecord": {
+      "additionalProperties": false,
+      "properties": {
+        "presentation_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Presentation Sha256",
+          "type": "string"
+        },
+        "rationales": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Rationales",
+          "type": "array"
+        },
+        "score": {
+          "maximum": 10000,
+          "minimum": 0,
+          "title": "Score",
+          "type": "integer"
+        },
+        "usage_input_tokens": {
+          "minimum": 0,
+          "title": "Usage Input Tokens",
+          "type": "integer"
+        },
+        "usage_output_tokens": {
+          "minimum": 0,
+          "title": "Usage Output Tokens",
+          "type": "integer"
+        },
+        "variant_index": {
+          "minimum": 0,
+          "title": "Variant Index",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "variant_index",
+        "presentation_sha256",
+        "score",
+        "rationales",
+        "usage_input_tokens",
+        "usage_output_tokens"
+      ],
+      "title": "RubricVariantRecord",
+      "type": "object"
+    },
+    "SafeError": {
+      "additionalProperties": false,
+      "properties": {
+        "code": {
+          "pattern": "^[a-z][a-z0-9_]{0,63}$",
+          "title": "Code",
+          "type": "string"
+        },
+        "context": {
+          "$ref": "#/$defs/FrozenMapping_Annotated_str__StringConstraints__Annotated_str__StringConstraints__",
+          "title": "Context"
+        },
+        "message": {
+          "maxLength": 512,
+          "minLength": 1,
+          "title": "Message",
+          "type": "string"
+        },
+        "retryable": {
+          "default": false,
+          "title": "Retryable",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "code",
+        "message"
+      ],
+      "title": "SafeError",
+      "type": "object"
+    },
+    "SandboxConfig": {
+      "additionalProperties": false,
+      "properties": {
+        "allow_unisolated": {
+          "default": false,
+          "title": "Allow Unisolated",
+          "type": "boolean"
+        },
+        "memory_mb": {
+          "default": 512,
+          "minimum": 1,
+          "title": "Memory Mb",
+          "type": "integer"
+        },
+        "runner": {
+          "default": "subprocess",
+          "enum": [
+            "subprocess",
+            "container"
+          ],
+          "title": "Runner",
+          "type": "string"
+        },
+        "timeout": {
+          "default": "60s",
+          "pattern": "^[1-9][0-9]*(?:ms|s|m|h|d)$",
+          "title": "Timeout",
+          "type": "string"
+        }
+      },
+      "title": "SandboxConfig",
+      "type": "object"
+    },
+    "ScorecardFactV1": {
+      "additionalProperties": false,
+      "properties": {
+        "actuals": {
+          "$ref": "#/$defs/Actuals"
+        },
+        "agent_id": {
+          "maxLength": 256,
+          "minLength": 1,
+          "title": "Agent Id",
+          "type": "string"
+        },
+        "budget": {
+          "$ref": "#/$defs/Budget"
+        },
+        "deadline_default": {
+          "title": "Deadline Default",
+          "type": "boolean"
+        },
+        "decision": {
+          "enum": [
+            "accepted",
+            "rejected",
+            "escalated"
+          ],
+          "title": "Decision",
+          "type": "string"
+        },
+        "effective_at": {
+          "format": "date-time",
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T(?:[01][0-9]|2[0-3]):[0-5][0-9]:[0-5][0-9](?:\\.[0-9]{1,6})?Z$",
+          "title": "Effective At",
+          "type": "string"
+        },
+        "effective_attempt": {
+          "minimum": 1,
+          "title": "Effective Attempt",
+          "type": "integer"
+        },
+        "human_required": {
+          "title": "Human Required",
+          "type": "boolean"
+        },
+        "origin": {
+          "enum": [
+            "local",
+            "imported"
+          ],
+          "title": "Origin",
+          "type": "string"
+        },
+        "protocol_passed": {
+          "minimum": 0,
+          "title": "Protocol Passed",
+          "type": "integer"
+        },
+        "protocol_total": {
+          "minimum": 0,
+          "title": "Protocol Total",
+          "type": "integer"
+        },
+        "rubric_scores": {
+          "items": {
+            "maximum": 10000,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "title": "Rubric Scores",
+          "type": "array"
+        },
+        "signed_attempt": {
+          "minimum": 1,
+          "title": "Signed Attempt",
+          "type": "integer"
+        },
+        "standard": {
+          "$ref": "#/$defs/StandardIdentity"
+        },
+        "task_id": {
+          "maxLength": 256,
+          "minLength": 1,
+          "title": "Task Id",
+          "type": "string"
+        },
+        "task_type": {
+          "title": "Task Type",
+          "type": "string"
+        },
+        "verdict_id": {
+          "pattern": "^[0-7][0-9A-HJKMNP-TV-Z]{25}$",
+          "title": "Verdict Id",
+          "type": "string"
+        },
+        "work_type": {
+          "enum": [
+            "delivery",
+            "discovery"
+          ],
+          "title": "Work Type",
+          "type": "string"
+        }
+      },
+      "required": [
+        "verdict_id",
+        "agent_id",
+        "task_id",
+        "task_type",
+        "work_type",
+        "standard",
+        "signed_attempt",
+        "effective_attempt",
+        "decision",
+        "effective_at",
+        "origin",
+        "deadline_default",
+        "human_required",
+        "actuals",
+        "budget",
+        "rubric_scores",
+        "protocol_passed",
+        "protocol_total"
+      ],
+      "title": "ScorecardFactV1",
+      "type": "object"
+    },
+    "ScorecardUpdatedV1": {
+      "additionalProperties": false,
+      "properties": {
+        "fact": {
+          "$ref": "#/$defs/ScorecardFactV1"
+        },
+        "replaces_verdict_id": {
+          "anyOf": [
+            {
+              "pattern": "^[0-7][0-9A-HJKMNP-TV-Z]{25}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Replaces Verdict Id"
+        }
+      },
+      "required": [
+        "fact"
+      ],
+      "title": "ScorecardUpdatedV1",
+      "type": "object"
+    },
+    "SignalRecordedV1": {
+      "additionalProperties": false,
+      "properties": {
+        "readback_manifest": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ReadbackEvidenceManifest"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "signal": {
+          "$ref": "#/$defs/OutcomeSignal"
+        }
+      },
+      "required": [
+        "signal"
+      ],
+      "title": "SignalRecordedV1",
+      "type": "object"
+    },
+    "SignedHumanRequest": {
+      "additionalProperties": false,
+      "properties": {
+        "actor": {
+          "$ref": "#/$defs/Actor"
+        },
+        "body_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Body Sha256",
+          "type": "string"
+        },
+        "command": {
+          "enum": [
+            "task.register",
+            "task.cancel",
+            "resolve",
+            "audit.review"
+          ],
+          "title": "Command",
+          "type": "string"
+        },
+        "issued_at": {
+          "format": "date-time",
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T(?:[01][0-9]|2[0-3]):[0-5][0-9]:[0-5][0-9](?:\\.[0-9]{1,6})?Z$",
+          "title": "Issued At",
+          "type": "string"
+        },
+        "nonce": {
+          "pattern": "^[0-7][0-9A-HJKMNP-TV-Z]{25}$",
+          "title": "Nonce",
+          "type": "string"
+        },
+        "schema": {
+          "const": "assay/v0.1",
+          "default": "assay/v0.1",
+          "title": "Schema",
+          "type": "string"
+        },
+        "workspace_id": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Workspace Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "command",
+        "actor",
+        "issued_at",
+        "nonce",
+        "body_sha256",
+        "workspace_id"
+      ],
+      "title": "SignedHumanRequest",
+      "type": "object"
+    },
+    "SignedRequestProof": {
+      "additionalProperties": false,
+      "properties": {
+        "openssh_signature": {
+          "title": "Openssh Signature",
+          "type": "string"
+        },
+        "request": {
+          "$ref": "#/$defs/SignedHumanRequest"
+        },
+        "signer_fingerprint": {
+          "pattern": "^SHA256:[A-Za-z0-9+/]{43}$",
+          "title": "Signer Fingerprint",
+          "type": "string"
+        }
+      },
+      "required": [
+        "request",
+        "openssh_signature",
+        "signer_fingerprint"
+      ],
+      "title": "SignedRequestProof",
+      "type": "object"
+    },
+    "SourceDecl": {
+      "additionalProperties": false,
+      "properties": {
+        "max_tokens": {
+          "anyOf": [
+            {
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Max Tokens"
+        },
+        "mutable": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Mutable"
+        },
+        "source": {
+          "title": "Source",
+          "type": "string"
+        },
+        "state": {
+          "enum": [
+            "modeled",
+            "predicted",
+            "recommended",
+            "computed",
+            "observed"
+          ],
+          "title": "State",
+          "type": "string"
+        },
+        "workflow": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Workflow"
+        }
+      },
+      "required": [
+        "source",
+        "state"
+      ],
+      "title": "SourceDecl",
+      "type": "object"
+    },
+    "StandardIdentity": {
+      "additionalProperties": false,
+      "properties": {
+        "hash": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Hash",
+          "type": "string"
+        },
+        "ref": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Ref"
+        },
+        "version": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Version"
+        }
+      },
+      "required": [
+        "ref",
+        "version",
+        "hash"
+      ],
+      "title": "StandardIdentity",
+      "type": "object"
+    },
+    "StandardRecordedV1": {
+      "additionalProperties": false,
+      "properties": {
+        "body": {
+          "$ref": "#/$defs/JsonValue"
+        },
+        "body_hash": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Body Hash",
+          "type": "string"
+        },
+        "standard": {
+          "$ref": "#/$defs/StandardIdentity"
+        },
+        "template_ref": {
+          "title": "Template Ref",
+          "type": "string"
+        },
+        "template_version": {
+          "title": "Template Version",
+          "type": "string"
+        }
+      },
+      "required": [
+        "standard",
+        "template_ref",
+        "template_version",
+        "body",
+        "body_hash"
+      ],
+      "title": "StandardRecordedV1",
+      "type": "object"
+    },
+    "Task": {
+      "additionalProperties": false,
+      "properties": {
+        "assigned_to": {
+          "anyOf": [
+            {
+              "maxLength": 256,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Assigned To"
+        },
+        "audit": {
+          "$ref": "#/$defs/AuditPolicy"
+        },
+        "binding": {
+          "default": false,
+          "title": "Binding",
+          "type": "boolean"
+        },
+        "budget": {
+          "$ref": "#/$defs/Budget"
+        },
+        "current_dod_version": {
+          "minimum": 1,
+          "title": "Current Dod Version",
+          "type": "integer"
+        },
+        "followup": {
+          "$ref": "#/$defs/FollowupPolicy"
+        },
+        "policy_sources": {
+          "$ref": "#/$defs/TaskPolicySources"
+        },
+        "provenance": {
+          "default": "optional",
+          "enum": [
+            "optional",
+            "required",
+            "retained"
+          ],
+          "title": "Provenance",
+          "type": "string"
+        },
+        "registered_at": {
+          "format": "date-time",
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T(?:[01][0-9]|2[0-3]):[0-5][0-9]:[0-5][0-9](?:\\.[0-9]{1,6})?Z$",
+          "title": "Registered At",
+          "type": "string"
+        },
+        "schema": {
+          "const": "assay/v0.1",
+          "default": "assay/v0.1",
+          "title": "Schema",
+          "type": "string"
+        },
+        "state": {
+          "default": "open",
+          "enum": [
+            "open",
+            "cancelled"
+          ],
+          "title": "State",
+          "type": "string"
+        },
+        "task_id": {
+          "maxLength": 256,
+          "minLength": 1,
+          "title": "Task Id",
+          "type": "string"
+        },
+        "task_type": {
+          "title": "Task Type",
+          "type": "string"
+        },
+        "work_type": {
+          "default": "delivery",
+          "enum": [
+            "delivery",
+            "discovery"
+          ],
+          "title": "Work Type",
+          "type": "string"
+        }
+      },
+      "required": [
+        "task_id",
+        "task_type",
+        "policy_sources",
+        "registered_at",
+        "current_dod_version"
+      ],
+      "title": "Task",
+      "type": "object"
+    },
+    "TaskCancelledV1": {
+      "additionalProperties": false,
+      "properties": {
+        "cancelled_escalation_ids": {
+          "items": {
+            "pattern": "^[0-7][0-9A-HJKMNP-TV-Z]{25}$",
+            "type": "string"
+          },
+          "title": "Cancelled Escalation Ids",
+          "type": "array"
+        },
+        "closed_readback_verdict_ids": {
+          "items": {
+            "pattern": "^[0-7][0-9A-HJKMNP-TV-Z]{25}$",
+            "type": "string"
+          },
+          "title": "Closed Readback Verdict Ids",
+          "type": "array"
+        },
+        "reason": {
+          "title": "Reason",
+          "type": "string"
+        },
+        "signed_request": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/SignedRequestProof"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "task_id": {
+          "maxLength": 256,
+          "minLength": 1,
+          "title": "Task Id",
+          "type": "string"
+        },
+        "withdrawn_outcome_ids": {
+          "items": {
+            "maxLength": 256,
+            "minLength": 1,
+            "type": "string"
+          },
+          "title": "Withdrawn Outcome Ids",
+          "type": "array"
+        }
+      },
+      "required": [
+        "task_id",
+        "reason",
+        "cancelled_escalation_ids",
+        "withdrawn_outcome_ids",
+        "closed_readback_verdict_ids"
+      ],
+      "title": "TaskCancelledV1",
+      "type": "object"
+    },
+    "TaskPolicySources": {
+      "additionalProperties": false,
+      "properties": {
+        "audit_sample_rate": {
+          "enum": [
+            "builtin",
+            "file",
+            "task",
+            "environment",
+            "cli"
+          ],
+          "title": "Audit Sample Rate",
+          "type": "string"
+        },
+        "budget_cost": {
+          "enum": [
+            "builtin",
+            "file",
+            "task",
+            "environment",
+            "cli"
+          ],
+          "title": "Budget Cost",
+          "type": "string"
+        },
+        "budget_tokens": {
+          "enum": [
+            "builtin",
+            "file",
+            "task",
+            "environment",
+            "cli"
+          ],
+          "title": "Budget Tokens",
+          "type": "string"
+        },
+        "budget_wallclock_minutes": {
+          "enum": [
+            "builtin",
+            "file",
+            "task",
+            "environment",
+            "cli"
+          ],
+          "title": "Budget Wallclock Minutes",
+          "type": "string"
+        },
+        "followup_allowed": {
+          "enum": [
+            "builtin",
+            "file",
+            "task",
+            "environment",
+            "cli"
+          ],
+          "title": "Followup Allowed",
+          "type": "string"
+        },
+        "provenance": {
+          "enum": [
+            "builtin",
+            "file",
+            "task",
+            "environment",
+            "cli"
+          ],
+          "title": "Provenance",
+          "type": "string"
+        },
+        "readback_expected_within": {
+          "enum": [
+            "builtin",
+            "file",
+            "task",
+            "environment",
+            "cli"
+          ],
+          "title": "Readback Expected Within",
+          "type": "string"
+        }
+      },
+      "required": [
+        "budget_tokens",
+        "budget_wallclock_minutes",
+        "budget_cost",
+        "provenance",
+        "audit_sample_rate",
+        "followup_allowed",
+        "readback_expected_within"
+      ],
+      "title": "TaskPolicySources",
+      "type": "object"
+    },
+    "TaskRegisteredV1": {
+      "additionalProperties": false,
+      "properties": {
+        "dod": {
+          "$ref": "#/$defs/DefinitionOfDone"
+        },
+        "signed_request": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/SignedRequestProof"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "standard_recorded": {
+          "title": "Standard Recorded",
+          "type": "boolean"
+        },
+        "task": {
+          "$ref": "#/$defs/Task"
+        }
+      },
+      "required": [
+        "task",
+        "dod",
+        "standard_recorded"
+      ],
+      "title": "TaskRegisteredV1",
+      "type": "object"
+    },
+    "TemplateRef": {
+      "additionalProperties": false,
+      "properties": {
+        "commit": {
+          "pattern": "^[0-9a-f]{40}$",
+          "title": "Commit",
+          "type": "string"
+        },
+        "path": {
+          "title": "Path",
+          "type": "string"
+        }
+      },
+      "required": [
+        "path",
+        "commit"
+      ],
+      "title": "TemplateRef",
+      "type": "object"
+    },
+    "TruncationCut": {
+      "additionalProperties": false,
+      "properties": {
+        "evidence_name": {
+          "maxLength": 256,
+          "minLength": 1,
+          "title": "Evidence Name",
+          "type": "string"
+        },
+        "first_omitted_chunk": {
+          "minimum": 0,
+          "title": "First Omitted Chunk",
+          "type": "integer"
+        },
+        "omitted_chunk_count": {
+          "minimum": 1,
+          "title": "Omitted Chunk Count",
+          "type": "integer"
+        },
+        "omitted_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Omitted Sha256",
+          "type": "string"
+        }
+      },
+      "required": [
+        "evidence_name",
+        "first_omitted_chunk",
+        "omitted_chunk_count",
+        "omitted_sha256"
+      ],
+      "title": "TruncationCut",
+      "type": "object"
+    },
+    "Verdict": {
+      "additionalProperties": false,
+      "properties": {
+        "assay_version": {
+          "title": "Assay Version",
+          "type": "string"
+        },
+        "assessment": {
+          "$ref": "#/$defs/AssessmentRecord"
+        },
+        "chain_head": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Chain Head",
+          "type": "string"
+        },
+        "chain_seq": {
+          "minimum": 0,
+          "title": "Chain Seq",
+          "type": "integer"
+        },
+        "context_values": {
+          "items": {
+            "$ref": "#/$defs/ContextValueRecord"
+          },
+          "title": "Context Values",
+          "type": "array"
+        },
+        "criteria": {
+          "items": {
+            "$ref": "#/$defs/CriterionResultRecord"
+          },
+          "title": "Criteria",
+          "type": "array"
+        },
+        "decision": {
+          "enum": [
+            "accepted",
+            "rejected",
+            "escalated"
+          ],
+          "title": "Decision",
+          "type": "string"
+        },
+        "dod_version": {
+          "minimum": 1,
+          "title": "Dod Version",
+          "type": "integer"
+        },
+        "effective_at": {
+          "format": "date-time",
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T(?:[01][0-9]|2[0-3]):[0-5][0-9]:[0-5][0-9](?:\\.[0-9]{1,6})?Z$",
+          "title": "Effective At",
+          "type": "string"
+        },
+        "followups": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/FollowupProposal"
+          },
+          "title": "Followups",
+          "type": "array"
+        },
+        "issued_at": {
+          "format": "date-time",
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T(?:[01][0-9]|2[0-3]):[0-5][0-9]:[0-5][0-9](?:\\.[0-9]{1,6})?Z$",
+          "title": "Issued At",
+          "type": "string"
+        },
+        "key_id": {
+          "pattern": "^[0-9a-f]{16}$",
+          "title": "Key Id",
+          "type": "string"
+        },
+        "kind": {
+          "enum": [
+            "record",
+            "reassessment"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "next": {
+          "enum": [
+            "done",
+            "rework",
+            "reassign",
+            "escalate"
+          ],
+          "title": "Next",
+          "type": "string"
+        },
+        "outcome_id": {
+          "maxLength": 256,
+          "minLength": 1,
+          "title": "Outcome Id",
+          "type": "string"
+        },
+        "reassessment_of": {
+          "anyOf": [
+            {
+              "pattern": "^[0-7][0-9A-HJKMNP-TV-Z]{25}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Reassessment Of"
+        },
+        "schema": {
+          "const": "assay/v0.1",
+          "default": "assay/v0.1",
+          "title": "Schema",
+          "type": "string"
+        },
+        "signature": {
+          "title": "Signature",
+          "type": "string"
+        },
+        "standard": {
+          "$ref": "#/$defs/StandardIdentity"
+        },
+        "subject": {
+          "$ref": "#/$defs/VerdictSubject"
+        },
+        "supersedes": {
+          "anyOf": [
+            {
+              "pattern": "^[0-7][0-9A-HJKMNP-TV-Z]{25}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Supersedes"
+        },
+        "task_id": {
+          "maxLength": 256,
+          "minLength": 1,
+          "title": "Task Id",
+          "type": "string"
+        },
+        "verdict_id": {
+          "pattern": "^[0-7][0-9A-HJKMNP-TV-Z]{25}$",
+          "title": "Verdict Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "verdict_id",
+        "task_id",
+        "outcome_id",
+        "dod_version",
+        "standard",
+        "kind",
+        "subject",
+        "decision",
+        "criteria",
+        "context_values",
+        "assessment",
+        "next",
+        "assay_version",
+        "issued_at",
+        "effective_at",
+        "chain_seq",
+        "chain_head",
+        "key_id",
+        "signature"
+      ],
+      "title": "Verdict",
+      "type": "object"
+    },
+    "VerdictImportedV1": {
+      "additionalProperties": false,
+      "properties": {
+        "effective_attempt": {
+          "minimum": 1,
+          "title": "Effective Attempt",
+          "type": "integer"
+        },
+        "signed_attempt": {
+          "minimum": 1,
+          "title": "Signed Attempt",
+          "type": "integer"
+        },
+        "trusted_key_id": {
+          "pattern": "^[0-9a-f]{16}$",
+          "title": "Trusted Key Id",
+          "type": "string"
+        },
+        "trusted_public_key": {
+          "title": "Trusted Public Key",
+          "type": "string"
+        },
+        "verdict": {
+          "$ref": "#/$defs/Verdict"
+        }
+      },
+      "required": [
+        "verdict",
+        "trusted_key_id",
+        "trusted_public_key",
+        "signed_attempt",
+        "effective_attempt"
+      ],
+      "title": "VerdictImportedV1",
+      "type": "object"
+    },
+    "VerdictIssuedV1": {
+      "additionalProperties": false,
+      "properties": {
+        "verdict": {
+          "$ref": "#/$defs/Verdict"
+        }
+      },
+      "required": [
+        "verdict"
+      ],
+      "title": "VerdictIssuedV1",
+      "type": "object"
+    },
+    "VerdictSubject": {
+      "additionalProperties": false,
+      "properties": {
+        "actuals": {
+          "$ref": "#/$defs/Actuals"
+        },
+        "attempt": {
+          "minimum": 1,
+          "title": "Attempt",
+          "type": "integer"
+        },
+        "budget": {
+          "$ref": "#/$defs/Budget"
+        },
+        "repository": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Repository"
+        },
+        "task_type": {
+          "title": "Task Type",
+          "type": "string"
+        },
+        "template_ref": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/TemplateRef"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "work_type": {
+          "enum": [
+            "delivery",
+            "discovery"
+          ],
+          "title": "Work Type",
+          "type": "string"
+        },
+        "worker": {
+          "$ref": "#/$defs/VerdictWorkerIdentity"
+        }
+      },
+      "required": [
+        "task_type",
+        "work_type",
+        "worker",
+        "attempt",
+        "actuals",
+        "budget"
+      ],
+      "title": "VerdictSubject",
+      "type": "object"
+    },
+    "VerdictSupersededV1": {
+      "additionalProperties": false,
+      "properties": {
+        "previous_verdict_id": {
+          "pattern": "^[0-7][0-9A-HJKMNP-TV-Z]{25}$",
+          "title": "Previous Verdict Id",
+          "type": "string"
+        },
+        "replacement_verdict_id": {
+          "pattern": "^[0-7][0-9A-HJKMNP-TV-Z]{25}$",
+          "title": "Replacement Verdict Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "previous_verdict_id",
+        "replacement_verdict_id"
+      ],
+      "title": "VerdictSupersededV1",
+      "type": "object"
+    },
+    "VerdictWorkerIdentity": {
+      "additionalProperties": false,
+      "properties": {
+        "agent_id": {
+          "maxLength": 256,
+          "minLength": 1,
+          "title": "Agent Id",
+          "type": "string"
+        },
+        "model": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Model"
+        },
+        "provider": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Provider"
+        }
+      },
+      "required": [
+        "agent_id"
+      ],
+      "title": "VerdictWorkerIdentity",
+      "type": "object"
+    },
+    "WorkerIdentity": {
+      "additionalProperties": false,
+      "properties": {
+        "agent_id": {
+          "maxLength": 256,
+          "minLength": 1,
+          "title": "Agent Id",
+          "type": "string"
+        },
+        "model": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Model"
+        },
+        "provider": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Provider"
+        },
+        "version": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Version"
+        }
+      },
+      "required": [
+        "agent_id"
+      ],
+      "title": "WorkerIdentity",
+      "type": "object"
+    },
+    "WorkspaceConfig": {
+      "additionalProperties": false,
+      "properties": {
+        "mode": {
+          "default": "persistent",
+          "enum": [
+            "persistent",
+            "ephemeral"
+          ],
+          "title": "Mode",
+          "type": "string"
+        },
+        "trust_tier": {
+          "default": "co-located",
+          "enum": [
+            "co-located",
+            "separated"
+          ],
+          "title": "Trust Tier",
+          "type": "string"
+        }
+      },
+      "title": "WorkspaceConfig",
+      "type": "object"
+    },
+    "WorkspaceOpenedV1": {
+      "additionalProperties": false,
+      "properties": {
+        "base_commit": {
+          "anyOf": [
+            {
+              "pattern": "^[0-9a-f]{40}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Base Commit"
+        },
+        "base_ref": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Base Ref"
+        },
+        "event_name": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Event Name"
+        },
+        "mode": {
+          "enum": [
+            "persistent",
+            "ephemeral"
+          ],
+          "title": "Mode",
+          "type": "string"
+        },
+        "repository": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Repository"
+        },
+        "run_attempt": {
+          "anyOf": [
+            {
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Run Attempt"
+        },
+        "run_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Run Id"
+        },
+        "trust_tier": {
+          "enum": [
+            "co-located",
+            "separated"
+          ],
+          "title": "Trust Tier",
+          "type": "string"
+        },
+        "workflow_ref": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Workflow Ref"
+        },
+        "workflow_sha": {
+          "anyOf": [
+            {
+              "pattern": "^[0-9a-f]{40}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Workflow Sha"
+        }
+      },
+      "required": [
+        "mode",
+        "trust_tier"
+      ],
+      "title": "WorkspaceOpenedV1",
+      "type": "object"
+    }
+  },
+  "$id": "https://schemas.assay.dev/assay/v0.1/event.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "type": {
+            "const": "workspace.opened"
+          },
+          "type_version": {
+            "const": 1
+          }
+        },
+        "required": [
+          "type",
+          "type_version"
+        ]
+      },
+      "then": {
+        "properties": {
+          "payload": {
+            "$ref": "#/$defs/WorkspaceOpenedV1"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "type": {
+            "const": "key.created"
+          },
+          "type_version": {
+            "const": 1
+          }
+        },
+        "required": [
+          "type",
+          "type_version"
+        ]
+      },
+      "then": {
+        "properties": {
+          "payload": {
+            "$ref": "#/$defs/KeyCreatedV1"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "type": {
+            "const": "key.retired"
+          },
+          "type_version": {
+            "const": 1
+          }
+        },
+        "required": [
+          "type",
+          "type_version"
+        ]
+      },
+      "then": {
+        "properties": {
+          "payload": {
+            "$ref": "#/$defs/KeyRetiredV1"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "type": {
+            "const": "standard.recorded"
+          },
+          "type_version": {
+            "const": 1
+          }
+        },
+        "required": [
+          "type",
+          "type_version"
+        ]
+      },
+      "then": {
+        "properties": {
+          "payload": {
+            "$ref": "#/$defs/StandardRecordedV1"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "type": {
+            "const": "task.registered"
+          },
+          "type_version": {
+            "const": 1
+          }
+        },
+        "required": [
+          "type",
+          "type_version"
+        ]
+      },
+      "then": {
+        "properties": {
+          "payload": {
+            "$ref": "#/$defs/TaskRegisteredV1"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "type": {
+            "const": "dod.version_recorded"
+          },
+          "type_version": {
+            "const": 1
+          }
+        },
+        "required": [
+          "type",
+          "type_version"
+        ]
+      },
+      "then": {
+        "properties": {
+          "payload": {
+            "$ref": "#/$defs/DodVersionRecordedV1"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "type": {
+            "const": "task.cancelled"
+          },
+          "type_version": {
+            "const": 1
+          }
+        },
+        "required": [
+          "type",
+          "type_version"
+        ]
+      },
+      "then": {
+        "properties": {
+          "payload": {
+            "$ref": "#/$defs/TaskCancelledV1"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "type": {
+            "const": "outcome.submitted"
+          },
+          "type_version": {
+            "const": 1
+          }
+        },
+        "required": [
+          "type",
+          "type_version"
+        ]
+      },
+      "then": {
+        "properties": {
+          "payload": {
+            "$ref": "#/$defs/OutcomeSubmittedV1"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "type": {
+            "const": "outcome.withdrawn"
+          },
+          "type_version": {
+            "const": 1
+          }
+        },
+        "required": [
+          "type",
+          "type_version"
+        ]
+      },
+      "then": {
+        "properties": {
+          "payload": {
+            "$ref": "#/$defs/OutcomeWithdrawnV1"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "type": {
+            "const": "assessment.failed"
+          },
+          "type_version": {
+            "const": 1
+          }
+        },
+        "required": [
+          "type",
+          "type_version"
+        ]
+      },
+      "then": {
+        "properties": {
+          "payload": {
+            "$ref": "#/$defs/AssessmentFailedV1"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "type": {
+            "const": "verdict.issued"
+          },
+          "type_version": {
+            "const": 1
+          }
+        },
+        "required": [
+          "type",
+          "type_version"
+        ]
+      },
+      "then": {
+        "properties": {
+          "payload": {
+            "$ref": "#/$defs/VerdictIssuedV1"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "type": {
+            "const": "verdict.imported"
+          },
+          "type_version": {
+            "const": 1
+          }
+        },
+        "required": [
+          "type",
+          "type_version"
+        ]
+      },
+      "then": {
+        "properties": {
+          "payload": {
+            "$ref": "#/$defs/VerdictImportedV1"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "type": {
+            "const": "verdict.superseded"
+          },
+          "type_version": {
+            "const": 1
+          }
+        },
+        "required": [
+          "type",
+          "type_version"
+        ]
+      },
+      "then": {
+        "properties": {
+          "payload": {
+            "$ref": "#/$defs/VerdictSupersededV1"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "type": {
+            "const": "escalation.opened"
+          },
+          "type_version": {
+            "const": 1
+          }
+        },
+        "required": [
+          "type",
+          "type_version"
+        ]
+      },
+      "then": {
+        "properties": {
+          "payload": {
+            "$ref": "#/$defs/EscalationOpenedV1"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "type": {
+            "const": "escalation.resolved"
+          },
+          "type_version": {
+            "const": 1
+          }
+        },
+        "required": [
+          "type",
+          "type_version"
+        ]
+      },
+      "then": {
+        "properties": {
+          "payload": {
+            "$ref": "#/$defs/EscalationResolvedV1"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "type": {
+            "const": "escalation.expired"
+          },
+          "type_version": {
+            "const": 1
+          }
+        },
+        "required": [
+          "type",
+          "type_version"
+        ]
+      },
+      "then": {
+        "properties": {
+          "payload": {
+            "$ref": "#/$defs/EscalationExpiredV1"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "type": {
+            "const": "escalation.cancelled"
+          },
+          "type_version": {
+            "const": 1
+          }
+        },
+        "required": [
+          "type",
+          "type_version"
+        ]
+      },
+      "then": {
+        "properties": {
+          "payload": {
+            "$ref": "#/$defs/EscalationCancelledV1"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "type": {
+            "const": "scorecard.updated"
+          },
+          "type_version": {
+            "const": 1
+          }
+        },
+        "required": [
+          "type",
+          "type_version"
+        ]
+      },
+      "then": {
+        "properties": {
+          "payload": {
+            "$ref": "#/$defs/ScorecardUpdatedV1"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "type": {
+            "const": "audit.requested"
+          },
+          "type_version": {
+            "const": 1
+          }
+        },
+        "required": [
+          "type",
+          "type_version"
+        ]
+      },
+      "then": {
+        "properties": {
+          "payload": {
+            "$ref": "#/$defs/AuditRequestedV1"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "type": {
+            "const": "audit.reviewed"
+          },
+          "type_version": {
+            "const": 1
+          }
+        },
+        "required": [
+          "type",
+          "type_version"
+        ]
+      },
+      "then": {
+        "properties": {
+          "payload": {
+            "$ref": "#/$defs/AuditReviewedV1"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "type": {
+            "const": "signal.recorded"
+          },
+          "type_version": {
+            "const": 1
+          }
+        },
+        "required": [
+          "type",
+          "type_version"
+        ]
+      },
+      "then": {
+        "properties": {
+          "payload": {
+            "$ref": "#/$defs/SignalRecordedV1"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "type": {
+            "const": "followup.acknowledged"
+          },
+          "type_version": {
+            "const": 1
+          }
+        },
+        "required": [
+          "type",
+          "type_version"
+        ]
+      },
+      "then": {
+        "properties": {
+          "payload": {
+            "$ref": "#/$defs/FollowupAcknowledgedV1"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "type": {
+            "const": "readback.mismatch"
+          },
+          "type_version": {
+            "const": 1
+          }
+        },
+        "required": [
+          "type",
+          "type_version"
+        ]
+      },
+      "then": {
+        "properties": {
+          "payload": {
+            "$ref": "#/$defs/ReadbackMismatchV1"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "type": {
+            "const": "readback.duplicate"
+          },
+          "type_version": {
+            "const": 1
+          }
+        },
+        "required": [
+          "type",
+          "type_version"
+        ]
+      },
+      "then": {
+        "properties": {
+          "payload": {
+            "$ref": "#/$defs/ReadbackDuplicateV1"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "type": {
+            "const": "readback.missing"
+          },
+          "type_version": {
+            "const": 1
+          }
+        },
+        "required": [
+          "type",
+          "type_version"
+        ]
+      },
+      "then": {
+        "properties": {
+          "payload": {
+            "$ref": "#/$defs/ReadbackMissingV1"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "type": {
+            "const": "readback.closed"
+          },
+          "type_version": {
+            "const": 1
+          }
+        },
+        "required": [
+          "type",
+          "type_version"
+        ]
+      },
+      "then": {
+        "properties": {
+          "payload": {
+            "$ref": "#/$defs/ReadbackClosedV1"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "type": {
+            "const": "calibration.example_added"
+          },
+          "type_version": {
+            "const": 1
+          }
+        },
+        "required": [
+          "type",
+          "type_version"
+        ]
+      },
+      "then": {
+        "properties": {
+          "payload": {
+            "$ref": "#/$defs/CalibrationExampleAddedV1"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "type": {
+            "const": "calibration.run_started"
+          },
+          "type_version": {
+            "const": 1
+          }
+        },
+        "required": [
+          "type",
+          "type_version"
+        ]
+      },
+      "then": {
+        "properties": {
+          "payload": {
+            "$ref": "#/$defs/CalibrationRunStartedV1"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "type": {
+            "const": "calibration.run_completed"
+          },
+          "type_version": {
+            "const": 1
+          }
+        },
+        "required": [
+          "type",
+          "type_version"
+        ]
+      },
+      "then": {
+        "properties": {
+          "payload": {
+            "$ref": "#/$defs/CalibrationRunCompletedV1"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "type": {
+            "const": "calibration.run_failed"
+          },
+          "type_version": {
+            "const": 1
+          }
+        },
+        "required": [
+          "type",
+          "type_version"
+        ]
+      },
+      "then": {
+        "properties": {
+          "payload": {
+            "$ref": "#/$defs/CalibrationRunFailedV1"
+          }
+        }
+      }
+    }
+  ],
+  "properties": {
+    "actor": {
+      "$ref": "#/$defs/EventActor"
+    },
+    "at": {
+      "format": "date-time",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T(?:[01][0-9]|2[0-3]):[0-5][0-9]:[0-5][0-9](?:\\.[0-9]{1,6})?Z$",
+      "title": "At",
+      "type": "string"
+    },
+    "effective_at": {
+      "format": "date-time",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T(?:[01][0-9]|2[0-3]):[0-5][0-9]:[0-5][0-9](?:\\.[0-9]{1,6})?Z$",
+      "title": "Effective At",
+      "type": "string"
+    },
+    "event_id": {
+      "pattern": "^[0-7][0-9A-HJKMNP-TV-Z]{25}$",
+      "title": "Event Id",
+      "type": "string"
+    },
+    "hash": {
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Hash",
+      "type": "string"
+    },
+    "payload": {
+      "$ref": "#/$defs/JsonValue"
+    },
+    "prev_hash": {
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Prev Hash",
+      "type": "string"
+    },
+    "schema": {
+      "const": "assay/v0.1",
+      "default": "assay/v0.1",
+      "title": "Schema",
+      "type": "string"
+    },
+    "sealed": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/JsonValue"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "seq": {
+      "minimum": 1,
+      "title": "Seq",
+      "type": "integer"
+    },
+    "type": {
+      "enum": [
+        "workspace.opened",
+        "key.created",
+        "key.retired",
+        "standard.recorded",
+        "task.registered",
+        "dod.version_recorded",
+        "task.cancelled",
+        "outcome.submitted",
+        "outcome.withdrawn",
+        "assessment.failed",
+        "verdict.issued",
+        "verdict.imported",
+        "verdict.superseded",
+        "escalation.opened",
+        "escalation.resolved",
+        "escalation.expired",
+        "escalation.cancelled",
+        "scorecard.updated",
+        "audit.requested",
+        "audit.reviewed",
+        "signal.recorded",
+        "followup.acknowledged",
+        "readback.mismatch",
+        "readback.duplicate",
+        "readback.missing",
+        "readback.closed",
+        "calibration.example_added",
+        "calibration.run_started",
+        "calibration.run_completed",
+        "calibration.run_failed"
+      ],
+      "type": "string"
+    },
+    "type_version": {
+      "enum": [
+        1
+      ],
+      "type": "integer"
+    }
+  },
+  "required": [
+    "event_id",
+    "type",
+    "type_version",
+    "at",
+    "effective_at",
+    "actor",
+    "payload",
+    "seq",
+    "prev_hash",
+    "hash"
+  ],
+  "title": "Event",
+  "type": "object"
+}

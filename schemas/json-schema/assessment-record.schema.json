@@ -1,0 +1,1242 @@
+{
+  "$defs": {
+    "ArtifactProducer": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "kind": {
+          "enum": [
+            "worker",
+            "resolver",
+            "git",
+            "github-actions",
+            "human"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "ruleset_sourced": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Ruleset Sourced"
+        },
+        "run_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Run Id"
+        },
+        "workflow_ref": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Workflow Ref"
+        },
+        "workflow_sha": {
+          "anyOf": [
+            {
+              "pattern": "^[0-9a-f]{40}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Workflow Sha"
+        }
+      },
+      "required": [
+        "kind",
+        "id"
+      ],
+      "title": "ArtifactProducer",
+      "type": "object"
+    },
+    "AssessmentConfig": {
+      "additionalProperties": false,
+      "properties": {
+        "escalate_after": {
+          "default": 3,
+          "minimum": 1,
+          "title": "Escalate After",
+          "type": "integer"
+        },
+        "max_retries": {
+          "default": 2,
+          "minimum": 0,
+          "title": "Max Retries",
+          "type": "integer"
+        }
+      },
+      "title": "AssessmentConfig",
+      "type": "object"
+    },
+    "BudgetConfig": {
+      "additionalProperties": false,
+      "properties": {
+        "cost": {
+          "anyOf": [
+            {
+              "maxLength": 256,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Cost"
+        },
+        "on_breach": {
+          "default": "escalate",
+          "enum": [
+            "escalate",
+            "record"
+          ],
+          "title": "On Breach",
+          "type": "string"
+        },
+        "tokens": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Tokens"
+        },
+        "wallclock_minutes": {
+          "anyOf": [
+            {
+              "maxLength": 256,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Wallclock Minutes"
+        }
+      },
+      "title": "BudgetConfig",
+      "type": "object"
+    },
+    "CalibrationConfig": {
+      "additionalProperties": false,
+      "properties": {
+        "signal_window": {
+          "default": "30d",
+          "pattern": "^[1-9][0-9]*(?:ms|s|m|h|d)$",
+          "title": "Signal Window",
+          "type": "string"
+        }
+      },
+      "title": "CalibrationConfig",
+      "type": "object"
+    },
+    "ContextValueRecord": {
+      "additionalProperties": false,
+      "properties": {
+        "mode": {
+          "enum": [
+            "live",
+            "reused"
+          ],
+          "title": "Mode",
+          "type": "string"
+        },
+        "name": {
+          "maxLength": 256,
+          "minLength": 1,
+          "title": "Name",
+          "type": "string"
+        },
+        "resolver": {
+          "title": "Resolver",
+          "type": "string"
+        },
+        "response_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Response Sha256",
+          "type": "string"
+        },
+        "source": {
+          "title": "Source",
+          "type": "string"
+        },
+        "value": {
+          "$ref": "#/$defs/ExtractedValue"
+        }
+      },
+      "required": [
+        "name",
+        "value",
+        "resolver",
+        "source",
+        "response_sha256",
+        "mode"
+      ],
+      "title": "ContextValueRecord",
+      "type": "object"
+    },
+    "CriterionResultRecord": {
+      "additionalProperties": false,
+      "properties": {
+        "check": {
+          "enum": [
+            "integrity",
+            "deterministic",
+            "rubric",
+            "human",
+            "policy"
+          ],
+          "title": "Check",
+          "type": "string"
+        },
+        "criterion_id": {
+          "maxLength": 256,
+          "minLength": 1,
+          "title": "Criterion Id",
+          "type": "string"
+        },
+        "escalation_id": {
+          "anyOf": [
+            {
+              "pattern": "^[0-7][0-9A-HJKMNP-TV-Z]{25}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Escalation Id"
+        },
+        "evidence": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/EvidenceUse"
+          },
+          "title": "Evidence",
+          "type": "array"
+        },
+        "expected": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/JsonValue"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "gating": {
+          "title": "Gating",
+          "type": "boolean"
+        },
+        "observed": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/JsonValue"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "reason": {
+          "title": "Reason",
+          "type": "string"
+        },
+        "rubric": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/RubricAssessment"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "status": {
+          "enum": [
+            "pass",
+            "fail",
+            "skipped",
+            "informational",
+            "open"
+          ],
+          "title": "Status",
+          "type": "string"
+        }
+      },
+      "required": [
+        "criterion_id",
+        "check",
+        "gating",
+        "status",
+        "reason"
+      ],
+      "title": "CriterionResultRecord",
+      "type": "object"
+    },
+    "DecimalLexeme": {
+      "additionalProperties": false,
+      "description": "Tagged exact decimal parsed from YAML or other lexical input.",
+      "properties": {
+        "kind": {
+          "const": "decimal",
+          "default": "decimal",
+          "title": "Kind",
+          "type": "string"
+        },
+        "text": {
+          "maxLength": 256,
+          "title": "Text",
+          "type": "string"
+        }
+      },
+      "required": [
+        "text"
+      ],
+      "title": "DecimalLexeme",
+      "type": "object"
+    },
+    "EffectiveAuditPolicy": {
+      "additionalProperties": false,
+      "properties": {
+        "flagged_rate": {
+          "maximum": 10000,
+          "minimum": 0,
+          "title": "Flagged Rate",
+          "type": "integer"
+        },
+        "floor_per_window": {
+          "minimum": 0,
+          "title": "Floor Per Window",
+          "type": "integer"
+        },
+        "new_agent_first_n": {
+          "minimum": 0,
+          "title": "New Agent First N",
+          "type": "integer"
+        },
+        "sample_rate": {
+          "maximum": 10000,
+          "minimum": 0,
+          "title": "Sample Rate",
+          "type": "integer"
+        },
+        "window_days": {
+          "minimum": 1,
+          "title": "Window Days",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "sample_rate",
+        "window_days",
+        "floor_per_window",
+        "new_agent_first_n",
+        "flagged_rate"
+      ],
+      "title": "EffectiveAuditPolicy",
+      "type": "object"
+    },
+    "EffectiveJudgePolicy": {
+      "additionalProperties": false,
+      "properties": {
+        "base_url_origin": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Base Url Origin"
+        },
+        "distinct_model": {
+          "enum": [
+            "warn",
+            "strict"
+          ],
+          "title": "Distinct Model",
+          "type": "string"
+        },
+        "max_evidence_tokens": {
+          "minimum": 1,
+          "title": "Max Evidence Tokens",
+          "type": "integer"
+        },
+        "min_confidence": {
+          "maximum": 10000,
+          "minimum": 0,
+          "title": "Min Confidence",
+          "type": "integer"
+        },
+        "model": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Model"
+        },
+        "on_injection": {
+          "enum": [
+            "open",
+            "fail",
+            "record"
+          ],
+          "title": "On Injection",
+          "type": "string"
+        },
+        "on_low_confidence": {
+          "enum": [
+            "record",
+            "escalate"
+          ],
+          "title": "On Low Confidence",
+          "type": "string"
+        },
+        "provider": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Provider"
+        },
+        "token_budget": {
+          "minimum": 1,
+          "title": "Token Budget",
+          "type": "integer"
+        },
+        "variants": {
+          "minimum": 1,
+          "title": "Variants",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "provider",
+        "model",
+        "base_url_origin",
+        "distinct_model",
+        "variants",
+        "min_confidence",
+        "on_low_confidence",
+        "on_injection",
+        "max_evidence_tokens",
+        "token_budget"
+      ],
+      "title": "EffectiveJudgePolicy",
+      "type": "object"
+    },
+    "EffectivePolicy": {
+      "additionalProperties": false,
+      "properties": {
+        "assessment": {
+          "$ref": "#/$defs/AssessmentConfig"
+        },
+        "audit": {
+          "$ref": "#/$defs/EffectiveAuditPolicy"
+        },
+        "budget": {
+          "$ref": "#/$defs/BudgetConfig"
+        },
+        "calibration": {
+          "$ref": "#/$defs/CalibrationConfig"
+        },
+        "escalation": {
+          "$ref": "#/$defs/EscalationConfig"
+        },
+        "evidence": {
+          "$ref": "#/$defs/EvidenceConfig"
+        },
+        "followup": {
+          "$ref": "#/$defs/FollowupConfig"
+        },
+        "independence": {
+          "$ref": "#/$defs/IndependenceConfig"
+        },
+        "judge": {
+          "$ref": "#/$defs/EffectiveJudgePolicy"
+        },
+        "policy": {
+          "$ref": "#/$defs/PolicyConfig"
+        },
+        "provenance": {
+          "$ref": "#/$defs/ProvenanceConfig"
+        },
+        "readback": {
+          "$ref": "#/$defs/ReadbackConfig"
+        },
+        "rubric": {
+          "$ref": "#/$defs/RubricConfig"
+        },
+        "sandbox": {
+          "$ref": "#/$defs/SandboxConfig"
+        },
+        "workspace": {
+          "$ref": "#/$defs/WorkspaceConfig"
+        }
+      },
+      "required": [
+        "workspace",
+        "judge",
+        "rubric",
+        "assessment",
+        "evidence",
+        "provenance",
+        "readback",
+        "budget",
+        "escalation",
+        "followup",
+        "policy",
+        "audit",
+        "calibration",
+        "independence",
+        "sandbox"
+      ],
+      "title": "EffectivePolicy",
+      "type": "object"
+    },
+    "EscalationConfig": {
+      "additionalProperties": false,
+      "properties": {
+        "deadline": {
+          "default": "72h",
+          "pattern": "^[1-9][0-9]*(?:ms|s|m|h|d)$",
+          "title": "Deadline",
+          "type": "string"
+        },
+        "default": {
+          "default": "reject",
+          "enum": [
+            "reject",
+            "hold"
+          ],
+          "title": "Default",
+          "type": "string"
+        }
+      },
+      "title": "EscalationConfig",
+      "type": "object"
+    },
+    "EvidenceConfig": {
+      "additionalProperties": false,
+      "properties": {
+        "max_extract_bytes": {
+          "default": 10485760,
+          "minimum": 1,
+          "title": "Max Extract Bytes",
+          "type": "integer"
+        },
+        "max_snapshot_bytes": {
+          "default": 1048576,
+          "minimum": 1,
+          "title": "Max Snapshot Bytes",
+          "type": "integer"
+        },
+        "time_tolerance": {
+          "default": "5m",
+          "pattern": "^[1-9][0-9]*(?:ms|s|m|h|d)$",
+          "title": "Time Tolerance",
+          "type": "string"
+        },
+        "undeclared": {
+          "default": "accept",
+          "enum": [
+            "accept",
+            "reject"
+          ],
+          "title": "Undeclared",
+          "type": "string"
+        }
+      },
+      "title": "EvidenceConfig",
+      "type": "object"
+    },
+    "EvidenceFailure": {
+      "additionalProperties": false,
+      "properties": {
+        "code": {
+          "enum": [
+            "missing_evidence",
+            "source_mismatch",
+            "malformed_evidence",
+            "integrity",
+            "evidence_time",
+            "evidence_state",
+            "provenance_missing",
+            "provenance_invalid",
+            "evidence_too_large"
+          ],
+          "title": "Code",
+          "type": "string"
+        },
+        "detail": {
+          "title": "Detail",
+          "type": "string"
+        }
+      },
+      "required": [
+        "code",
+        "detail"
+      ],
+      "title": "EvidenceFailure",
+      "type": "object"
+    },
+    "EvidenceUse": {
+      "additionalProperties": false,
+      "properties": {
+        "failures": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/EvidenceFailure"
+          },
+          "title": "Failures",
+          "type": "array"
+        },
+        "name": {
+          "maxLength": 256,
+          "minLength": 1,
+          "title": "Name",
+          "type": "string"
+        },
+        "producer": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ArtifactProducer"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "ref": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Ref"
+        },
+        "sha256": {
+          "anyOf": [
+            {
+              "pattern": "^[0-9a-f]{64}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Sha256"
+        },
+        "source_drift": {
+          "enum": [
+            "true",
+            "false",
+            "unknown",
+            "not_checked"
+          ],
+          "title": "Source Drift",
+          "type": "string"
+        },
+        "source_match": {
+          "enum": [
+            "declared",
+            "undeclared",
+            "mismatch"
+          ],
+          "title": "Source Match",
+          "type": "string"
+        },
+        "state": {
+          "enum": [
+            "modeled",
+            "predicted",
+            "recommended",
+            "computed",
+            "observed"
+          ],
+          "title": "State",
+          "type": "string"
+        }
+      },
+      "required": [
+        "name",
+        "ref",
+        "sha256",
+        "source_match",
+        "state",
+        "producer",
+        "source_drift"
+      ],
+      "title": "EvidenceUse",
+      "type": "object"
+    },
+    "ExtractedValue": {
+      "anyOf": [
+        {
+          "type": "boolean"
+        },
+        {
+          "type": "integer"
+        },
+        {
+          "type": "string"
+        },
+        {
+          "$ref": "#/$defs/DecimalLexeme"
+        },
+        {
+          "items": {
+            "$ref": "#/$defs/ExtractedValue"
+          },
+          "type": "array"
+        },
+        {
+          "$ref": "#/$defs/FrozenMapping_str_ExtractedValue_"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "FollowupConfig": {
+      "additionalProperties": false,
+      "properties": {
+        "allowed": {
+          "default": false,
+          "title": "Allowed",
+          "type": "boolean"
+        },
+        "require_signoff": {
+          "default": false,
+          "title": "Require Signoff",
+          "type": "boolean"
+        }
+      },
+      "title": "FollowupConfig",
+      "type": "object"
+    },
+    "FrozenMapping_Annotated_str__StringConstraints__Annotated_str__StringConstraints__": {
+      "patternProperties": {
+        "^[a-z][a-z0-9_]{0,63}$": {
+          "pattern": "^[a-z][a-z0-9_]{0,63}$",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "FrozenMapping_str_ExtractedValue_": {
+      "additionalProperties": {
+        "$ref": "#/$defs/ExtractedValue"
+      },
+      "type": "object"
+    },
+    "FrozenMapping_str_JsonValue_": {
+      "additionalProperties": {
+        "$ref": "#/$defs/JsonValue"
+      },
+      "type": "object"
+    },
+    "IndependenceConfig": {
+      "additionalProperties": false,
+      "properties": {
+        "process": {
+          "default": "strict",
+          "enum": [
+            "strict",
+            "off"
+          ],
+          "title": "Process",
+          "type": "string"
+        }
+      },
+      "title": "IndependenceConfig",
+      "type": "object"
+    },
+    "JsonValue": {
+      "anyOf": [
+        {
+          "type": "boolean"
+        },
+        {
+          "type": "integer"
+        },
+        {
+          "type": "string"
+        },
+        {
+          "items": {
+            "$ref": "#/$defs/JsonValue"
+          },
+          "type": "array"
+        },
+        {
+          "$ref": "#/$defs/FrozenMapping_str_JsonValue_"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "PolicyConfig": {
+      "additionalProperties": false,
+      "properties": {
+        "max_rework": {
+          "default": 2,
+          "minimum": 0,
+          "title": "Max Rework",
+          "type": "integer"
+        },
+        "min_n": {
+          "default": 5,
+          "minimum": 1,
+          "title": "Min N",
+          "type": "integer"
+        }
+      },
+      "title": "PolicyConfig",
+      "type": "object"
+    },
+    "ProvenanceConfig": {
+      "additionalProperties": false,
+      "properties": {
+        "max_bytes": {
+          "default": 8388608,
+          "minimum": 1,
+          "title": "Max Bytes",
+          "type": "integer"
+        },
+        "mode": {
+          "default": "optional",
+          "enum": [
+            "optional",
+            "required",
+            "retained"
+          ],
+          "title": "Mode",
+          "type": "string"
+        }
+      },
+      "title": "ProvenanceConfig",
+      "type": "object"
+    },
+    "ReadbackConfig": {
+      "additionalProperties": false,
+      "properties": {
+        "expected_within": {
+          "default": "24h",
+          "pattern": "^[1-9][0-9]*(?:ms|s|m|h|d)$",
+          "title": "Expected Within",
+          "type": "string"
+        }
+      },
+      "title": "ReadbackConfig",
+      "type": "object"
+    },
+    "RubricAssessment": {
+      "additionalProperties": false,
+      "properties": {
+        "aggregate_score": {
+          "maximum": 10000,
+          "minimum": 0,
+          "title": "Aggregate Score",
+          "type": "integer"
+        },
+        "confidence": {
+          "anyOf": [
+            {
+              "maximum": 10000,
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Confidence"
+        },
+        "confidence_status": {
+          "enum": [
+            "measured",
+            "unmeasured"
+          ],
+          "title": "Confidence Status",
+          "type": "string"
+        },
+        "injection_matches": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Injection Matches",
+          "type": "array"
+        },
+        "injection_suspected": {
+          "title": "Injection Suspected",
+          "type": "boolean"
+        },
+        "model": {
+          "title": "Model",
+          "type": "string"
+        },
+        "prompt_template_hash": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Prompt Template Hash",
+          "type": "string"
+        },
+        "provider": {
+          "title": "Provider",
+          "type": "string"
+        },
+        "sampling_parameters": {
+          "$ref": "#/$defs/FrozenMapping_str_JsonValue_"
+        },
+        "truncated": {
+          "title": "Truncated",
+          "type": "boolean"
+        },
+        "truncation_cuts": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/TruncationCut"
+          },
+          "title": "Truncation Cuts",
+          "type": "array"
+        },
+        "variants": {
+          "items": {
+            "$ref": "#/$defs/RubricVariantRecord"
+          },
+          "title": "Variants",
+          "type": "array"
+        }
+      },
+      "required": [
+        "provider",
+        "model",
+        "prompt_template_hash",
+        "sampling_parameters",
+        "variants",
+        "aggregate_score",
+        "confidence",
+        "confidence_status",
+        "injection_suspected",
+        "injection_matches",
+        "truncated"
+      ],
+      "title": "RubricAssessment",
+      "type": "object"
+    },
+    "RubricConfig": {
+      "additionalProperties": false,
+      "properties": {
+        "always_run": {
+          "default": false,
+          "title": "Always Run",
+          "type": "boolean"
+        }
+      },
+      "title": "RubricConfig",
+      "type": "object"
+    },
+    "RubricVariantRecord": {
+      "additionalProperties": false,
+      "properties": {
+        "presentation_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Presentation Sha256",
+          "type": "string"
+        },
+        "rationales": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Rationales",
+          "type": "array"
+        },
+        "score": {
+          "maximum": 10000,
+          "minimum": 0,
+          "title": "Score",
+          "type": "integer"
+        },
+        "usage_input_tokens": {
+          "minimum": 0,
+          "title": "Usage Input Tokens",
+          "type": "integer"
+        },
+        "usage_output_tokens": {
+          "minimum": 0,
+          "title": "Usage Output Tokens",
+          "type": "integer"
+        },
+        "variant_index": {
+          "minimum": 0,
+          "title": "Variant Index",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "variant_index",
+        "presentation_sha256",
+        "score",
+        "rationales",
+        "usage_input_tokens",
+        "usage_output_tokens"
+      ],
+      "title": "RubricVariantRecord",
+      "type": "object"
+    },
+    "SafeError": {
+      "additionalProperties": false,
+      "properties": {
+        "code": {
+          "pattern": "^[a-z][a-z0-9_]{0,63}$",
+          "title": "Code",
+          "type": "string"
+        },
+        "context": {
+          "$ref": "#/$defs/FrozenMapping_Annotated_str__StringConstraints__Annotated_str__StringConstraints__",
+          "title": "Context"
+        },
+        "message": {
+          "maxLength": 512,
+          "minLength": 1,
+          "title": "Message",
+          "type": "string"
+        },
+        "retryable": {
+          "default": false,
+          "title": "Retryable",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "code",
+        "message"
+      ],
+      "title": "SafeError",
+      "type": "object"
+    },
+    "SandboxConfig": {
+      "additionalProperties": false,
+      "properties": {
+        "allow_unisolated": {
+          "default": false,
+          "title": "Allow Unisolated",
+          "type": "boolean"
+        },
+        "memory_mb": {
+          "default": 512,
+          "minimum": 1,
+          "title": "Memory Mb",
+          "type": "integer"
+        },
+        "runner": {
+          "default": "subprocess",
+          "enum": [
+            "subprocess",
+            "container"
+          ],
+          "title": "Runner",
+          "type": "string"
+        },
+        "timeout": {
+          "default": "60s",
+          "pattern": "^[1-9][0-9]*(?:ms|s|m|h|d)$",
+          "title": "Timeout",
+          "type": "string"
+        }
+      },
+      "title": "SandboxConfig",
+      "type": "object"
+    },
+    "TruncationCut": {
+      "additionalProperties": false,
+      "properties": {
+        "evidence_name": {
+          "maxLength": 256,
+          "minLength": 1,
+          "title": "Evidence Name",
+          "type": "string"
+        },
+        "first_omitted_chunk": {
+          "minimum": 0,
+          "title": "First Omitted Chunk",
+          "type": "integer"
+        },
+        "omitted_chunk_count": {
+          "minimum": 1,
+          "title": "Omitted Chunk Count",
+          "type": "integer"
+        },
+        "omitted_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Omitted Sha256",
+          "type": "string"
+        }
+      },
+      "required": [
+        "evidence_name",
+        "first_omitted_chunk",
+        "omitted_chunk_count",
+        "omitted_sha256"
+      ],
+      "title": "TruncationCut",
+      "type": "object"
+    },
+    "WorkspaceConfig": {
+      "additionalProperties": false,
+      "properties": {
+        "mode": {
+          "default": "persistent",
+          "enum": [
+            "persistent",
+            "ephemeral"
+          ],
+          "title": "Mode",
+          "type": "string"
+        },
+        "trust_tier": {
+          "default": "co-located",
+          "enum": [
+            "co-located",
+            "separated"
+          ],
+          "title": "Trust Tier",
+          "type": "string"
+        }
+      },
+      "title": "WorkspaceConfig",
+      "type": "object"
+    }
+  },
+  "$id": "https://schemas.assay.dev/assay/v0.1/assessment-record.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "check_runner": {
+      "title": "Check Runner",
+      "type": "string"
+    },
+    "check_runner_version": {
+      "title": "Check Runner Version",
+      "type": "string"
+    },
+    "context_values": {
+      "items": {
+        "$ref": "#/$defs/ContextValueRecord"
+      },
+      "title": "Context Values",
+      "type": "array"
+    },
+    "criteria": {
+      "items": {
+        "$ref": "#/$defs/CriterionResultRecord"
+      },
+      "title": "Criteria",
+      "type": "array"
+    },
+    "effective_configuration": {
+      "$ref": "#/$defs/EffectivePolicy"
+    },
+    "executed_artifact_digests": {
+      "items": {
+        "pattern": "^[0-9a-f]{64}$",
+        "type": "string"
+      },
+      "title": "Executed Artifact Digests",
+      "type": "array"
+    },
+    "prior_failure_ids": {
+      "default": [],
+      "items": {
+        "pattern": "^[0-7][0-9A-HJKMNP-TV-Z]{25}$",
+        "type": "string"
+      },
+      "title": "Prior Failure Ids",
+      "type": "array"
+    },
+    "schema": {
+      "const": "assay/v0.1",
+      "default": "assay/v0.1",
+      "title": "Schema",
+      "type": "string"
+    },
+    "trust_tier": {
+      "enum": [
+        "co-located",
+        "separated"
+      ],
+      "title": "Trust Tier",
+      "type": "string"
+    },
+    "warnings": {
+      "default": [],
+      "items": {
+        "$ref": "#/$defs/SafeError"
+      },
+      "title": "Warnings",
+      "type": "array"
+    }
+  },
+  "required": [
+    "criteria",
+    "context_values",
+    "check_runner",
+    "check_runner_version",
+    "executed_artifact_digests",
+    "trust_tier",
+    "effective_configuration"
+  ],
+  "title": "AssessmentRecord",
+  "type": "object"
+}

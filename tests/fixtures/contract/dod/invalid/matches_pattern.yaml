@@ -1,0 +1,8 @@
+task: matches-pattern
+task_type: test
+dod:
+  reason: non-portable matches pattern
+  criteria:
+    - id: check
+      check: deterministic
+      assert: '"x".matches("(?=x)")'
