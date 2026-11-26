@@ -1,0 +1,47 @@
+[
+  {
+    "token": "human:alice",
+    "kind": "human",
+    "id": "alice"
+  },
+  {
+    "token": "orchestrator:host",
+    "kind": "orchestrator",
+    "id": "host"
+  },
+  {
+    "token": "worker:a7",
+    "kind": "worker",
+    "id": "a7"
+  },
+  {
+    "token": "worker:agent 7",
+    "kind": "worker",
+    "id": "agent 7"
+  },
+  {
+    "token": "  human:alice@example.com\n",
+    "kind": "human",
+    "id": "alice@example.com"
+  },
+  {
+    "token": "worker:a ",
+    "kind": "worker",
+    "id": "a"
+  },
+  {
+    "token": "worker:Ågent-ñ-数据",
+    "kind": "worker",
+    "id": "Ågent-ñ-数据"
+  },
+  {
+    "token": "worker:xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+    "kind": "worker",
+    "id": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+  },
+  {
+    "token": "worker:team/a#1.v2@host",
+    "kind": "worker",
+    "id": "team/a#1.v2@host"
+  }
+]

@@ -1,0 +1,25 @@
+{
+  "$id": "https://schemas.assay.dev/assay/v0.1/calibration-run-request.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "example_ids": {
+      "default": [],
+      "items": {
+        "pattern": "^[0-7][0-9A-HJKMNP-TV-Z]{25}$",
+        "type": "string"
+      },
+      "title": "Example Ids",
+      "type": "array"
+    },
+    "rubric_id": {
+      "title": "Rubric Id",
+      "type": "string"
+    }
+  },
+  "required": [
+    "rubric_id"
+  ],
+  "title": "CalibrationRunRequest",
+  "type": "object"
+}

@@ -1,0 +1,5 @@
+[
+  {"via": "assessor", "actor": {"kind": "assay", "id": "sweeper"}, "code": "actor_reserved", "source": "assessor", "field": "actor"},
+  {"via": "intake", "actor": {"kind": "assay", "id": "sweeper"}, "code": "actor_reserved", "source": "intake", "field": "actor"},
+  {"via": "call", "actor": {"kind": "assay", "id": "sweeper"}, "code": "actor_reserved", "source": "call", "field": "actor"}
+]

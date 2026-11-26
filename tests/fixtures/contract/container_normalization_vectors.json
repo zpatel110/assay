@@ -1,0 +1,14 @@
+{
+  "vectors": [
+    {
+      "id": "nested_json_value",
+      "value": {"items": [1, {"nested": ["value"]}]},
+      "serialized": {"items": [1, {"nested": ["value"]}]}
+    },
+    {
+      "id": "root_list",
+      "value": [{"answer": 42}],
+      "serialized": [{"answer": 42}]
+    }
+  ]
+}

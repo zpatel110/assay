@@ -1,0 +1,993 @@
+[
+  {
+    "name": "cli_usage_through_operations",
+    "spec": null,
+    "rule": "V6",
+    "valid": true,
+    "envelope": {
+      "schema": "assay/v0.1",
+      "operation": "cli",
+      "status": "error",
+      "error": {
+        "code": "cli_usage",
+        "message": "The command line could not be parsed.",
+        "retryable": false,
+        "context": {
+          "reason": "no_such_option"
+        }
+      }
+    }
+  },
+  {
+    "name": "probe_ok",
+    "spec": "probe",
+    "rule": "V1",
+    "valid": true,
+    "envelope": {
+      "schema": "assay/v0.1",
+      "operation": "test.probe",
+      "status": "ok",
+      "data": {
+        "outcome": "ok",
+        "actor": null,
+        "note": ""
+      }
+    }
+  },
+  {
+    "name": "probe_decision_rejected",
+    "spec": "probe",
+    "rule": "V2",
+    "valid": true,
+    "envelope": {
+      "schema": "assay/v0.1",
+      "operation": "test.probe",
+      "status": "decision",
+      "data": {
+        "outcome": "rejected",
+        "actor": null,
+        "note": ""
+      },
+      "decision": "rejected"
+    }
+  },
+  {
+    "name": "probe_error",
+    "spec": "probe",
+    "rule": "V3",
+    "valid": true,
+    "envelope": {
+      "schema": "assay/v0.1",
+      "operation": "test.probe",
+      "status": "error",
+      "error": {
+        "code": "not_found",
+        "message": "The requested entity does not exist.",
+        "retryable": false,
+        "context": {
+          "entity": "task",
+          "id": "t-1"
+        }
+      }
+    }
+  },
+  {
+    "name": "probe_partial_assessment_failed",
+    "spec": "probe_partial",
+    "rule": "V3",
+    "valid": true,
+    "envelope": {
+      "schema": "assay/v0.1",
+      "operation": "test.probe_partial",
+      "status": "error",
+      "error": {
+        "code": "assessment_failed",
+        "message": "The assessment failed and no verdict was issued.",
+        "retryable": true,
+        "context": {
+          "cause": "judge_timeout"
+        }
+      },
+      "data": {
+        "outcome": "assessment_failed",
+        "actor": null,
+        "note": ""
+      }
+    }
+  },
+  {
+    "name": "validation_failed_nested_errors_with_root_pointer",
+    "spec": "probe",
+    "rule": "D2",
+    "valid": true,
+    "envelope": {
+      "schema": "assay/v0.1",
+      "operation": "test.probe",
+      "status": "error",
+      "error": {
+        "code": "validation_failed",
+        "message": "The request failed validation.",
+        "retryable": false,
+        "context": {
+          "error_count": 2,
+          "errors": [
+            {
+              "pointer": "",
+              "type": "value_error"
+            },
+            {
+              "pointer": "/items/0/ref",
+              "type": "string_type"
+            }
+          ]
+        },
+        "field": ""
+      }
+    }
+  },
+  {
+    "name": "ok_with_warning",
+    "spec": "probe",
+    "rule": "V4",
+    "valid": true,
+    "envelope": {
+      "schema": "assay/v0.1",
+      "operation": "test.probe",
+      "status": "ok",
+      "data": {
+        "outcome": "ok",
+        "actor": null,
+        "note": ""
+      },
+      "warnings": [
+        {
+          "code": "judge_model_unknown",
+          "message": "The judge model could not be identified.",
+          "retryable": false,
+          "context": {
+            "criterion_id": "c-1"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "name": "ok_with_decision",
+    "spec": "probe",
+    "rule": "V1",
+    "valid": false,
+    "envelope": {
+      "schema": "assay/v0.1",
+      "operation": "test.probe",
+      "status": "ok",
+      "data": {
+        "outcome": "ok",
+        "actor": null,
+        "note": ""
+      },
+      "decision": "accepted"
+    }
+  },
+  {
+    "name": "ok_without_data",
+    "spec": "probe",
+    "rule": "V1",
+    "valid": false,
+    "envelope": {
+      "schema": "assay/v0.1",
+      "operation": "test.probe",
+      "status": "ok"
+    }
+  },
+  {
+    "name": "ok_with_error",
+    "spec": "probe",
+    "rule": "V1",
+    "valid": false,
+    "envelope": {
+      "schema": "assay/v0.1",
+      "operation": "test.probe",
+      "status": "ok",
+      "data": {
+        "outcome": "ok",
+        "actor": null,
+        "note": ""
+      },
+      "error": {
+        "code": "not_found",
+        "message": "The requested entity does not exist.",
+        "retryable": false,
+        "context": {
+          "entity": "task",
+          "id": "t-1"
+        }
+      }
+    }
+  },
+  {
+    "name": "decision_without_decision",
+    "spec": "probe",
+    "rule": "V2",
+    "valid": false,
+    "envelope": {
+      "schema": "assay/v0.1",
+      "operation": "test.probe",
+      "status": "decision",
+      "data": {
+        "outcome": "rejected",
+        "actor": null,
+        "note": ""
+      }
+    }
+  },
+  {
+    "name": "decision_without_data",
+    "spec": "probe",
+    "rule": "V2",
+    "valid": false,
+    "envelope": {
+      "schema": "assay/v0.1",
+      "operation": "test.probe",
+      "status": "decision",
+      "decision": "rejected"
+    }
+  },
+  {
+    "name": "decision_with_error",
+    "spec": "probe",
+    "rule": "V2",
+    "valid": false,
+    "envelope": {
+      "schema": "assay/v0.1",
+      "operation": "test.probe",
+      "status": "decision",
+      "data": {
+        "outcome": "rejected",
+        "actor": null,
+        "note": ""
+      },
+      "decision": "rejected",
+      "error": {
+        "code": "not_found",
+        "message": "The requested entity does not exist.",
+        "retryable": false,
+        "context": {
+          "entity": "task",
+          "id": "t-1"
+        }
+      }
+    }
+  },
+  {
+    "name": "error_without_error",
+    "spec": "probe",
+    "rule": "V3",
+    "valid": false,
+    "envelope": {
+      "schema": "assay/v0.1",
+      "operation": "test.probe",
+      "status": "error"
+    }
+  },
+  {
+    "name": "error_with_decision",
+    "spec": "probe",
+    "rule": "V3",
+    "valid": false,
+    "envelope": {
+      "schema": "assay/v0.1",
+      "operation": "test.probe",
+      "status": "error",
+      "error": {
+        "code": "not_found",
+        "message": "The requested entity does not exist.",
+        "retryable": false,
+        "context": {
+          "entity": "task",
+          "id": "t-1"
+        }
+      },
+      "decision": "rejected"
+    }
+  },
+  {
+    "name": "error_with_data",
+    "spec": "probe",
+    "rule": "V3",
+    "valid": false,
+    "envelope": {
+      "schema": "assay/v0.1",
+      "operation": "test.probe",
+      "status": "error",
+      "error": {
+        "code": "not_found",
+        "message": "The requested entity does not exist.",
+        "retryable": false,
+        "context": {
+          "entity": "task",
+          "id": "t-1"
+        }
+      },
+      "data": {
+        "outcome": "ok",
+        "actor": null,
+        "note": ""
+      }
+    }
+  },
+  {
+    "name": "partial_without_partial_flag",
+    "spec": "probe",
+    "rule": "V3",
+    "valid": false,
+    "envelope": {
+      "schema": "assay/v0.1",
+      "operation": "test.probe",
+      "status": "error",
+      "error": {
+        "code": "assessment_failed",
+        "message": "The assessment failed and no verdict was issued.",
+        "retryable": true,
+        "context": {
+          "cause": "judge_timeout"
+        }
+      },
+      "data": {
+        "outcome": "assessment_failed",
+        "actor": null,
+        "note": ""
+      }
+    }
+  },
+  {
+    "name": "warning_with_error_code",
+    "spec": "probe",
+    "rule": "V4",
+    "valid": false,
+    "envelope": {
+      "schema": "assay/v0.1",
+      "operation": "test.probe",
+      "status": "ok",
+      "data": {
+        "outcome": "ok",
+        "actor": null,
+        "note": ""
+      },
+      "warnings": [
+        {
+          "code": "not_found",
+          "message": "The requested entity does not exist.",
+          "retryable": false,
+          "context": {
+            "entity": "task",
+            "id": "t-1"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "name": "error_code_is_warning_code",
+    "spec": "probe",
+    "rule": "V4",
+    "valid": false,
+    "envelope": {
+      "schema": "assay/v0.1",
+      "operation": "test.probe",
+      "status": "error",
+      "error": {
+        "code": "sweep_conflict",
+        "message": "A sweep lost a race with another writer.",
+        "retryable": false,
+        "context": {
+          "target_id": "e-1"
+        }
+      }
+    }
+  },
+  {
+    "name": "decision_disagrees_with_decision_path",
+    "spec": "probe",
+    "rule": "V5",
+    "valid": false,
+    "envelope": {
+      "schema": "assay/v0.1",
+      "operation": "test.probe",
+      "status": "decision",
+      "data": {
+        "outcome": "rejected",
+        "actor": null,
+        "note": ""
+      },
+      "decision": "accepted"
+    }
+  },
+  {
+    "name": "ok_when_decision_path_decides",
+    "spec": "probe",
+    "rule": "V5",
+    "valid": false,
+    "envelope": {
+      "schema": "assay/v0.1",
+      "operation": "test.probe",
+      "status": "ok",
+      "data": {
+        "outcome": "rejected",
+        "actor": null,
+        "note": ""
+      }
+    }
+  },
+  {
+    "name": "data_not_result_type",
+    "spec": "probe",
+    "rule": "V5",
+    "valid": false,
+    "envelope": {
+      "schema": "assay/v0.1",
+      "operation": "test.probe",
+      "status": "ok",
+      "data": {
+        "bogus": 1
+      }
+    }
+  },
+  {
+    "name": "cli_with_validation_failed",
+    "spec": null,
+    "rule": "V6",
+    "valid": false,
+    "envelope": {
+      "schema": "assay/v0.1",
+      "operation": "cli",
+      "status": "error",
+      "error": {
+        "code": "validation_failed",
+        "message": "The request failed validation.",
+        "retryable": false,
+        "context": {
+          "error_count": 1
+        }
+      }
+    }
+  },
+  {
+    "name": "cli_with_data",
+    "spec": null,
+    "rule": "V6",
+    "valid": false,
+    "envelope": {
+      "schema": "assay/v0.1",
+      "operation": "cli",
+      "status": "error",
+      "error": {
+        "code": "cli_usage",
+        "message": "The command line could not be parsed.",
+        "retryable": false,
+        "context": {
+          "reason": "no_such_option"
+        }
+      },
+      "data": {
+        "outcome": "ok",
+        "actor": null,
+        "note": ""
+      }
+    }
+  },
+  {
+    "name": "cli_ok",
+    "spec": null,
+    "rule": "V6",
+    "valid": false,
+    "envelope": {
+      "schema": "assay/v0.1",
+      "operation": "cli",
+      "status": "ok",
+      "data": {
+        "outcome": "ok",
+        "actor": null,
+        "note": ""
+      }
+    }
+  },
+  {
+    "name": "cli_with_warnings",
+    "spec": null,
+    "rule": "V6",
+    "valid": false,
+    "envelope": {
+      "schema": "assay/v0.1",
+      "operation": "cli",
+      "status": "error",
+      "error": {
+        "code": "cli_usage",
+        "message": "The command line could not be parsed.",
+        "retryable": false,
+        "context": {
+          "reason": "no_such_option"
+        }
+      },
+      "warnings": [
+        {
+          "code": "judge_model_unknown",
+          "message": "The judge model could not be identified.",
+          "retryable": false,
+          "context": {}
+        }
+      ]
+    }
+  },
+  {
+    "name": "decision_code_as_error",
+    "spec": "probe",
+    "rule": "V7",
+    "valid": false,
+    "envelope": {
+      "schema": "assay/v0.1",
+      "operation": "test.probe",
+      "status": "error",
+      "error": {
+        "code": "decision_rejected",
+        "message": "The outcome was rejected.",
+        "retryable": false,
+        "context": {}
+      }
+    }
+  },
+  {
+    "name": "unregistered_operation_without_spec",
+    "spec": null,
+    "rule": "registry",
+    "valid": false,
+    "envelope": {
+      "schema": "assay/v0.1",
+      "operation": "test.missing",
+      "status": "error",
+      "error": {
+        "code": "not_found",
+        "message": "The requested entity does not exist.",
+        "retryable": false,
+        "context": {
+          "entity": "task",
+          "id": "t-1"
+        }
+      }
+    }
+  },
+  {
+    "name": "test_operation_without_spec",
+    "spec": null,
+    "rule": "registry",
+    "valid": false,
+    "envelope": {
+      "schema": "assay/v0.1",
+      "operation": "test.probe",
+      "status": "error",
+      "error": {
+        "code": "not_found",
+        "message": "The requested entity does not exist.",
+        "retryable": false,
+        "context": {
+          "entity": "task",
+          "id": "t-1"
+        }
+      }
+    }
+  },
+  {
+    "name": "spec_id_differs_from_operation",
+    "spec": "probe",
+    "rule": "registry",
+    "valid": false,
+    "envelope": {
+      "schema": "assay/v0.1",
+      "operation": "test.other",
+      "status": "error",
+      "error": {
+        "code": "not_found",
+        "message": "The requested entity does not exist.",
+        "retryable": false,
+        "context": {
+          "entity": "task",
+          "id": "t-1"
+        }
+      }
+    }
+  },
+  {
+    "name": "message_not_summary",
+    "spec": "probe",
+    "rule": "D1",
+    "valid": false,
+    "envelope": {
+      "schema": "assay/v0.1",
+      "operation": "test.probe",
+      "status": "error",
+      "error": {
+        "code": "not_found",
+        "message": "Task t-1 is missing.",
+        "retryable": false,
+        "context": {
+          "entity": "task",
+          "id": "t-1"
+        }
+      }
+    }
+  },
+  {
+    "name": "context_key_outside_safe_fields",
+    "spec": "probe",
+    "rule": "D2",
+    "valid": false,
+    "envelope": {
+      "schema": "assay/v0.1",
+      "operation": "test.probe",
+      "status": "error",
+      "error": {
+        "code": "not_found",
+        "message": "The requested entity does not exist.",
+        "retryable": false,
+        "context": {
+          "entity": "task",
+          "path": "/home/x"
+        }
+      }
+    }
+  },
+  {
+    "name": "int_field_given_bool",
+    "spec": "probe",
+    "rule": "D2",
+    "valid": false,
+    "envelope": {
+      "schema": "assay/v0.1",
+      "operation": "test.probe",
+      "status": "error",
+      "error": {
+        "code": "store_busy",
+        "message": "The store is busy.",
+        "retryable": true,
+        "context": {
+          "busy_timeout_ms": true
+        }
+      }
+    }
+  },
+  {
+    "name": "int_field_negative",
+    "spec": "probe",
+    "rule": "D2",
+    "valid": false,
+    "envelope": {
+      "schema": "assay/v0.1",
+      "operation": "test.probe",
+      "status": "error",
+      "error": {
+        "code": "store_busy",
+        "message": "The store is busy.",
+        "retryable": true,
+        "context": {
+          "busy_timeout_ms": -1
+        }
+      }
+    }
+  },
+  {
+    "name": "enum_field_outside_set",
+    "spec": null,
+    "rule": "D2",
+    "valid": false,
+    "envelope": {
+      "schema": "assay/v0.1",
+      "operation": "cli",
+      "status": "error",
+      "error": {
+        "code": "cli_usage",
+        "message": "The command line could not be parsed.",
+        "retryable": false,
+        "context": {
+          "reason": "typo"
+        }
+      }
+    }
+  },
+  {
+    "name": "str_field_pattern_mismatch",
+    "spec": "probe",
+    "rule": "D2",
+    "valid": false,
+    "envelope": {
+      "schema": "assay/v0.1",
+      "operation": "test.probe",
+      "status": "error",
+      "error": {
+        "code": "not_found",
+        "message": "The requested entity does not exist.",
+        "retryable": false,
+        "context": {
+          "entity": "Task"
+        }
+      }
+    }
+  },
+  {
+    "name": "null_context_value",
+    "spec": "probe",
+    "rule": "D2",
+    "valid": false,
+    "envelope": {
+      "schema": "assay/v0.1",
+      "operation": "test.probe",
+      "status": "error",
+      "error": {
+        "code": "not_found",
+        "message": "The requested entity does not exist.",
+        "retryable": false,
+        "context": {
+          "entity": null
+        }
+      }
+    }
+  },
+  {
+    "name": "errors_item_extra_key",
+    "spec": "probe",
+    "rule": "D2",
+    "valid": false,
+    "envelope": {
+      "schema": "assay/v0.1",
+      "operation": "test.probe",
+      "status": "error",
+      "error": {
+        "code": "validation_failed",
+        "message": "The request failed validation.",
+        "retryable": false,
+        "context": {
+          "errors": [
+            {
+              "pointer": "",
+              "type": "missing",
+              "msg": "x"
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "name": "errors_item_missing_key",
+    "spec": "probe",
+    "rule": "D2",
+    "valid": false,
+    "envelope": {
+      "schema": "assay/v0.1",
+      "operation": "test.probe",
+      "status": "error",
+      "error": {
+        "code": "validation_failed",
+        "message": "The request failed validation.",
+        "retryable": false,
+        "context": {
+          "errors": [
+            {
+              "pointer": ""
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "name": "errors_over_max_items",
+    "spec": "probe",
+    "rule": "D2",
+    "valid": false,
+    "envelope": {
+      "schema": "assay/v0.1",
+      "operation": "test.probe",
+      "status": "error",
+      "error": {
+        "code": "validation_failed",
+        "message": "The request failed validation.",
+        "retryable": false,
+        "context": {
+          "errors": [
+            {
+              "pointer": "/items/0",
+              "type": "missing"
+            },
+            {
+              "pointer": "/items/1",
+              "type": "missing"
+            },
+            {
+              "pointer": "/items/2",
+              "type": "missing"
+            },
+            {
+              "pointer": "/items/3",
+              "type": "missing"
+            },
+            {
+              "pointer": "/items/4",
+              "type": "missing"
+            },
+            {
+              "pointer": "/items/5",
+              "type": "missing"
+            },
+            {
+              "pointer": "/items/6",
+              "type": "missing"
+            },
+            {
+              "pointer": "/items/7",
+              "type": "missing"
+            },
+            {
+              "pointer": "/items/8",
+              "type": "missing"
+            },
+            {
+              "pointer": "/items/9",
+              "type": "missing"
+            },
+            {
+              "pointer": "/items/10",
+              "type": "missing"
+            },
+            {
+              "pointer": "/items/11",
+              "type": "missing"
+            },
+            {
+              "pointer": "/items/12",
+              "type": "missing"
+            },
+            {
+              "pointer": "/items/13",
+              "type": "missing"
+            },
+            {
+              "pointer": "/items/14",
+              "type": "missing"
+            },
+            {
+              "pointer": "/items/15",
+              "type": "missing"
+            },
+            {
+              "pointer": "/items/16",
+              "type": "missing"
+            },
+            {
+              "pointer": "/items/17",
+              "type": "missing"
+            },
+            {
+              "pointer": "/items/18",
+              "type": "missing"
+            },
+            {
+              "pointer": "/items/19",
+              "type": "missing"
+            },
+            {
+              "pointer": "/items/20",
+              "type": "missing"
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "name": "str_list_over_max_items",
+    "spec": "probe_partial",
+    "rule": "D2",
+    "valid": false,
+    "envelope": {
+      "schema": "assay/v0.1",
+      "operation": "test.probe_partial",
+      "status": "error",
+      "error": {
+        "code": "assessment_failed",
+        "message": "The assessment failed and no verdict was issued.",
+        "retryable": true,
+        "context": {
+          "cause": "judge_timeout",
+          "failed_outcomes": [
+            "o-0",
+            "o-1",
+            "o-2",
+            "o-3",
+            "o-4",
+            "o-5",
+            "o-6",
+            "o-7",
+            "o-8",
+            "o-9",
+            "o-10",
+            "o-11",
+            "o-12",
+            "o-13",
+            "o-14",
+            "o-15",
+            "o-16",
+            "o-17",
+            "o-18",
+            "o-19",
+            "o-20",
+            "o-21",
+            "o-22",
+            "o-23",
+            "o-24",
+            "o-25",
+            "o-26",
+            "o-27",
+            "o-28",
+            "o-29",
+            "o-30",
+            "o-31",
+            "o-32"
+          ]
+        }
+      }
+    }
+  },
+  {
+    "name": "retryable_disagrees_with_registry",
+    "spec": "probe",
+    "rule": "D3",
+    "valid": false,
+    "envelope": {
+      "schema": "assay/v0.1",
+      "operation": "test.probe",
+      "status": "error",
+      "error": {
+        "code": "store_busy",
+        "message": "The store is busy.",
+        "retryable": false,
+        "context": {
+          "busy_timeout_ms": 5
+        }
+      }
+    }
+  },
+  {
+    "name": "cause_row_without_cause",
+    "spec": "probe_partial",
+    "rule": "D3",
+    "valid": false,
+    "envelope": {
+      "schema": "assay/v0.1",
+      "operation": "test.probe_partial",
+      "status": "error",
+      "error": {
+        "code": "assessment_failed",
+        "message": "The assessment failed and no verdict was issued.",
+        "retryable": true,
+        "context": {}
+      }
+    }
+  },
+  {
+    "name": "field_not_a_field_ref",
+    "spec": "probe",
+    "rule": "D4",
+    "valid": false,
+    "envelope": {
+      "schema": "assay/v0.1",
+      "operation": "test.probe",
+      "status": "error",
+      "error": {
+        "code": "not_found",
+        "message": "The requested entity does not exist.",
+        "retryable": false,
+        "context": {},
+        "field": "/tmp/x.yaml"
+      }
+    }
+  }
+]

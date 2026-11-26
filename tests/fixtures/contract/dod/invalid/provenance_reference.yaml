@@ -1,0 +1,13 @@
+task: provenance-reference
+task_type: test
+provenance: retained
+dod:
+  reason: provenance is not criterion evidence
+  evidence:
+    provenance:
+      source: file:trace.json
+      state: computed
+  criteria:
+    - id: review
+      check: human
+      evidence: [provenance]

@@ -1,0 +1,265 @@
+{
+  "resolution_cases": [
+    {
+      "id": "sibling-followup-setting-survives-leaf-override",
+      "file": {
+        "followup.allowed": false,
+        "followup.require_signoff": true
+      },
+      "environment": {},
+      "cli": {},
+      "task": {
+        "followup_allowed": true
+      },
+      "expected_values": {
+        "followup.allowed": true,
+        "followup.require_signoff": true
+      },
+      "expected_sources": {
+        "followup.allowed": "task",
+        "followup.require_signoff": "file"
+      }
+    },
+    {
+      "id": "task-budget-tokens-merges-one-leaf",
+      "file": {
+        "budget.tokens": 100,
+        "budget.wallclock_minutes": 10,
+        "budget.cost": 20
+      },
+      "environment": {},
+      "cli": {},
+      "task": {
+        "budget": {
+          "tokens": 50
+        }
+      },
+      "expected_values": {
+        "budget.tokens": 50,
+        "budget.wallclock_minutes": "10",
+        "budget.cost": "20"
+      },
+      "expected_sources": {
+        "budget.tokens": "task",
+        "budget.wallclock_minutes": "file",
+        "budget.cost": "file"
+      }
+    },
+    {
+      "id": "task-budget-wallclock-merges-one-leaf",
+      "file": {
+        "budget.tokens": 100,
+        "budget.wallclock_minutes": 10,
+        "budget.cost": 20
+      },
+      "environment": {},
+      "cli": {},
+      "task": {
+        "budget": {
+          "wallclock_minutes": 5
+        }
+      },
+      "expected_values": {
+        "budget.tokens": 100,
+        "budget.wallclock_minutes": "5",
+        "budget.cost": "20"
+      },
+      "expected_sources": {
+        "budget.tokens": "file",
+        "budget.wallclock_minutes": "task",
+        "budget.cost": "file"
+      }
+    },
+    {
+      "id": "task-budget-cost-merges-one-leaf",
+      "file": {
+        "budget.tokens": 100,
+        "budget.wallclock_minutes": 10,
+        "budget.cost": 20
+      },
+      "environment": {},
+      "cli": {},
+      "task": {
+        "budget": {
+          "cost": 5
+        }
+      },
+      "expected_values": {
+        "budget.tokens": 100,
+        "budget.wallclock_minutes": "10",
+        "budget.cost": "5"
+      },
+      "expected_sources": {
+        "budget.tokens": "file",
+        "budget.wallclock_minutes": "file",
+        "budget.cost": "task"
+      }
+    },
+    {
+      "id": "provenance-precedence",
+      "file": {
+        "provenance.mode": "required"
+      },
+      "environment": {
+        "provenance.mode": "optional"
+      },
+      "cli": {
+        "provenance.mode": "retained"
+      },
+      "task": {
+        "provenance": "required"
+      },
+      "expected_values": {
+        "provenance.mode": "retained"
+      },
+      "expected_sources": {
+        "provenance.mode": "cli"
+      }
+    },
+    {
+      "id": "followup-precedence",
+      "file": {
+        "followup.allowed": true
+      },
+      "environment": {
+        "followup.allowed": true
+      },
+      "cli": {
+        "followup.allowed": false
+      },
+      "task": {
+        "followup_allowed": true
+      },
+      "expected_values": {
+        "followup.allowed": false
+      },
+      "expected_sources": {
+        "followup.allowed": "cli"
+      }
+    },
+    {
+      "id": "readback-precedence",
+      "file": {
+        "readback.expected_within": "1d"
+      },
+      "environment": {
+        "readback.expected_within": "12h"
+      },
+      "cli": {
+        "readback.expected_within": "4h"
+      },
+      "task": {
+        "readback_expected_within": "8h"
+      },
+      "expected_values": {
+        "readback.expected_within": "4h"
+      },
+      "expected_sources": {
+        "readback.expected_within": "cli"
+      }
+    },
+    {
+      "id": "budget-tokens-precedence",
+      "file": {
+        "budget.tokens": 100
+      },
+      "environment": {
+        "budget.tokens": 80
+      },
+      "cli": {
+        "budget.tokens": 70
+      },
+      "task": {
+        "budget": {
+          "tokens": 90
+        }
+      },
+      "expected_values": {
+        "budget.tokens": 70
+      },
+      "expected_sources": {
+        "budget.tokens": "cli"
+      }
+    },
+    {
+      "id": "budget-wallclock-precedence",
+      "file": {
+        "budget.wallclock_minutes": 10
+      },
+      "environment": {
+        "budget.wallclock_minutes": 8
+      },
+      "cli": {
+        "budget.wallclock_minutes": 7
+      },
+      "task": {
+        "budget": {
+          "wallclock_minutes": 9
+        }
+      },
+      "expected_values": {
+        "budget.wallclock_minutes": "7"
+      },
+      "expected_sources": {
+        "budget.wallclock_minutes": "cli"
+      }
+    },
+    {
+      "id": "budget-cost-precedence",
+      "file": {
+        "budget.cost": 10
+      },
+      "environment": {
+        "budget.cost": 8
+      },
+      "cli": {
+        "budget.cost": 7
+      },
+      "task": {
+        "budget": {
+          "cost": 9
+        }
+      },
+      "expected_values": {
+        "budget.cost": "7"
+      },
+      "expected_sources": {
+        "budget.cost": "cli"
+      }
+    }
+  ],
+  "invalid_task_cases": [
+    {
+      "id": "mistyped-provenance",
+      "task": {
+        "provenance": "require"
+      }
+    },
+    {
+      "id": "mistyped-followup",
+      "task": {
+        "followup_allowed": "true"
+      }
+    },
+    {
+      "id": "mistyped-readback",
+      "task": {
+        "readback_expected_within": "tomorrow"
+      }
+    },
+    {
+      "id": "mistyped-budget-token",
+      "task": {
+        "budget": {
+          "tokens": "10"
+        }
+      }
+    },
+    {
+      "id": "mistyped-audit-rate",
+      "task": {
+        "audit_sample_rate": "0.05"
+      }
+    }
+  ]
+}

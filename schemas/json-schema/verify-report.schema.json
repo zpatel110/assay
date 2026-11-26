@@ -1,0 +1,584 @@
+{
+  "$defs": {
+    "ChainHead": {
+      "additionalProperties": false,
+      "properties": {
+        "hash": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Hash",
+          "type": "string"
+        },
+        "seq": {
+          "minimum": 0,
+          "title": "Seq",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "seq",
+        "hash"
+      ],
+      "title": "ChainHead",
+      "type": "object"
+    },
+    "ChainReport": {
+      "additionalProperties": false,
+      "properties": {
+        "errors": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/LocatedReportError"
+          },
+          "title": "Errors",
+          "type": "array"
+        },
+        "event_count": {
+          "minimum": 0,
+          "title": "Event Count",
+          "type": "integer"
+        },
+        "expected_start": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ChainHead"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "first_seq": {
+          "anyOf": [
+            {
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "First Seq"
+        },
+        "head": {
+          "$ref": "#/$defs/ChainHead"
+        },
+        "last_seq": {
+          "anyOf": [
+            {
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Last Seq"
+        },
+        "valid": {
+          "title": "Valid",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "valid",
+        "event_count",
+        "head"
+      ],
+      "title": "ChainReport",
+      "type": "object"
+    },
+    "FrozenMapping_Annotated_str__StringConstraints__Annotated_str__StringConstraints__": {
+      "patternProperties": {
+        "^[a-z][a-z0-9_]{0,63}$": {
+          "pattern": "^[a-z][a-z0-9_]{0,63}$",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "KeyTimeline": {
+      "additionalProperties": false,
+      "properties": {
+        "chain_head": {
+          "$ref": "#/$defs/ChainHead"
+        },
+        "entries": {
+          "items": {
+            "$ref": "#/$defs/KeyTimelineEntry"
+          },
+          "title": "Entries",
+          "type": "array"
+        },
+        "errors": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/LocatedReportError"
+          },
+          "title": "Errors",
+          "type": "array"
+        },
+        "valid": {
+          "title": "Valid",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "entries",
+        "chain_head",
+        "valid"
+      ],
+      "title": "KeyTimeline",
+      "type": "object"
+    },
+    "KeyTimelineEntry": {
+      "additionalProperties": false,
+      "properties": {
+        "backend": {
+          "enum": [
+            "file",
+            "keyring",
+            "ci-secret"
+          ],
+          "title": "Backend",
+          "type": "string"
+        },
+        "created_at": {
+          "format": "date-time",
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T(?:[01][0-9]|2[0-3]):[0-5][0-9]:[0-5][0-9](?:\\.[0-9]{1,6})?Z$",
+          "title": "Created At",
+          "type": "string"
+        },
+        "created_seq": {
+          "minimum": 1,
+          "title": "Created Seq",
+          "type": "integer"
+        },
+        "key_id": {
+          "pattern": "^[0-9a-f]{16}$",
+          "title": "Key Id",
+          "type": "string"
+        },
+        "raw_public_key": {
+          "title": "Raw Public Key",
+          "type": "string"
+        },
+        "replacement_key_id": {
+          "anyOf": [
+            {
+              "pattern": "^[0-9a-f]{16}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Replacement Key Id"
+        },
+        "retired_at": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T(?:[01][0-9]|2[0-3]):[0-5][0-9]:[0-5][0-9](?:\\.[0-9]{1,6})?Z$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Retired At"
+        },
+        "retired_seq": {
+          "anyOf": [
+            {
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Retired Seq"
+        }
+      },
+      "required": [
+        "key_id",
+        "raw_public_key",
+        "backend",
+        "created_seq",
+        "created_at"
+      ],
+      "title": "KeyTimelineEntry",
+      "type": "object"
+    },
+    "LocatedReportError": {
+      "additionalProperties": false,
+      "properties": {
+        "code": {
+          "enum": [
+            "chain_start",
+            "chain_gap",
+            "chain_prev_hash",
+            "chain_hash",
+            "duplicate_event_id",
+            "event_invalid",
+            "unsupported_event_version",
+            "key_encoding",
+            "key_id_mismatch",
+            "key_duplicate",
+            "key_retirement_invalid",
+            "key_multiple_active",
+            "key_timeline_head_mismatch",
+            "genesis_invalid"
+          ],
+          "title": "Code",
+          "type": "string"
+        },
+        "event_id": {
+          "anyOf": [
+            {
+              "pattern": "^[0-7][0-9A-HJKMNP-TV-Z]{25}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Event Id"
+        },
+        "seq": {
+          "minimum": 0,
+          "title": "Seq",
+          "type": "integer"
+        },
+        "summary": {
+          "title": "Summary",
+          "type": "string"
+        }
+      },
+      "required": [
+        "code",
+        "summary",
+        "seq",
+        "event_id"
+      ],
+      "title": "LocatedReportError",
+      "type": "object"
+    },
+    "SafeError": {
+      "additionalProperties": false,
+      "properties": {
+        "code": {
+          "pattern": "^[a-z][a-z0-9_]{0,63}$",
+          "title": "Code",
+          "type": "string"
+        },
+        "context": {
+          "$ref": "#/$defs/FrozenMapping_Annotated_str__StringConstraints__Annotated_str__StringConstraints__",
+          "title": "Context"
+        },
+        "message": {
+          "maxLength": 512,
+          "minLength": 1,
+          "title": "Message",
+          "type": "string"
+        },
+        "retryable": {
+          "default": false,
+          "title": "Retryable",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "code",
+        "message"
+      ],
+      "title": "SafeError",
+      "type": "object"
+    },
+    "SignatureReport": {
+      "additionalProperties": false,
+      "properties": {
+        "chain_position": {
+          "$ref": "#/$defs/ChainHead"
+        },
+        "containing_event_seq": {
+          "anyOf": [
+            {
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Containing Event Seq"
+        },
+        "errors": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/SignatureReportError"
+          },
+          "title": "Errors",
+          "type": "array"
+        },
+        "importing_event_seq": {
+          "anyOf": [
+            {
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Importing Event Seq"
+        },
+        "key_id": {
+          "pattern": "^[0-9a-f]{16}$",
+          "title": "Key Id",
+          "type": "string"
+        },
+        "key_source": {
+          "enum": [
+            "chain",
+            "import_record",
+            "trusted_keys"
+          ],
+          "title": "Key Source",
+          "type": "string"
+        },
+        "key_valid": {
+          "title": "Key Valid",
+          "type": "boolean"
+        },
+        "origin": {
+          "enum": [
+            "local",
+            "imported"
+          ],
+          "title": "Origin",
+          "type": "string"
+        },
+        "position": {
+          "enum": [
+            "proven",
+            "unproven",
+            "invalid"
+          ],
+          "title": "Position",
+          "type": "string"
+        },
+        "signature_valid": {
+          "title": "Signature Valid",
+          "type": "boolean"
+        },
+        "valid": {
+          "title": "Valid",
+          "type": "boolean"
+        },
+        "verdict_id": {
+          "pattern": "^[0-7][0-9A-HJKMNP-TV-Z]{25}$",
+          "title": "Verdict Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "verdict_id",
+        "key_id",
+        "chain_position",
+        "origin",
+        "key_source",
+        "position",
+        "key_valid",
+        "signature_valid",
+        "valid"
+      ],
+      "title": "SignatureReport",
+      "type": "object"
+    },
+    "SignatureReportError": {
+      "additionalProperties": false,
+      "properties": {
+        "code": {
+          "enum": [
+            "verdict_event_mismatch",
+            "verdict_chain_position",
+            "import_event_mismatch",
+            "key_unknown",
+            "key_not_yet_created",
+            "key_retired",
+            "trusted_key_mismatch",
+            "signature_encoding",
+            "signature_invalid"
+          ],
+          "title": "Code",
+          "type": "string"
+        },
+        "summary": {
+          "title": "Summary",
+          "type": "string"
+        }
+      },
+      "required": [
+        "code",
+        "summary"
+      ],
+      "title": "SignatureReportError",
+      "type": "object"
+    },
+    "TrustedKey": {
+      "additionalProperties": false,
+      "properties": {
+        "key_id": {
+          "pattern": "^[0-9a-f]{16}$",
+          "title": "Key Id",
+          "type": "string"
+        },
+        "raw_public_key": {
+          "title": "Raw Public Key",
+          "type": "string"
+        }
+      },
+      "required": [
+        "key_id",
+        "raw_public_key"
+      ],
+      "title": "TrustedKey",
+      "type": "object"
+    },
+    "TrustedKeySet": {
+      "additionalProperties": false,
+      "properties": {
+        "canonical_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Canonical Sha256",
+          "type": "string"
+        },
+        "keys": {
+          "items": {
+            "$ref": "#/$defs/TrustedKey"
+          },
+          "title": "Keys",
+          "type": "array"
+        }
+      },
+      "required": [
+        "keys",
+        "canonical_sha256"
+      ],
+      "title": "TrustedKeySet",
+      "type": "object"
+    }
+  },
+  "$id": "https://schemas.assay.dev/assay/v0.1/verify-report.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "authenticity": {
+      "title": "Authenticity",
+      "type": "boolean"
+    },
+    "chain": {
+      "$ref": "#/$defs/ChainReport"
+    },
+    "continuity": {
+      "title": "Continuity",
+      "type": "boolean"
+    },
+    "errors": {
+      "default": [],
+      "items": {
+        "$ref": "#/$defs/SafeError"
+      },
+      "title": "Errors",
+      "type": "array"
+    },
+    "head_hash": {
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Head Hash",
+      "type": "string"
+    },
+    "head_seq": {
+      "minimum": 0,
+      "title": "Head Seq",
+      "type": "integer"
+    },
+    "integrity": {
+      "title": "Integrity",
+      "type": "boolean"
+    },
+    "key_timeline": {
+      "$ref": "#/$defs/KeyTimeline"
+    },
+    "signatures": {
+      "items": {
+        "$ref": "#/$defs/SignatureReport"
+      },
+      "title": "Signatures",
+      "type": "array"
+    },
+    "trust_source": {
+      "enum": [
+        "bundle-only",
+        "pinned",
+        "against",
+        "pinned+against"
+      ],
+      "title": "Trust Source",
+      "type": "string"
+    },
+    "trust_tier": {
+      "anyOf": [
+        {
+          "enum": [
+            "co-located",
+            "separated"
+          ],
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Trust Tier"
+    },
+    "trusted_keys": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/TrustedKeySet"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "valid": {
+      "title": "Valid",
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "valid",
+    "integrity",
+    "authenticity",
+    "continuity",
+    "trust_source",
+    "trust_tier",
+    "head_seq",
+    "head_hash",
+    "chain",
+    "key_timeline",
+    "signatures"
+  ],
+  "title": "VerifyReport",
+  "type": "object"
+}

@@ -1,0 +1,221 @@
+{
+  "$defs": {
+    "Actor": {
+      "additionalProperties": false,
+      "description": "A recorded or caller-supplied actor, written ``KIND:ID``.",
+      "properties": {
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "kind": {
+          "enum": [
+            "human",
+            "orchestrator",
+            "worker",
+            "assay"
+          ],
+          "title": "Kind",
+          "type": "string"
+        }
+      },
+      "required": [
+        "kind",
+        "id"
+      ],
+      "title": "Actor",
+      "type": "object"
+    },
+    "EscalationResolution": {
+      "additionalProperties": false,
+      "properties": {
+        "actor": {
+          "$ref": "#/$defs/Actor"
+        },
+        "at": {
+          "format": "date-time",
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T(?:[01][0-9]|2[0-3]):[0-5][0-9]:[0-5][0-9](?:\\.[0-9]{1,6})?Z$",
+          "title": "At",
+          "type": "string"
+        },
+        "decision": {
+          "enum": [
+            "accept",
+            "reject",
+            "hold"
+          ],
+          "title": "Decision",
+          "type": "string"
+        },
+        "reason": {
+          "title": "Reason",
+          "type": "string"
+        }
+      },
+      "required": [
+        "actor",
+        "decision",
+        "reason",
+        "at"
+      ],
+      "title": "EscalationResolution",
+      "type": "object"
+    }
+  },
+  "$id": "https://schemas.assay.dev/assay/v0.1/escalation.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "criterion_id": {
+      "anyOf": [
+        {
+          "maxLength": 256,
+          "minLength": 1,
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Criterion Id"
+    },
+    "deadline": {
+      "format": "date-time",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T(?:[01][0-9]|2[0-3]):[0-5][0-9]:[0-5][0-9](?:\\.[0-9]{1,6})?Z$",
+      "title": "Deadline",
+      "type": "string"
+    },
+    "default": {
+      "enum": [
+        "reject",
+        "hold"
+      ],
+      "title": "Default",
+      "type": "string"
+    },
+    "escalation_id": {
+      "pattern": "^[0-7][0-9A-HJKMNP-TV-Z]{25}$",
+      "title": "Escalation Id",
+      "type": "string"
+    },
+    "opened_at": {
+      "format": "date-time",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T(?:[01][0-9]|2[0-3]):[0-5][0-9]:[0-5][0-9](?:\\.[0-9]{1,6})?Z$",
+      "title": "Opened At",
+      "type": "string"
+    },
+    "options": {
+      "items": {
+        "enum": [
+          "accept",
+          "reject",
+          "hold"
+        ],
+        "type": "string"
+      },
+      "title": "Options",
+      "type": "array"
+    },
+    "outcome_id": {
+      "maxLength": 256,
+      "minLength": 1,
+      "title": "Outcome Id",
+      "type": "string"
+    },
+    "reopens": {
+      "anyOf": [
+        {
+          "pattern": "^[0-7][0-9A-HJKMNP-TV-Z]{25}$",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Reopens"
+    },
+    "resolution": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/EscalationResolution"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "schema": {
+      "const": "assay/v0.1",
+      "default": "assay/v0.1",
+      "title": "Schema",
+      "type": "string"
+    },
+    "state": {
+      "enum": [
+        "open",
+        "resolved",
+        "expired",
+        "cancelled"
+      ],
+      "title": "State",
+      "type": "string"
+    },
+    "task_id": {
+      "maxLength": 256,
+      "minLength": 1,
+      "title": "Task Id",
+      "type": "string"
+    },
+    "trigger": {
+      "anyOf": [
+        {
+          "enum": [
+            "budget_breach",
+            "low_confidence",
+            "injection_suspected",
+            "binding",
+            "followup_signoff",
+            "assessment_failed",
+            "readback_mismatch",
+            "readback_duplicate",
+            "readback_missing"
+          ],
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Trigger"
+    },
+    "verdict_id": {
+      "anyOf": [
+        {
+          "pattern": "^[0-7][0-9A-HJKMNP-TV-Z]{25}$",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Verdict Id"
+    }
+  },
+  "required": [
+    "escalation_id",
+    "task_id",
+    "outcome_id",
+    "verdict_id",
+    "criterion_id",
+    "trigger",
+    "options",
+    "deadline",
+    "default",
+    "opened_at",
+    "state"
+  ],
+  "title": "Escalation",
+  "type": "object"
+}

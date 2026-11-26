@@ -1,0 +1,58 @@
+{
+  "$id": "https://schemas.assay.dev/assay/v0.1/initialize-workspace-result.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "created_paths": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Created Paths",
+      "type": "array"
+    },
+    "existing_paths": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Existing Paths",
+      "type": "array"
+    },
+    "guidance": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Guidance",
+      "type": "array"
+    },
+    "mode": {
+      "enum": [
+        "persistent",
+        "ephemeral"
+      ],
+      "title": "Mode",
+      "type": "string"
+    },
+    "trust_tier": {
+      "enum": [
+        "co-located",
+        "separated"
+      ],
+      "title": "Trust Tier",
+      "type": "string"
+    },
+    "workspace": {
+      "title": "Workspace",
+      "type": "string"
+    }
+  },
+  "required": [
+    "workspace",
+    "created_paths",
+    "existing_paths",
+    "mode",
+    "trust_tier",
+    "guidance"
+  ],
+  "title": "InitializeWorkspaceResult",
+  "type": "object"
+}

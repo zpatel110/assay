@@ -1,0 +1,46 @@
+{
+  "$id": "https://schemas.assay.dev/assay/v0.1/cancel-task-result.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "cancelled_escalations": {
+      "items": {
+        "pattern": "^[0-7][0-9A-HJKMNP-TV-Z]{25}$",
+        "type": "string"
+      },
+      "title": "Cancelled Escalations",
+      "type": "array"
+    },
+    "closed_readbacks": {
+      "items": {
+        "pattern": "^[0-7][0-9A-HJKMNP-TV-Z]{25}$",
+        "type": "string"
+      },
+      "title": "Closed Readbacks",
+      "type": "array"
+    },
+    "task_id": {
+      "maxLength": 256,
+      "minLength": 1,
+      "title": "Task Id",
+      "type": "string"
+    },
+    "withdrawn_outcomes": {
+      "items": {
+        "maxLength": 256,
+        "minLength": 1,
+        "type": "string"
+      },
+      "title": "Withdrawn Outcomes",
+      "type": "array"
+    }
+  },
+  "required": [
+    "task_id",
+    "cancelled_escalations",
+    "withdrawn_outcomes",
+    "closed_readbacks"
+  ],
+  "title": "CancelTaskResult",
+  "type": "object"
+}

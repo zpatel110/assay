@@ -1,0 +1,9 @@
+{
+  "vectors": [
+    {"id": "valid", "value": "01ARZ3NDEKTSV4RRFFQ69G5FAV", "valid": true},
+    {"id": "out_of_range", "value": "81ARZ3NDEKTSV4RRFFQ69G5FAV", "valid": false},
+    {"id": "lowercase", "value": "01arz3ndektsv4rrffq69g5fav", "valid": false},
+    {"id": "ambiguous_character", "value": "01ARZ3NDEKTSV4RRFFQ69G5FAI", "valid": false},
+    {"id": "wrong_length", "value": "01ARZ3NDEKTSV4RRFFQ69G5FA", "valid": false}
+  ]
+}

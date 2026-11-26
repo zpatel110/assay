@@ -1,0 +1,7 @@
+task: non-decimal-integer
+task_type: test
+dod:
+  reason: 0x1F
+  criteria:
+    - id: review
+      check: human

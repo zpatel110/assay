@@ -1,0 +1,12 @@
+{
+  "chain_hash_error": {
+    "code": "chain_hash",
+    "summary": "Event hash is invalid.",
+    "seq": 2,
+    "event_id": "01ARZ3NDEKTSV4RRFFQ69G5FAW"
+  },
+  "signature_invalid_error": {
+    "code": "signature_invalid",
+    "summary": "Verdict signature is invalid."
+  }
+}

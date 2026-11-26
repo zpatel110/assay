@@ -1,0 +1,269 @@
+{
+  "$defs": {
+    "AuditPolicy": {
+      "additionalProperties": false,
+      "properties": {
+        "sample_rate": {
+          "default": 500,
+          "maximum": 10000,
+          "minimum": 0,
+          "title": "Sample Rate",
+          "type": "integer"
+        }
+      },
+      "title": "AuditPolicy",
+      "type": "object"
+    },
+    "Budget": {
+      "additionalProperties": false,
+      "properties": {
+        "cost": {
+          "anyOf": [
+            {
+              "maxLength": 256,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Cost"
+        },
+        "tokens": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Tokens"
+        },
+        "wallclock_minutes": {
+          "anyOf": [
+            {
+              "maxLength": 256,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Wallclock Minutes"
+        }
+      },
+      "title": "Budget",
+      "type": "object"
+    },
+    "FollowupPolicy": {
+      "additionalProperties": false,
+      "properties": {
+        "allowed": {
+          "default": false,
+          "title": "Allowed",
+          "type": "boolean"
+        }
+      },
+      "title": "FollowupPolicy",
+      "type": "object"
+    },
+    "TaskPolicySources": {
+      "additionalProperties": false,
+      "properties": {
+        "audit_sample_rate": {
+          "enum": [
+            "builtin",
+            "file",
+            "task",
+            "environment",
+            "cli"
+          ],
+          "title": "Audit Sample Rate",
+          "type": "string"
+        },
+        "budget_cost": {
+          "enum": [
+            "builtin",
+            "file",
+            "task",
+            "environment",
+            "cli"
+          ],
+          "title": "Budget Cost",
+          "type": "string"
+        },
+        "budget_tokens": {
+          "enum": [
+            "builtin",
+            "file",
+            "task",
+            "environment",
+            "cli"
+          ],
+          "title": "Budget Tokens",
+          "type": "string"
+        },
+        "budget_wallclock_minutes": {
+          "enum": [
+            "builtin",
+            "file",
+            "task",
+            "environment",
+            "cli"
+          ],
+          "title": "Budget Wallclock Minutes",
+          "type": "string"
+        },
+        "followup_allowed": {
+          "enum": [
+            "builtin",
+            "file",
+            "task",
+            "environment",
+            "cli"
+          ],
+          "title": "Followup Allowed",
+          "type": "string"
+        },
+        "provenance": {
+          "enum": [
+            "builtin",
+            "file",
+            "task",
+            "environment",
+            "cli"
+          ],
+          "title": "Provenance",
+          "type": "string"
+        },
+        "readback_expected_within": {
+          "enum": [
+            "builtin",
+            "file",
+            "task",
+            "environment",
+            "cli"
+          ],
+          "title": "Readback Expected Within",
+          "type": "string"
+        }
+      },
+      "required": [
+        "budget_tokens",
+        "budget_wallclock_minutes",
+        "budget_cost",
+        "provenance",
+        "audit_sample_rate",
+        "followup_allowed",
+        "readback_expected_within"
+      ],
+      "title": "TaskPolicySources",
+      "type": "object"
+    }
+  },
+  "$id": "https://schemas.assay.dev/assay/v0.1/task.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "assigned_to": {
+      "anyOf": [
+        {
+          "maxLength": 256,
+          "minLength": 1,
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Assigned To"
+    },
+    "audit": {
+      "$ref": "#/$defs/AuditPolicy"
+    },
+    "binding": {
+      "default": false,
+      "title": "Binding",
+      "type": "boolean"
+    },
+    "budget": {
+      "$ref": "#/$defs/Budget"
+    },
+    "current_dod_version": {
+      "minimum": 1,
+      "title": "Current Dod Version",
+      "type": "integer"
+    },
+    "followup": {
+      "$ref": "#/$defs/FollowupPolicy"
+    },
+    "policy_sources": {
+      "$ref": "#/$defs/TaskPolicySources"
+    },
+    "provenance": {
+      "default": "optional",
+      "enum": [
+        "optional",
+        "required",
+        "retained"
+      ],
+      "title": "Provenance",
+      "type": "string"
+    },
+    "registered_at": {
+      "format": "date-time",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T(?:[01][0-9]|2[0-3]):[0-5][0-9]:[0-5][0-9](?:\\.[0-9]{1,6})?Z$",
+      "title": "Registered At",
+      "type": "string"
+    },
+    "schema": {
+      "const": "assay/v0.1",
+      "default": "assay/v0.1",
+      "title": "Schema",
+      "type": "string"
+    },
+    "state": {
+      "default": "open",
+      "enum": [
+        "open",
+        "cancelled"
+      ],
+      "title": "State",
+      "type": "string"
+    },
+    "task_id": {
+      "maxLength": 256,
+      "minLength": 1,
+      "title": "Task Id",
+      "type": "string"
+    },
+    "task_type": {
+      "title": "Task Type",
+      "type": "string"
+    },
+    "work_type": {
+      "default": "delivery",
+      "enum": [
+        "delivery",
+        "discovery"
+      ],
+      "title": "Work Type",
+      "type": "string"
+    }
+  },
+  "required": [
+    "task_id",
+    "task_type",
+    "policy_sources",
+    "registered_at",
+    "current_dod_version"
+  ],
+  "title": "Task",
+  "type": "object"
+}

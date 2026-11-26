@@ -1,0 +1,10 @@
+task: config-map
+task_type: test
+config:
+  audit:
+    sample_rate: 0.05
+dod:
+  reason: task files cannot contain config
+  criteria:
+    - id: review
+      check: human

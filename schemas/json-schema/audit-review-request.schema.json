@@ -1,0 +1,62 @@
+{
+  "$id": "https://schemas.assay.dev/assay/v0.1/audit-review-request.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "audit_id": {
+      "pattern": "^[0-7][0-9A-HJKMNP-TV-Z]{25}$",
+      "title": "Audit Id",
+      "type": "string"
+    },
+    "criterion_id": {
+      "anyOf": [
+        {
+          "maxLength": 256,
+          "minLength": 1,
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Criterion Id"
+    },
+    "gap": {
+      "default": false,
+      "title": "Gap",
+      "type": "boolean"
+    },
+    "reason": {
+      "title": "Reason",
+      "type": "string"
+    },
+    "result": {
+      "enum": [
+        "agree",
+        "disagree"
+      ],
+      "title": "Result",
+      "type": "string"
+    },
+    "signature_file": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Signature File"
+    }
+  },
+  "required": [
+    "audit_id",
+    "result",
+    "reason"
+  ],
+  "title": "AuditReviewRequest",
+  "type": "object"
+}

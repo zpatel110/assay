@@ -1,0 +1,58 @@
+{
+  "$id": "https://schemas.assay.dev/assay/v0.1/backup-report.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "destination": {
+      "title": "Destination",
+      "type": "string"
+    },
+    "destination_hash": {
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Destination Hash",
+      "type": "string"
+    },
+    "destination_seq": {
+      "minimum": 0,
+      "title": "Destination Seq",
+      "type": "integer"
+    },
+    "event_count": {
+      "minimum": 0,
+      "title": "Event Count",
+      "type": "integer"
+    },
+    "source_after_hash": {
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Source After Hash",
+      "type": "string"
+    },
+    "source_after_seq": {
+      "minimum": 0,
+      "title": "Source After Seq",
+      "type": "integer"
+    },
+    "source_snapshot_hash": {
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Source Snapshot Hash",
+      "type": "string"
+    },
+    "source_snapshot_seq": {
+      "minimum": 0,
+      "title": "Source Snapshot Seq",
+      "type": "integer"
+    }
+  },
+  "required": [
+    "destination",
+    "source_snapshot_seq",
+    "source_snapshot_hash",
+    "destination_seq",
+    "destination_hash",
+    "source_after_seq",
+    "source_after_hash",
+    "event_count"
+  ],
+  "title": "BackupReport",
+  "type": "object"
+}

@@ -1,0 +1,1012 @@
+{
+  "$defs": {
+    "Actor": {
+      "additionalProperties": false,
+      "description": "A recorded or caller-supplied actor, written ``KIND:ID``.",
+      "properties": {
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "kind": {
+          "enum": [
+            "human",
+            "orchestrator",
+            "worker",
+            "assay"
+          ],
+          "title": "Kind",
+          "type": "string"
+        }
+      },
+      "required": [
+        "kind",
+        "id"
+      ],
+      "title": "Actor",
+      "type": "object"
+    },
+    "AssertionTypeEnv": {
+      "additionalProperties": false,
+      "properties": {
+        "environment_digest": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Environment Digest",
+          "type": "string"
+        },
+        "profile": {
+          "const": "assay/cel-profile-v1",
+          "default": "assay/cel-profile-v1",
+          "title": "Profile",
+          "type": "string"
+        },
+        "schema": {
+          "const": "assay/cel-type-env-v1",
+          "default": "assay/cel-type-env-v1",
+          "title": "Schema",
+          "type": "string"
+        },
+        "variables": {
+          "items": {
+            "$ref": "#/$defs/CelVariableDecl"
+          },
+          "title": "Variables",
+          "type": "array"
+        }
+      },
+      "required": [
+        "variables",
+        "environment_digest"
+      ],
+      "title": "AssertionTypeEnv",
+      "type": "object"
+    },
+    "CelFieldDecl": {
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "type": {
+          "$ref": "#/$defs/CelTypeRef"
+        }
+      },
+      "required": [
+        "name",
+        "type"
+      ],
+      "title": "CelFieldDecl",
+      "type": "object"
+    },
+    "CelTypeRef": {
+      "additionalProperties": false,
+      "properties": {
+        "element": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/CelTypeRef"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "fields": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/CelFieldDecl"
+          },
+          "title": "Fields",
+          "type": "array"
+        },
+        "key": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/CelTypeRef"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "kind": {
+          "enum": [
+            "dyn",
+            "null",
+            "bool",
+            "int",
+            "double",
+            "string",
+            "timestamp",
+            "duration",
+            "list",
+            "map",
+            "object"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "object_name": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Object Name"
+        },
+        "value": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/CelTypeRef"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "required": [
+        "kind"
+      ],
+      "title": "CelTypeRef",
+      "type": "object"
+    },
+    "CelVariableDecl": {
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "type": {
+          "$ref": "#/$defs/CelTypeRef"
+        }
+      },
+      "required": [
+        "name",
+        "type"
+      ],
+      "title": "CelVariableDecl",
+      "type": "object"
+    },
+    "CompiledCriterion": {
+      "additionalProperties": false,
+      "properties": {
+        "assertion": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/PortableCelArtifact"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "criterion": {
+          "$ref": "#/$defs/Criterion"
+        },
+        "guard": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/PortableCelArtifact"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "guard_dependencies": {
+          "$ref": "#/$defs/GuardDependencyPlan"
+        }
+      },
+      "required": [
+        "criterion",
+        "guard_dependencies"
+      ],
+      "title": "CompiledCriterion",
+      "type": "object"
+    },
+    "ContextBinding": {
+      "additionalProperties": false,
+      "properties": {
+        "resolver": {
+          "title": "Resolver",
+          "type": "string"
+        },
+        "select": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Select"
+        },
+        "timeout": {
+          "default": "5s",
+          "pattern": "^[1-9][0-9]*(?:ms|s|m|h|d)$",
+          "title": "Timeout",
+          "type": "string"
+        },
+        "url": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Url"
+        },
+        "value": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ExtractedValue"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "required": [
+        "resolver"
+      ],
+      "title": "ContextBinding",
+      "type": "object"
+    },
+    "Criterion": {
+      "additionalProperties": false,
+      "properties": {
+        "assert": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Assert"
+        },
+        "binding": {
+          "default": false,
+          "title": "Binding",
+          "type": "boolean"
+        },
+        "check": {
+          "enum": [
+            "deterministic",
+            "rubric",
+            "human"
+          ],
+          "title": "Check",
+          "type": "string"
+        },
+        "deadline": {
+          "anyOf": [
+            {
+              "pattern": "^[1-9][0-9]*(?:ms|s|m|h|d)$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Deadline"
+        },
+        "evidence": {
+          "default": [],
+          "items": {
+            "maxLength": 256,
+            "minLength": 1,
+            "type": "string"
+          },
+          "title": "Evidence",
+          "type": "array"
+        },
+        "gating": {
+          "default": true,
+          "title": "Gating",
+          "type": "boolean"
+        },
+        "id": {
+          "maxLength": 256,
+          "minLength": 1,
+          "title": "Id",
+          "type": "string"
+        },
+        "min_state": {
+          "anyOf": [
+            {
+              "enum": [
+                "modeled",
+                "predicted",
+                "recommended",
+                "computed",
+                "observed"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Min State"
+        },
+        "on_timeout": {
+          "anyOf": [
+            {
+              "enum": [
+                "reject",
+                "hold"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "On Timeout"
+        },
+        "rubric": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Rubric"
+        },
+        "runner": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Runner"
+        },
+        "runner_sha256": {
+          "anyOf": [
+            {
+              "pattern": "^[0-9a-f]{64}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Runner Sha256"
+        },
+        "threshold": {
+          "anyOf": [
+            {
+              "maximum": 10000,
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Threshold"
+        },
+        "when": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "When"
+        }
+      },
+      "required": [
+        "id",
+        "check"
+      ],
+      "title": "Criterion",
+      "type": "object"
+    },
+    "DecimalLexeme": {
+      "additionalProperties": false,
+      "description": "Tagged exact decimal parsed from YAML or other lexical input.",
+      "properties": {
+        "kind": {
+          "const": "decimal",
+          "default": "decimal",
+          "title": "Kind",
+          "type": "string"
+        },
+        "text": {
+          "maxLength": 256,
+          "title": "Text",
+          "type": "string"
+        }
+      },
+      "required": [
+        "text"
+      ],
+      "title": "DecimalLexeme",
+      "type": "object"
+    },
+    "DodCompilation": {
+      "additionalProperties": false,
+      "properties": {
+        "compilation_digest": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Compilation Digest",
+          "type": "string"
+        },
+        "criteria": {
+          "items": {
+            "$ref": "#/$defs/CompiledCriterion"
+          },
+          "title": "Criteria",
+          "type": "array"
+        },
+        "evidence_aliases": {
+          "items": {
+            "$ref": "#/$defs/EvidenceAlias"
+          },
+          "title": "Evidence Aliases",
+          "type": "array"
+        },
+        "readback": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/PortableCelArtifact"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "schema": {
+          "const": "assay/compilation-v1",
+          "default": "assay/compilation-v1",
+          "title": "Schema",
+          "type": "string"
+        }
+      },
+      "required": [
+        "evidence_aliases",
+        "criteria",
+        "compilation_digest"
+      ],
+      "title": "DodCompilation",
+      "type": "object"
+    },
+    "EvidenceAlias": {
+      "additionalProperties": false,
+      "properties": {
+        "alias": {
+          "pattern": "^[A-Za-z_][A-Za-z0-9_]*$",
+          "title": "Alias",
+          "type": "string"
+        },
+        "original": {
+          "maxLength": 256,
+          "minLength": 1,
+          "title": "Original",
+          "type": "string"
+        }
+      },
+      "required": [
+        "original",
+        "alias"
+      ],
+      "title": "EvidenceAlias",
+      "type": "object"
+    },
+    "ExtractedValue": {
+      "anyOf": [
+        {
+          "type": "boolean"
+        },
+        {
+          "type": "integer"
+        },
+        {
+          "type": "string"
+        },
+        {
+          "$ref": "#/$defs/DecimalLexeme"
+        },
+        {
+          "items": {
+            "$ref": "#/$defs/ExtractedValue"
+          },
+          "type": "array"
+        },
+        {
+          "$ref": "#/$defs/FrozenMapping_str_ExtractedValue_"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "FrozenMapping_Annotated_str__StringConstraints__AfterValidator__ContextBinding_": {
+      "additionalProperties": {
+        "$ref": "#/$defs/ContextBinding"
+      },
+      "propertyNames": {
+        "maxLength": 256,
+        "minLength": 1
+      },
+      "type": "object"
+    },
+    "FrozenMapping_Annotated_str__StringConstraints__AfterValidator__ReadbackSourceDecl_": {
+      "additionalProperties": {
+        "$ref": "#/$defs/ReadbackSourceDecl"
+      },
+      "propertyNames": {
+        "maxLength": 256,
+        "minLength": 1
+      },
+      "type": "object"
+    },
+    "FrozenMapping_Annotated_str__StringConstraints__AfterValidator__SourceDecl_": {
+      "additionalProperties": {
+        "$ref": "#/$defs/SourceDecl"
+      },
+      "propertyNames": {
+        "maxLength": 256,
+        "minLength": 1
+      },
+      "type": "object"
+    },
+    "FrozenMapping_str_ExtractedValue_": {
+      "additionalProperties": {
+        "$ref": "#/$defs/ExtractedValue"
+      },
+      "type": "object"
+    },
+    "GuardDependencyPlan": {
+      "additionalProperties": false,
+      "properties": {
+        "criterion_id": {
+          "maxLength": 256,
+          "minLength": 1,
+          "title": "Criterion Id",
+          "type": "string"
+        },
+        "guard_context_roots": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Guard Context Roots",
+          "type": "array"
+        },
+        "guard_evidence_roots": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Guard Evidence Roots",
+          "type": "array"
+        },
+        "stage_a_context_order": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Stage A Context Order",
+          "type": "array"
+        },
+        "stage_a_evidence": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Stage A Evidence",
+          "type": "array"
+        },
+        "stage_b_context_order": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Stage B Context Order",
+          "type": "array"
+        },
+        "stage_b_evidence": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Stage B Evidence",
+          "type": "array"
+        }
+      },
+      "required": [
+        "criterion_id",
+        "guard_evidence_roots",
+        "guard_context_roots",
+        "stage_a_evidence",
+        "stage_a_context_order",
+        "stage_b_evidence",
+        "stage_b_context_order"
+      ],
+      "title": "GuardDependencyPlan",
+      "type": "object"
+    },
+    "PortableCelArtifact": {
+      "additionalProperties": false,
+      "properties": {
+        "artifact_digest": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Artifact Digest",
+          "type": "string"
+        },
+        "checked_expr_b64url": {
+          "title": "Checked Expr B64Url",
+          "type": "string"
+        },
+        "checked_expr_descriptor_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Checked Expr Descriptor Sha256",
+          "type": "string"
+        },
+        "checked_expr_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Checked Expr Sha256",
+          "type": "string"
+        },
+        "direct_context_roots": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Direct Context Roots",
+          "type": "array"
+        },
+        "direct_evidence_roots": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Direct Evidence Roots",
+          "type": "array"
+        },
+        "profile": {
+          "const": "assay/cel-profile-v1",
+          "default": "assay/cel-profile-v1",
+          "title": "Profile",
+          "type": "string"
+        },
+        "profile_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Profile Sha256",
+          "type": "string"
+        },
+        "rewritten": {
+          "title": "Rewritten",
+          "type": "string"
+        },
+        "schema": {
+          "const": "assay/cel-artifact-v1",
+          "default": "assay/cel-artifact-v1",
+          "title": "Schema",
+          "type": "string"
+        },
+        "source": {
+          "title": "Source",
+          "type": "string"
+        },
+        "type_environment": {
+          "$ref": "#/$defs/AssertionTypeEnv"
+        }
+      },
+      "required": [
+        "profile_sha256",
+        "checked_expr_descriptor_sha256",
+        "source",
+        "rewritten",
+        "type_environment",
+        "checked_expr_b64url",
+        "checked_expr_sha256",
+        "direct_evidence_roots",
+        "direct_context_roots",
+        "artifact_digest"
+      ],
+      "title": "PortableCelArtifact",
+      "type": "object"
+    },
+    "ReadbackContract": {
+      "additionalProperties": false,
+      "properties": {
+        "assert": {
+          "title": "Assert",
+          "type": "string"
+        },
+        "evidence": {
+          "$ref": "#/$defs/FrozenMapping_Annotated_str__StringConstraints__AfterValidator__ReadbackSourceDecl_"
+        },
+        "expected_within": {
+          "pattern": "^[1-9][0-9]*(?:ms|s|m|h|d)$",
+          "title": "Expected Within",
+          "type": "string"
+        }
+      },
+      "required": [
+        "evidence",
+        "assert",
+        "expected_within"
+      ],
+      "title": "ReadbackContract",
+      "type": "object"
+    },
+    "ReadbackSourceDecl": {
+      "additionalProperties": false,
+      "properties": {
+        "max_tokens": {
+          "anyOf": [
+            {
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Max Tokens"
+        },
+        "mutable": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Mutable"
+        },
+        "source": {
+          "title": "Source",
+          "type": "string"
+        },
+        "state": {
+          "const": "committed",
+          "title": "State",
+          "type": "string"
+        },
+        "workflow": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Workflow"
+        }
+      },
+      "required": [
+        "source",
+        "state"
+      ],
+      "title": "ReadbackSourceDecl",
+      "type": "object"
+    },
+    "SourceDecl": {
+      "additionalProperties": false,
+      "properties": {
+        "max_tokens": {
+          "anyOf": [
+            {
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Max Tokens"
+        },
+        "mutable": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Mutable"
+        },
+        "source": {
+          "title": "Source",
+          "type": "string"
+        },
+        "state": {
+          "enum": [
+            "modeled",
+            "predicted",
+            "recommended",
+            "computed",
+            "observed"
+          ],
+          "title": "State",
+          "type": "string"
+        },
+        "workflow": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Workflow"
+        }
+      },
+      "required": [
+        "source",
+        "state"
+      ],
+      "title": "SourceDecl",
+      "type": "object"
+    },
+    "StandardIdentity": {
+      "additionalProperties": false,
+      "properties": {
+        "hash": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Hash",
+          "type": "string"
+        },
+        "ref": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Ref"
+        },
+        "version": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Version"
+        }
+      },
+      "required": [
+        "ref",
+        "version",
+        "hash"
+      ],
+      "title": "StandardIdentity",
+      "type": "object"
+    }
+  },
+  "$id": "https://schemas.assay.dev/assay/v0.1/definition-of-done.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "author": {
+      "$ref": "#/$defs/Actor"
+    },
+    "body_hash": {
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Body Hash",
+      "type": "string"
+    },
+    "compilation": {
+      "$ref": "#/$defs/DodCompilation"
+    },
+    "context": {
+      "$ref": "#/$defs/FrozenMapping_Annotated_str__StringConstraints__AfterValidator__ContextBinding_"
+    },
+    "criteria": {
+      "items": {
+        "$ref": "#/$defs/Criterion"
+      },
+      "title": "Criteria",
+      "type": "array"
+    },
+    "evidence": {
+      "$ref": "#/$defs/FrozenMapping_Annotated_str__StringConstraints__AfterValidator__SourceDecl_"
+    },
+    "readback": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/ReadbackContract"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "reason": {
+      "title": "Reason",
+      "type": "string"
+    },
+    "recorded_at": {
+      "format": "date-time",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T(?:[01][0-9]|2[0-3]):[0-5][0-9]:[0-5][0-9](?:\\.[0-9]{1,6})?Z$",
+      "title": "Recorded At",
+      "type": "string"
+    },
+    "schema": {
+      "const": "assay/v0.1",
+      "default": "assay/v0.1",
+      "title": "Schema",
+      "type": "string"
+    },
+    "standard": {
+      "$ref": "#/$defs/StandardIdentity"
+    },
+    "task_id": {
+      "maxLength": 256,
+      "minLength": 1,
+      "title": "Task Id",
+      "type": "string"
+    },
+    "version": {
+      "minimum": 1,
+      "title": "Version",
+      "type": "integer"
+    }
+  },
+  "required": [
+    "task_id",
+    "version",
+    "author",
+    "reason",
+    "recorded_at",
+    "standard",
+    "evidence",
+    "context",
+    "criteria",
+    "readback",
+    "compilation",
+    "body_hash"
+  ],
+  "title": "DefinitionOfDone",
+  "type": "object"
+}

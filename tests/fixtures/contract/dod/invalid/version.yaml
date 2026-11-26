@@ -1,0 +1,8 @@
+task: invalid-version
+task_type: test
+version: 2
+dod:
+  reason: version is service-owned
+  criteria:
+    - id: review
+      check: human

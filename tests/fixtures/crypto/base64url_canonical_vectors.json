@@ -1,0 +1,58 @@
+{
+  "vectors": [
+    {
+      "id": "one-byte",
+      "text": "AA",
+      "raw_hex": "00",
+      "valid": true
+    },
+    {
+      "id": "two-bytes",
+      "text": "AAA",
+      "raw_hex": "0000",
+      "valid": true
+    },
+    {
+      "id": "three-bytes",
+      "text": "AQID",
+      "raw_hex": "010203",
+      "valid": true
+    },
+    {
+      "id": "url-safe-alphabet",
+      "text": "__________________________________________8",
+      "raw_hex": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+      "valid": true
+    },
+    {
+      "id": "padding",
+      "text": "AA==",
+      "valid": false
+    },
+    {
+      "id": "standard-alphabet",
+      "text": "a+b",
+      "valid": false
+    },
+    {
+      "id": "whitespace",
+      "text": "A A",
+      "valid": false
+    },
+    {
+      "id": "non-ascii",
+      "text": "Aé",
+      "valid": false
+    },
+    {
+      "id": "modulo-four-one",
+      "text": "A",
+      "valid": false
+    },
+    {
+      "id": "non-zero-pad-bits",
+      "text": "AB",
+      "valid": false
+    }
+  ]
+}

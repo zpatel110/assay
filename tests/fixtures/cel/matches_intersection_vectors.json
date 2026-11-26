@@ -1,0 +1,59 @@
+{
+  "vectors": [
+    {
+      "id": "alternation-class-and-greedy-bounds",
+      "expression": "report.text.matches(\"^(ab|c[0-9]+)\\\\.{1,2}\")",
+      "accepted": true
+    },
+    {
+      "id": "noncapturing-group",
+      "expression": "report.text.matches(\"a(?:b|c)*\")",
+      "accepted": true
+    },
+    {
+      "id": "dollar-literal-inside-class",
+      "expression": "report.text.matches(\"[a$]\")",
+      "accepted": true
+    },
+    {
+      "id": "matches-text-inside-comment",
+      "expression": "report.ok == true // .matches(\"(?=x)\")",
+      "accepted": true
+    },
+    {
+      "id": "lookahead",
+      "expression": "report.text.matches(\"a(?=b)\")",
+      "accepted": false
+    },
+    {
+      "id": "dollar-anchor",
+      "expression": "report.text.matches(\"a$\")",
+      "accepted": false
+    },
+    {
+      "id": "shorthand-class",
+      "expression": "report.text.matches(\"\\\\d+\")",
+      "accepted": false
+    },
+    {
+      "id": "lazy-quantifier",
+      "expression": "report.text.matches(\"a+?\")",
+      "accepted": false
+    },
+    {
+      "id": "malformed-bound-treated-as-literal-by-python",
+      "expression": "report.text.matches(\"a{b}\")",
+      "accepted": false
+    },
+    {
+      "id": "named-group",
+      "expression": "report.text.matches(\"(?P<n>a)\")",
+      "accepted": false
+    },
+    {
+      "id": "nonliteral-pattern",
+      "expression": "report.text.matches(context.pattern)",
+      "accepted": false
+    }
+  ]
+}

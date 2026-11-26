@@ -1,0 +1,8 @@
+task: cel-type
+task_type: test
+dod:
+  reason: invalid CEL types
+  criteria:
+    - id: check
+      check: deterministic
+      assert: 1 + true

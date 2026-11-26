@@ -1,0 +1,30 @@
+{
+  "$id": "https://schemas.assay.dev/assay/v0.1/schema-export-result.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "aggregate_sha256": {
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Aggregate Sha256",
+      "type": "string"
+    },
+    "destination": {
+      "title": "Destination",
+      "type": "string"
+    },
+    "files": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Files",
+      "type": "array"
+    }
+  },
+  "required": [
+    "destination",
+    "files",
+    "aggregate_sha256"
+  ],
+  "title": "SchemaExportResult",
+  "type": "object"
+}

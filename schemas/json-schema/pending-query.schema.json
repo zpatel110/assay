@@ -1,0 +1,38 @@
+{
+  "$id": "https://schemas.assay.dev/assay/v0.1/pending-query.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "kinds": {
+      "default": [
+        "escalation",
+        "audit"
+      ],
+      "items": {
+        "enum": [
+          "escalation",
+          "audit"
+        ],
+        "type": "string"
+      },
+      "title": "Kinds",
+      "type": "array"
+    },
+    "task_id": {
+      "anyOf": [
+        {
+          "maxLength": 256,
+          "minLength": 1,
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Task Id"
+    }
+  },
+  "title": "PendingQuery",
+  "type": "object"
+}

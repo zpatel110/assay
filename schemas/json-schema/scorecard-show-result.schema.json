@@ -1,0 +1,326 @@
+{
+  "$defs": {
+    "DeliveryReadings": {
+      "additionalProperties": false,
+      "properties": {
+        "cost_ratio": {
+          "$ref": "#/$defs/RatioReading"
+        },
+        "deadline_default_count": {
+          "minimum": 0,
+          "title": "Deadline Default Count",
+          "type": "integer"
+        },
+        "first_pass_acceptance": {
+          "$ref": "#/$defs/RateReading"
+        },
+        "human_needed": {
+          "$ref": "#/$defs/RateReading"
+        },
+        "latency_ratio": {
+          "$ref": "#/$defs/RatioReading"
+        },
+        "mean_rubric_score": {
+          "$ref": "#/$defs/RateReading"
+        },
+        "post_acceptance_failure": {
+          "$ref": "#/$defs/RateReading"
+        },
+        "rework": {
+          "$ref": "#/$defs/RateReading"
+        }
+      },
+      "required": [
+        "first_pass_acceptance",
+        "human_needed",
+        "rework",
+        "mean_rubric_score",
+        "cost_ratio",
+        "latency_ratio",
+        "deadline_default_count",
+        "post_acceptance_failure"
+      ],
+      "title": "DeliveryReadings",
+      "type": "object"
+    },
+    "DiscoveryReadings": {
+      "additionalProperties": false,
+      "properties": {
+        "analysis_quality": {
+          "$ref": "#/$defs/RateReading"
+        },
+        "followup_yield": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/RateReading"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "post_acceptance_failure": {
+          "$ref": "#/$defs/RateReading"
+        },
+        "protocol_adherence": {
+          "$ref": "#/$defs/RateReading"
+        }
+      },
+      "required": [
+        "protocol_adherence",
+        "analysis_quality",
+        "post_acceptance_failure"
+      ],
+      "title": "DiscoveryReadings",
+      "type": "object"
+    },
+    "RateReading": {
+      "additionalProperties": false,
+      "properties": {
+        "confidence_half_width": {
+          "anyOf": [
+            {
+              "maximum": 10000,
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Confidence Half Width"
+        },
+        "disagreement_penalty": {
+          "anyOf": [
+            {
+              "maximum": 10000,
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Disagreement Penalty"
+        },
+        "n": {
+          "minimum": 0,
+          "title": "N",
+          "type": "integer"
+        },
+        "statistical_half_width": {
+          "anyOf": [
+            {
+              "maximum": 10000,
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Statistical Half Width"
+        },
+        "value": {
+          "anyOf": [
+            {
+              "maximum": 10000,
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Value"
+        }
+      },
+      "required": [
+        "value",
+        "n",
+        "confidence_half_width"
+      ],
+      "title": "RateReading",
+      "type": "object"
+    },
+    "RatioReading": {
+      "additionalProperties": false,
+      "properties": {
+        "confidence_half_width": {
+          "anyOf": [
+            {
+              "maxLength": 256,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Confidence Half Width"
+        },
+        "n": {
+          "minimum": 0,
+          "title": "N",
+          "type": "integer"
+        },
+        "value": {
+          "anyOf": [
+            {
+              "maxLength": 256,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Value"
+        }
+      },
+      "required": [
+        "value",
+        "n",
+        "confidence_half_width"
+      ],
+      "title": "RatioReading",
+      "type": "object"
+    },
+    "Scorecard": {
+      "additionalProperties": false,
+      "properties": {
+        "agent_id": {
+          "maxLength": 256,
+          "minLength": 1,
+          "title": "Agent Id",
+          "type": "string"
+        },
+        "low_sample": {
+          "title": "Low Sample",
+          "type": "boolean"
+        },
+        "n": {
+          "minimum": 0,
+          "title": "N",
+          "type": "integer"
+        },
+        "readings": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/DeliveryReadings"
+            },
+            {
+              "$ref": "#/$defs/DiscoveryReadings"
+            }
+          ],
+          "title": "Readings"
+        },
+        "schema": {
+          "const": "assay/v0.1",
+          "default": "assay/v0.1",
+          "title": "Schema",
+          "type": "string"
+        },
+        "standard": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/StandardIdentity"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "task_type": {
+          "title": "Task Type",
+          "type": "string"
+        },
+        "work_type": {
+          "enum": [
+            "delivery",
+            "discovery"
+          ],
+          "title": "Work Type",
+          "type": "string"
+        }
+      },
+      "required": [
+        "agent_id",
+        "task_type",
+        "work_type",
+        "standard",
+        "n",
+        "readings",
+        "low_sample"
+      ],
+      "title": "Scorecard",
+      "type": "object"
+    },
+    "StandardIdentity": {
+      "additionalProperties": false,
+      "properties": {
+        "hash": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Hash",
+          "type": "string"
+        },
+        "ref": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Ref"
+        },
+        "version": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Version"
+        }
+      },
+      "required": [
+        "ref",
+        "version",
+        "hash"
+      ],
+      "title": "StandardIdentity",
+      "type": "object"
+    }
+  },
+  "$id": "https://schemas.assay.dev/assay/v0.1/scorecard-show-result.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "cards": {
+      "items": {
+        "$ref": "#/$defs/Scorecard"
+      },
+      "title": "Cards",
+      "type": "array"
+    },
+    "sweep_event_ids": {
+      "default": [],
+      "items": {
+        "pattern": "^[0-7][0-9A-HJKMNP-TV-Z]{25}$",
+        "type": "string"
+      },
+      "title": "Sweep Event Ids",
+      "type": "array"
+    }
+  },
+  "required": [
+    "cards"
+  ],
+  "title": "ScorecardShowResult",
+  "type": "object"
+}

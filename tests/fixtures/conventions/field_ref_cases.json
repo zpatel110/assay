@@ -1,0 +1,82 @@
+[
+  {
+    "value": "",
+    "valid": true
+  },
+  {
+    "value": "/evidence/0/ref",
+    "valid": true
+  },
+  {
+    "value": "/context/*",
+    "valid": true
+  },
+  {
+    "value": "/items/10/ref",
+    "valid": true
+  },
+  {
+    "value": "actor",
+    "valid": true
+  },
+  {
+    "value": "--as",
+    "valid": true
+  },
+  {
+    "value": "--trusted-keys",
+    "valid": true
+  },
+  {
+    "value": "TASK_FILE",
+    "valid": true
+  },
+  {
+    "value": "env:ASSAY_ACTOR",
+    "valid": true
+  },
+  {
+    "value": "config:actor",
+    "valid": true
+  },
+  {
+    "value": "config:judge.provider",
+    "valid": true
+  },
+  {
+    "value": "/evidence/01",
+    "valid": false
+  },
+  {
+    "value": "/a~1b",
+    "valid": false
+  },
+  {
+    "value": "evidence/0",
+    "valid": false
+  },
+  {
+    "value": "--As",
+    "valid": false
+  },
+  {
+    "value": "env:assay_actor",
+    "valid": false
+  },
+  {
+    "value": "config:Judge",
+    "valid": false
+  },
+  {
+    "value": "/tmp/x.yaml",
+    "valid": false
+  },
+  {
+    "value": "/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "valid": false
+  },
+  {
+    "value": "config:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "valid": false
+  }
+]

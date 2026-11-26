@@ -1,0 +1,9 @@
+task: cel-syntax
+task_type: test
+dod:
+  reason: invalid CEL syntax
+  criteria:
+    - id: check
+      check: deterministic
+      assert: report.
+      evidence: [report]

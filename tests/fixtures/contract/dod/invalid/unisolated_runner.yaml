@@ -1,0 +1,9 @@
+task: unisolated-runner
+task_type: test
+dod:
+  reason: custom runner needs isolation
+  criteria:
+    - id: custom
+      check: deterministic
+      runner: third-party
+      runner_sha256: aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa

@@ -1,0 +1,63 @@
+{
+  "$id": "https://schemas.assay.dev/assay/v0.1/rank-query.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "days": {
+      "anyOf": [
+        {
+          "minimum": 1,
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Days"
+    },
+    "last": {
+      "anyOf": [
+        {
+          "minimum": 1,
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Last"
+    },
+    "standard": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Standard"
+    },
+    "task_type": {
+      "title": "Task Type",
+      "type": "string"
+    },
+    "work_type": {
+      "enum": [
+        "delivery",
+        "discovery"
+      ],
+      "title": "Work Type",
+      "type": "string"
+    }
+  },
+  "required": [
+    "task_type",
+    "work_type"
+  ],
+  "title": "RankQuery",
+  "type": "object"
+}

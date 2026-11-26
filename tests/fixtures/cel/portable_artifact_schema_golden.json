@@ -1,0 +1,17 @@
+{
+  "canonical_sha256": "7ace4d577e729948b6f9d5b1bf24ae3d1d0fad14f8c994d3c7f608ee88b0d46f",
+  "properties": [
+    "artifact_digest",
+    "checked_expr_b64url",
+    "checked_expr_descriptor_sha256",
+    "checked_expr_sha256",
+    "direct_context_roots",
+    "direct_evidence_roots",
+    "profile",
+    "profile_sha256",
+    "rewritten",
+    "schema",
+    "source",
+    "type_environment"
+  ]
+}

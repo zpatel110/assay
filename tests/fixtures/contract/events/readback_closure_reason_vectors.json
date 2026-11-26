@@ -1,0 +1,64 @@
+{
+  "vectors": [
+    {
+      "reason": "committed",
+      "signal_id": "01ARZ3NDEKTSV4RRFFQ69G5FAV",
+      "valid": true
+    },
+    {
+      "reason": "mismatch",
+      "signal_id": "01ARZ3NDEKTSV4RRFFQ69G5FAV",
+      "valid": true
+    },
+    {
+      "reason": "duplicate",
+      "signal_id": "01ARZ3NDEKTSV4RRFFQ69G5FAV",
+      "valid": true
+    },
+    {
+      "reason": "not_executed",
+      "signal_id": "01ARZ3NDEKTSV4RRFFQ69G5FAV",
+      "valid": true
+    },
+    {
+      "reason": "missing",
+      "signal_id": null,
+      "valid": true
+    },
+    {
+      "reason": "task_cancelled",
+      "signal_id": null,
+      "valid": true
+    },
+    {
+      "reason": "committed",
+      "signal_id": null,
+      "valid": false
+    },
+    {
+      "reason": "mismatch",
+      "signal_id": null,
+      "valid": false
+    },
+    {
+      "reason": "duplicate",
+      "signal_id": null,
+      "valid": false
+    },
+    {
+      "reason": "not_executed",
+      "signal_id": null,
+      "valid": false
+    },
+    {
+      "reason": "missing",
+      "signal_id": "01ARZ3NDEKTSV4RRFFQ69G5FAV",
+      "valid": false
+    },
+    {
+      "reason": "task_cancelled",
+      "signal_id": "01ARZ3NDEKTSV4RRFFQ69G5FAV",
+      "valid": false
+    }
+  ]
+}

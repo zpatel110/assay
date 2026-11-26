@@ -1,0 +1,81 @@
+{
+  "cases": [
+    {
+      "id": "configured-audit-survives-omitted-task-audit",
+      "file": {
+        "audit.sample_rate": {
+          "kind": "decimal",
+          "text": "0.25"
+        }
+      },
+      "environment": {},
+      "cli": {},
+      "task": {},
+      "expected_sample_rate": 2500,
+      "expected_source": "file"
+    },
+    {
+      "id": "explicit-task-audit-overrides-configured-audit",
+      "file": {
+        "audit.sample_rate": {
+          "kind": "decimal",
+          "text": "0.25"
+        }
+      },
+      "environment": {},
+      "cli": {},
+      "task": {
+        "audit_sample_rate": 500
+      },
+      "expected_sample_rate": 500,
+      "expected_source": "task"
+    },
+    {
+      "id": "environment-audit-overrides-task-audit",
+      "file": {
+        "audit.sample_rate": {
+          "kind": "decimal",
+          "text": "0.25"
+        }
+      },
+      "environment": {
+        "audit.sample_rate": {
+          "kind": "decimal",
+          "text": "0.10"
+        }
+      },
+      "cli": {},
+      "task": {
+        "audit_sample_rate": 500
+      },
+      "expected_sample_rate": 1000,
+      "expected_source": "environment"
+    },
+    {
+      "id": "cli-audit-overrides-environment-audit",
+      "file": {
+        "audit.sample_rate": {
+          "kind": "decimal",
+          "text": "0.25"
+        }
+      },
+      "environment": {
+        "audit.sample_rate": {
+          "kind": "decimal",
+          "text": "0.10"
+        }
+      },
+      "cli": {
+        "audit.sample_rate": {
+          "kind": "decimal",
+          "text": "0.20"
+        }
+      },
+      "task": {
+        "audit_sample_rate": 500
+      },
+      "expected_sample_rate": 2000,
+      "expected_source": "cli"
+    }
+  ]
+}

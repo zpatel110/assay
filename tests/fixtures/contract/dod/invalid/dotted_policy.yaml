@@ -1,0 +1,8 @@
+task: dotted-policy
+task_type: test
+audit.sample_rate: 0.05
+dod:
+  reason: dotted policy is forbidden
+  criteria:
+    - id: review
+      check: human

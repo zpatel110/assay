@@ -1,0 +1,62 @@
+{
+  "kind": "typed_assertion",
+  "source": "outcome.actuals.cost <= task.budget.cost",
+  "evidence_identifiers": [],
+  "context_identifiers": [],
+  "environment": {
+    "task": {
+      "task_id": "budget-actuals",
+      "task_type": "test",
+      "work_type": "delivery",
+      "budget": {
+        "cost": "10.5"
+      },
+      "registered_at": "2026-11-15T08:00:00Z"
+    },
+    "outcome": {
+      "actuals": {
+        "cost": "9.25"
+      },
+      "submitted_at": "2026-11-15T09:00:00Z",
+      "attempt": 1,
+      "worker": {
+        "agent_id": "agent-1"
+      }
+    },
+    "evidence": {},
+    "context": {}
+  },
+  "activation_golden": {
+    "outcome": {
+      "actuals": {
+        "cost": 9.25,
+        "tokens": null,
+        "wallclock_minutes": null
+      },
+      "attempt": 1,
+      "submitted_at": {
+        "$timestamp": "2026-11-15T09:00:00Z"
+      },
+      "worker": {
+        "agent_id": "agent-1",
+        "model": null,
+        "provider": null,
+        "version": null
+      }
+    },
+    "task": {
+      "budget": {
+        "cost": 10.5,
+        "tokens": null,
+        "wallclock_minutes": null
+      },
+      "registered_at": {
+        "$timestamp": "2026-11-15T08:00:00Z"
+      },
+      "task_id": "budget-actuals",
+      "task_type": "test",
+      "work_type": "delivery"
+    }
+  },
+  "status": "pass"
+}

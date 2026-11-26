@@ -1,0 +1,39 @@
+{
+  "base": "tests/fixtures/store/minimal_history.jsonl",
+  "base_head": {
+    "seq": 3,
+    "hash": "9f84b12e98af9d583f485e03dba233276266de9f192d6b934f665158c66ca748"
+  },
+  "cases": {
+    "field": {
+      "valid": false,
+      "errors": [
+        {"code": "chain_hash", "seq": 2}
+      ]
+    },
+    "remove": {
+      "valid": false,
+      "errors": [
+        {"code": "chain_gap", "seq": 3},
+        {"code": "chain_prev_hash", "seq": 3}
+      ]
+    },
+    "reorder": {
+      "valid": false,
+      "errors": [
+        {"code": "chain_gap", "seq": 2},
+        {"code": "chain_prev_hash", "seq": 2},
+        {"code": "chain_gap", "seq": 3},
+        {"code": "chain_prev_hash", "seq": 3}
+      ]
+    },
+    "truncate": {
+      "valid": true,
+      "errors": [],
+      "head": {
+        "seq": 2,
+        "hash": "218c36bfa88ef8d3d3abda2dd857e8b97b950b39476ab2b5cfbe2a11427cbf32"
+      }
+    }
+  }
+}

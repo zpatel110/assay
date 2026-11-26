@@ -1,0 +1,60 @@
+{
+  "$id": "https://schemas.assay.dev/assay/v0.1/initialize-workspace-request.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "mode": {
+      "default": "persistent",
+      "enum": [
+        "persistent",
+        "ephemeral"
+      ],
+      "title": "Mode",
+      "type": "string"
+    },
+    "pack": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Pack"
+    },
+    "task_type": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Task Type"
+    },
+    "tier": {
+      "default": "co-located",
+      "enum": [
+        "co-located",
+        "separated"
+      ],
+      "title": "Tier",
+      "type": "string"
+    },
+    "work_type": {
+      "default": "delivery",
+      "enum": [
+        "delivery",
+        "discovery"
+      ],
+      "title": "Work Type",
+      "type": "string"
+    }
+  },
+  "title": "InitializeWorkspaceRequest",
+  "type": "object"
+}

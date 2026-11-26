@@ -1,0 +1,114 @@
+{
+  "$defs": {
+    "LayerMixGroup": {
+      "additionalProperties": false,
+      "properties": {
+        "deterministic": {
+          "minimum": 0,
+          "title": "Deterministic",
+          "type": "integer"
+        },
+        "human": {
+          "minimum": 0,
+          "title": "Human",
+          "type": "integer"
+        },
+        "non_gating": {
+          "minimum": 0,
+          "title": "Non Gating",
+          "type": "integer"
+        },
+        "rubric": {
+          "minimum": 0,
+          "title": "Rubric",
+          "type": "integer"
+        },
+        "standard": {
+          "$ref": "#/$defs/StandardIdentity"
+        },
+        "task_type": {
+          "title": "Task Type",
+          "type": "string"
+        },
+        "total": {
+          "minimum": 0,
+          "title": "Total",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "task_type",
+        "standard",
+        "deterministic",
+        "rubric",
+        "human",
+        "non_gating",
+        "total"
+      ],
+      "title": "LayerMixGroup",
+      "type": "object"
+    },
+    "StandardIdentity": {
+      "additionalProperties": false,
+      "properties": {
+        "hash": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Hash",
+          "type": "string"
+        },
+        "ref": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Ref"
+        },
+        "version": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Version"
+        }
+      },
+      "required": [
+        "ref",
+        "version",
+        "hash"
+      ],
+      "title": "StandardIdentity",
+      "type": "object"
+    }
+  },
+  "$id": "https://schemas.assay.dev/assay/v0.1/layer-mix-report.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "groups": {
+      "items": {
+        "$ref": "#/$defs/LayerMixGroup"
+      },
+      "title": "Groups",
+      "type": "array"
+    },
+    "schema": {
+      "const": "assay/v0.1",
+      "default": "assay/v0.1",
+      "title": "Schema",
+      "type": "string"
+    }
+  },
+  "required": [
+    "groups"
+  ],
+  "title": "LayerMixReport",
+  "type": "object"
+}

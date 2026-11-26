@@ -1,0 +1,12 @@
+task: invalid-jmespath
+task_type: test
+dod:
+  reason: invalid select
+  context:
+    items:
+      resolver: https
+      url: https://context.example.test/items
+      select: a[
+  criteria:
+    - id: review
+      check: human

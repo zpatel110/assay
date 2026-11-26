@@ -1,0 +1,12 @@
+typer
+rich
+click
+mcp
+assay_mcp
+assay_hermes
+hermes
+github
+langgraph
+langchain
+crewai
+autogen

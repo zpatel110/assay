@@ -1,0 +1,40 @@
+schema: assay/v0.1
+task: exp-churn-model-v3
+task_type: churn-experiment
+work_type: discovery
+dod:
+  reason: initial experiment acceptance contract
+  evidence:
+    experiment-card: {source: https://experiments.acme.internal/cards/*, state: observed, mutable: true}
+    run-log: {source: https://experiments.acme.internal/runs/*/log, state: observed, mutable: true}
+    metrics: {source: https://experiments.acme.internal/runs/*/metrics, state: computed, mutable: true}
+    analysis-notebook: {source: git:0123456789abcdef0123456789abcdef01234567:analysis.ipynb, state: computed}
+  criteria:
+    - id: hypothesis
+      check: deterministic
+      assert: has(experiment_card.hypothesis.registered_at) && experiment_card.hypothesis.registered_at < run_log.started_at
+      evidence: [experiment-card, run-log]
+    - id: protocol
+      check: deterministic
+      assert: run_log.params == experiment_card.protocol.params && has(run_log.seed)
+      evidence: [run-log, experiment-card]
+    - id: results-recorded
+      check: deterministic
+      assert: has(metrics.auc) && has(metrics.lift)
+      evidence: [metrics]
+    - id: kpi-target
+      check: deterministic
+      gating: false
+      assert: metrics.lift >= 0.05
+      evidence: [metrics]
+    - id: analysis
+      check: rubric
+      rubric: Root cause of the miss is identified with evidence; confounders considered; conclusion follows from the data.
+      threshold: 0.75
+      evidence: [analysis-notebook]
+    - id: next-step
+      check: deterministic
+      assert: has(experiment_card.next_step)
+      evidence: [experiment-card]
+followup:
+  allowed: true

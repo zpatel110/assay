@@ -1,0 +1,13 @@
+schema: assay/v0.1
+task_type: billing-dispute
+dod:
+  reason: built-in billing dispute standard
+  evidence:
+    refund-record:
+      source: https://refunds.acme.internal/api/refunds/*
+      state: recommended
+  criteria:
+    - id: within-policy
+      check: deterministic
+      assert: refund_record.amount > 0
+      evidence: [refund-record]

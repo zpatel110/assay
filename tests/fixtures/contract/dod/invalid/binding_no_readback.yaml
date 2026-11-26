@@ -1,0 +1,9 @@
+task: binding-without-readback
+task_type: test
+binding: true
+dod:
+  reason: binding requires readback
+  criteria:
+    - id: approval
+      check: human
+      binding: true

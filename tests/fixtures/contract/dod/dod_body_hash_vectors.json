@@ -1,0 +1,38 @@
+{
+  "vectors": [
+    {
+      "id": "shorthand-human-only",
+      "document": "task: hash-task\ntask_type: approval\ndefinition_of_done:\n  - id: approval\n    check: human\n",
+      "expected_compilation_digest": "2b2103cb3c02302d1d0f6ce106694122c11b690acfc4db322a20fb29bad7703e",
+      "expected_body_hash": "cde04a4752c958effda17f68b6a467ce9b4e46754473d768091243f066093ae4"
+    },
+    {
+      "id": "ad-5.2-canonical",
+      "fixture": "ad-5.2-canonical.yaml",
+      "template_reference": "packs/business-ops/billing-dispute@1",
+      "template_fixture": "template_without_task.yaml",
+      "expected_compilation_digest": "5a7c5abf644682a340767f5b931710c4b89ab9859c36560aa0f00ad81cb3a977",
+      "expected_body_hash": "ab20b776d4a48f252c7534fa200a00db27533f2a5da56323965a65a556f04601"
+    },
+    {
+      "id": "ad-5.2-shorthand",
+      "fixture": "ad-5.2-shorthand.yaml",
+      "expected_compilation_digest": "e27a00551166283159d6b389edba89581fc3916517c7cc3920e39d8957c14cc3",
+      "expected_body_hash": "a9908b32a3a63838e26001a00da3d3127ab12eda9360d5336b045dae6f89cf19"
+    },
+    {
+      "id": "sa-s2-billing-dispute",
+      "fixture": "sa-s2-billing-dispute.yaml",
+      "template_reference": "packs/business-ops/billing-dispute@1",
+      "template_fixture": "template_without_task.yaml",
+      "expected_compilation_digest": "e0f0c4bd92fbf893ea94858a42f08bd0712f805ca3a20069098a404ee6cfe2a5",
+      "expected_body_hash": "94f4ce165a80718c151855cbe848cb9fdcea38d002fa3a4aa72c473e789db833"
+    },
+    {
+      "id": "sa-s3-applied-science",
+      "fixture": "sa-s3-applied-science.yaml",
+      "expected_compilation_digest": "190b9e0c22368846faff2b626157fa19e9524b5bc0b36a6d9babdf27a91c8447",
+      "expected_body_hash": "0f545851a846f91e51f84103f5b697b1f03982dddcce1ba8c25c12eb0619c9e6"
+    }
+  ]
+}

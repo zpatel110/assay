@@ -1,0 +1,57 @@
+{
+  "model_cases": [
+    {
+      "id": "unknown-top-level-section",
+      "input": {
+        "unknown": true
+      }
+    },
+    {
+      "id": "mistyped-nested-leaf",
+      "input": {
+        "audit": {
+          "sample_rtae": 500
+        }
+      }
+    },
+    {
+      "id": "unknown-task-policy-like-config-key",
+      "input": {
+        "budget": {
+          "wallclock": 10
+        }
+      }
+    }
+  ],
+  "layer_cases": [
+    {
+      "id": "unknown-file-leaf",
+      "input": {
+        "file": {
+          "audit.sample_rtae": 500
+        }
+      }
+    },
+    {
+      "id": "nested-environment-map",
+      "input": {
+        "environment": {
+          "audit": {
+            "sample_rate": {
+              "kind": "decimal",
+              "text": "0.05"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "unknown-cli-leaf",
+      "input": {
+        "cli": {
+          "followup.allow": true
+        }
+      }
+    }
+  ]
+}

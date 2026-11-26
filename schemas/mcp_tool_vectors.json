@@ -1,0 +1,49 @@
+{
+  "tools": [
+    {
+      "name": "assay_register_task",
+      "request_model": "RegisterTaskRequest",
+      "result_model": "RegisterTaskResult"
+    },
+    {
+      "name": "assay_submit_outcome",
+      "request_model": "SubmitOutcomeRequest",
+      "result_model": "SubmitOutcomeResult"
+    },
+    {
+      "name": "assay_assess",
+      "request_model": "AssessRequest",
+      "result_model": "AssessResult"
+    },
+    {
+      "name": "assay_get_verdict",
+      "request_model": "GetVerdictRequest",
+      "result_model": "GetVerdictResult"
+    },
+    {
+      "name": "assay_rank_agents",
+      "request_model": "RankQuery",
+      "result_model": "RankResult"
+    },
+    {
+      "name": "assay_resolve_escalation",
+      "request_model": "ResolveRequest",
+      "result_model": "ResolveResult"
+    },
+    {
+      "name": "assay_report_signal",
+      "request_model": "SignalRequest",
+      "result_model": "SignalResult"
+    },
+    {
+      "name": "assay_ack_followup",
+      "request_model": "FollowupAckRequest",
+      "result_model": "Followup"
+    },
+    {
+      "name": "assay_list_pending",
+      "request_model": "PendingQuery",
+      "result_model": "PendingListResult"
+    }
+  ]
+}

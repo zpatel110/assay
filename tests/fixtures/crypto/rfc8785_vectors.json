@@ -1,0 +1,28 @@
+{
+  "vectors": [
+    {
+      "id": "member-order-and-unicode",
+      "value": {
+        "😀": "face",
+        "b": 1,
+        "a": "€"
+      },
+      "canonical_utf8_hex": "7b2261223a22e282ac222c2262223a312c22f09f9880223a2266616365227d"
+    },
+    {
+      "id": "nested-integer-boundaries",
+      "value": {
+        "maximum": 9007199254740991,
+        "minimum": -9007199254740991,
+        "nested": [
+          true,
+          null,
+          {
+            "solidus": "/"
+          }
+        ]
+      },
+      "canonical_utf8_hex": "7b226d6178696d756d223a393030373139393235343734303939312c226d696e696d756d223a2d393030373139393235343734303939312c226e6573746564223a5b747275652c6e756c6c2c7b22736f6c69647573223a222f227d5d7d"
+    }
+  ]
+}

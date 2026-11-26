@@ -1,0 +1,92 @@
+{
+  "vectors": [
+    {
+      "id": "ad-5.2-canonical",
+      "fixture": "ad-5.2-canonical.yaml",
+      "template_reference": "packs/business-ops/billing-dispute@1",
+      "template_fixture": "template_without_task.yaml",
+      "expected_standard": {
+        "ref": "packs/business-ops/billing-dispute",
+        "version": "1",
+        "hash": "83303da05931cd692c9828bd6d52849ef3ee65264ade0803962da457d3e63fd6"
+      },
+      "expected_standard_body": [
+        {
+          "id": "within-policy",
+          "check": "deterministic",
+          "assert": "refund_record.amount <= context.policy_limit",
+          "rubric": null,
+          "threshold": null,
+          "evidence": ["refund-record", "crm-record"],
+          "gating": true,
+          "binding": false,
+          "when": null,
+          "min_state": null,
+          "on_timeout": null,
+          "deadline": null,
+          "runner": null,
+          "runner_sha256": null
+        },
+        {
+          "id": "tone",
+          "check": "rubric",
+          "assert": null,
+          "rubric": "Empathetic, takes ownership, no blame on the customer, follows brand voice guide.",
+          "threshold": 8000,
+          "evidence": ["message-log"],
+          "gating": true,
+          "binding": false,
+          "when": null,
+          "min_state": null,
+          "on_timeout": null,
+          "deadline": null,
+          "runner": null,
+          "runner_sha256": null
+        },
+        {
+          "id": "large-refund-signoff",
+          "check": "human",
+          "assert": null,
+          "rubric": null,
+          "threshold": null,
+          "evidence": ["refund-record", "message-log"],
+          "gating": true,
+          "binding": true,
+          "when": "refund_record.amount > 500",
+          "min_state": null,
+          "on_timeout": "reject",
+          "deadline": "2d",
+          "runner": null,
+          "runner_sha256": null
+        }
+      ]
+    },
+    {
+      "id": "ad-5.2-shorthand",
+      "fixture": "ad-5.2-shorthand.yaml",
+      "expected_standard": {
+        "ref": null,
+        "version": null,
+        "hash": "0eb7ae147b796e0b68819cbfae9235100aa319b139dcd261e58b5e020d6211b1"
+      },
+      "expected_standard_body": [
+        {
+          "id": "latency",
+          "check": "deterministic",
+          "assert": "p95_auth_ms < 800",
+          "rubric": null,
+          "threshold": null,
+          "evidence": ["perf-trace"],
+          "gating": true,
+          "binding": false,
+          "when": null,
+          "min_state": null,
+          "on_timeout": null,
+          "deadline": null,
+          "runner": null,
+          "runner_sha256": null
+        }
+      ]
+    }
+  ]
+}

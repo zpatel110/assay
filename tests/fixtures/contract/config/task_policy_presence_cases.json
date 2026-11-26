@@ -1,0 +1,89 @@
+{
+  "valid_cases": [
+    {
+      "id": "all-policy-omitted",
+      "task": {},
+      "expected_fields_set": []
+    },
+    {
+      "id": "present-empty-budget",
+      "task": {
+        "budget": {}
+      },
+      "expected_fields_set": [
+        "budget"
+      ],
+      "expected_budget_fields_set": []
+    },
+    {
+      "id": "one-present-budget-leaf",
+      "task": {
+        "budget": {
+          "cost": 1
+        }
+      },
+      "expected_fields_set": [
+        "budget"
+      ],
+      "expected_budget_fields_set": [
+        "cost"
+      ]
+    }
+  ],
+  "invalid_cases": [
+    {
+      "id": "null-budget",
+      "task": {
+        "budget": null
+      }
+    },
+    {
+      "id": "null-budget-token",
+      "task": {
+        "budget": {
+          "tokens": null
+        }
+      }
+    },
+    {
+      "id": "null-budget-wallclock",
+      "task": {
+        "budget": {
+          "wallclock_minutes": null
+        }
+      }
+    },
+    {
+      "id": "null-budget-cost",
+      "task": {
+        "budget": {
+          "cost": null
+        }
+      }
+    },
+    {
+      "id": "null-provenance",
+      "task": {
+        "provenance": null
+      }
+    },
+    {
+      "id": "null-audit-rate",
+      "task": {
+        "audit_sample_rate": null
+      }
+    },
+    {
+      "id": "null-followup",
+      "task": {
+        "followup_allowed": null
+      }
+    },
+    {
+      "id": "null-readback",
+      "task": {
+        "readback_expected_within": null
+      }
+    }
+  ]
+}

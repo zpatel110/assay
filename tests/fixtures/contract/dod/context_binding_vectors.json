@@ -1,0 +1,98 @@
+{
+  "vectors": [
+    {
+      "id": "static-decimal-shorthand",
+      "document": "task: context-static-decimal\ntask_type: test\ndod:\n  reason: static decimal shorthand\n  context:\n    threshold: 0.5\n  criteria:\n    - id: review\n      check: human\n",
+      "binding": "threshold",
+      "expected_binding": {
+        "resolver": "static",
+        "value": {
+          "kind": "decimal",
+          "text": "0.5"
+        },
+        "url": null,
+        "select": null,
+        "timeout": "5s"
+      }
+    },
+    {
+      "id": "static-map-shorthand",
+      "document": "task: context-static-map\ntask_type: test\ndod:\n  reason: static map shorthand\n  context:\n    settings:\n      region: us-east\n      retries: 3\n  criteria:\n    - id: review\n      check: human\n",
+      "binding": "settings",
+      "expected_binding": {
+        "resolver": "static",
+        "value": {
+          "region": "us-east",
+          "retries": 3
+        },
+        "url": null,
+        "select": null,
+        "timeout": "5s"
+      }
+    },
+    {
+      "id": "static-object-form",
+      "document": "task: context-static-object\ntask_type: test\ndod:\n  reason: static object form\n  context:\n    region:\n      resolver: static\n      value: us-east\n  criteria:\n    - id: review\n      check: human\n",
+      "binding": "region",
+      "expected_binding": {
+        "resolver": "static",
+        "value": "us-east",
+        "url": null,
+        "select": null,
+        "timeout": "5s"
+      }
+    },
+    {
+      "id": "https-literal-origin-and-select",
+      "document": "task: context-https\ntask_type: test\ndod:\n  reason: literal HTTPS origin and valid select\n  context:\n    items:\n      resolver: https\n      url: https://context.example.test:8443/items\n      select: a[*].b\n  criteria:\n    - id: review\n      check: human\n",
+      "binding": "items",
+      "expected_binding": {
+        "resolver": "https",
+        "value": null,
+        "url": "https://context.example.test:8443/items",
+        "select": "a[*].b",
+        "timeout": "5s"
+      }
+    },
+    {
+      "id": "https-scheme-required",
+      "document": "task: context-http\ntask_type: test\ndod:\n  reason: HTTPS is required\n  context:\n    items:\n      resolver: https\n      url: http://context.example.test/items\n  criteria:\n    - id: review\n      check: human\n",
+      "expected_error": {
+        "pointer": "/document/dod/context/items/url",
+        "type": "value_error"
+      }
+    },
+    {
+      "id": "https-literal-scheme",
+      "document": "task: context-scheme\ntask_type: test\ndod:\n  reason: literal scheme\n  context:\n    items:\n      resolver: https\n      url: \"{scheme}://context.example.test/items\"\n  criteria:\n    - id: review\n      check: human\n",
+      "expected_error": {
+        "pointer": "/document/dod/context/items/url",
+        "type": "value_error"
+      }
+    },
+    {
+      "id": "https-literal-host",
+      "document": "task: context-host\ntask_type: test\ndod:\n  reason: literal host\n  context:\n    items:\n      resolver: https\n      url: \"https://{host}/items\"\n  criteria:\n    - id: review\n      check: human\n",
+      "expected_error": {
+        "pointer": "/document/dod/context/items/url",
+        "type": "value_error"
+      }
+    },
+    {
+      "id": "https-literal-port",
+      "document": "task: context-port\ntask_type: test\ndod:\n  reason: literal port\n  context:\n    items:\n      resolver: https\n      url: \"https://context.example.test:{port}/items\"\n  criteria:\n    - id: review\n      check: human\n",
+      "expected_error": {
+        "pointer": "/document/dod/context/items/url",
+        "type": "value_error"
+      }
+    },
+    {
+      "id": "invalid-select",
+      "fixture": "invalid/jmespath.yaml",
+      "expected_error": {
+        "pointer": "/document/dod/context/items/select",
+        "type": "value_error"
+      }
+    }
+  ]
+}

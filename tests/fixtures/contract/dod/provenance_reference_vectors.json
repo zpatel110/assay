@@ -1,0 +1,24 @@
+{
+  "vectors": [
+    {
+      "id": "readback-evidence-name",
+      "document": "task: provenance-readback-name\ntask_type: test\nprovenance: retained\ndod:\n  reason: reserved readback name\n  evidence:\n    provenance: {source: file:trace.json, state: computed}\n  criteria:\n    - {id: approval, check: human}\n  readback:\n    evidence:\n      provenance: {source: file:trace.json, state: committed}\n    assert: proposal.provenance == committed.provenance\n"
+    },
+    {
+      "id": "criterion-evidence-name",
+      "document": "task: provenance-criterion\ntask_type: test\nprovenance: retained\ndod:\n  reason: reserved criterion evidence\n  evidence:\n    provenance: {source: file:trace.json, state: computed}\n  criteria:\n    - id: approval\n      check: human\n      evidence: [provenance]\n"
+    },
+    {
+      "id": "criterion-expression-root",
+      "document": "task: provenance-assert\ntask_type: test\nprovenance: retained\ndod:\n  reason: reserved assertion root\n  evidence:\n    provenance: {source: file:trace.json, state: computed}\n  criteria:\n    - id: check\n      check: deterministic\n      assert: provenance.ok\n"
+    },
+    {
+      "id": "guard-expression-root",
+      "document": "task: provenance-guard\ntask_type: test\nprovenance: retained\ndod:\n  reason: reserved guard root\n  evidence:\n    provenance: {source: file:trace.json, state: computed}\n  criteria:\n    - id: approval\n      check: human\n      when: provenance.ok\n"
+    },
+    {
+      "id": "readback-expression-root",
+      "document": "task: provenance-readback-expression\ntask_type: test\nprovenance: retained\ndod:\n  reason: reserved readback root\n  evidence:\n    provenance: {source: file:trace.json, state: computed}\n    receipt: {source: file:receipt.json, state: recommended}\n  criteria:\n    - {id: approval, check: human}\n  readback:\n    evidence:\n      receipt: {source: file:receipt.json, state: committed}\n    assert: provenance.ok\n"
+    }
+  ]
+}

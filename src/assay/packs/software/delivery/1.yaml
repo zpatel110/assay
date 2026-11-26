@@ -1,0 +1,10 @@
+schema: assay/v0.1
+task_type: software-change
+work_type: delivery
+dod:
+  reason: built-in software delivery starter
+  criteria:
+    - id: completion-evidence
+      check: deterministic
+      assert: result.completed == true
+      evidence: [result]

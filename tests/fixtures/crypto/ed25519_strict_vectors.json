@@ -1,0 +1,36 @@
+{
+  "small_order_public_keys_hex": [
+    "0000000000000000000000000000000000000000000000000000000000000000",
+    "0000000000000000000000000000000000000000000000000000000000000080",
+    "0100000000000000000000000000000000000000000000000000000000000000",
+    "ecffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff7f",
+    "26e8958fc2b227b045c3f489f2ef98f0d5dfac05d3c63339b13802886d53fc05",
+    "26e8958fc2b227b045c3f489f2ef98f0d5dfac05d3c63339b13802886d53fc85",
+    "c7176a703d4dd84fba3c0b760d10670f2a2053fa2c39ccc64ec7fd7792ac037a",
+    "c7176a703d4dd84fba3c0b760d10670f2a2053fa2c39ccc64ec7fd7792ac03fa"
+  ],
+  "noncanonical_public_keys_hex": [
+    "0100000000000000000000000000000000000000000000000000000000000080",
+    "ecffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+    "edffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff7f",
+    "eeffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff7f",
+    "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff7f"
+  ],
+  "subgroup_order_l_minus_1_hex_le": "ecd3f55c1a631258d69cf7a2def9de1400000000000000000000000000000010",
+  "subgroup_order_l_hex_le": "edd3f55c1a631258d69cf7a2def9de1400000000000000000000000000000010",
+  "small_order_backend_forgery": {
+    "raw_public_key_hex": "0100000000000000000000000000000000000000000000000000000000000000",
+    "message_hex": "61737361792d736d616c6c2d6f726465722d666f7267657279",
+    "signature_hex": "58666666666666666666666666666666666666666666666666666666666666660100000000000000000000000000000000000000000000000000000000000000",
+    "cryptography_accepts": true,
+    "assay_accepts": false
+  },
+  "mixed_order_cofactored_only": {
+    "raw_public_key_hex": "9599999999999999999999999999999999999999999999999999999999999999",
+    "message_hex": "61737361792d636f666163746f7265642d6f6e6c792d6d697865642d6f72646572",
+    "signature_hex": "b862409fb5c4c4123df2abf7462b88f041ad36dd6864ce872fd5472be363c5b1ca75f81f29822a1a6ea881809b37b4508fd27f38e09fc9abb66552b332bf1800",
+    "cofactorless_equation": false,
+    "cofactored_equation": true,
+    "assay_accepts": false
+  }
+}

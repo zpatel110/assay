@@ -1,0 +1,24 @@
+{
+  "vectors": [
+    {"id": "milliseconds_to_day", "value": "86400000ms", "valid": true, "expected": "1d"},
+    {"id": "seconds_to_hours", "value": "7200s", "valid": true, "expected": "2h"},
+    {"id": "seconds_to_minutes", "value": "300s", "valid": true, "expected": "5m"},
+    {"id": "milliseconds_to_seconds", "value": "3000ms", "valid": true, "expected": "3s"},
+    {
+      "id": "inexact_milliseconds",
+      "value": "1500ms",
+      "valid": true,
+      "expected": "1500ms"
+    },
+    {"id": "zero_milliseconds", "value": "0ms", "valid": false},
+    {"id": "zero_seconds", "value": "0s", "valid": false},
+    {"id": "zero_minutes", "value": "0m", "valid": false},
+    {"id": "zero_hours", "value": "0h", "valid": false},
+    {"id": "zero_days", "value": "0d", "valid": false},
+    {"id": "leading_zero", "value": "01s", "valid": false},
+    {"id": "fractional", "value": "1.5s", "valid": false},
+    {"id": "negative", "value": "-1s", "valid": false},
+    {"id": "unknown_unit", "value": "1w", "valid": false},
+    {"id": "signed_64_bit_overflow", "value": "9223372036854775808ms", "valid": false}
+  ]
+}

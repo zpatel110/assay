@@ -1,0 +1,22 @@
+{
+  "full_chain": {
+    "entries": [
+      {
+        "key_id": "21fe31dfa154a261",
+        "raw_public_key": "11qYAYKxCrfVS_7TyWQHOg7hcvPapiMlrwIaaPcHURo",
+        "backend": "file",
+        "created_seq": 1,
+        "created_at": "2026-11-15T08:00:00Z",
+        "retired_seq": null,
+        "retired_at": null,
+        "replacement_key_id": null
+      }
+    ],
+    "chain_head": {
+      "seq": 2,
+      "hash": "218c36bfa88ef8d3d3abda2dd857e8b97b950b39476ab2b5cfbe2a11427cbf32"
+    },
+    "valid": true,
+    "errors": []
+  }
+}

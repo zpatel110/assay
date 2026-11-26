@@ -1,0 +1,28 @@
+{
+  "kind": "direct",
+  "source": "event.at >= timestamp('2026-11-14T00:00:00Z') && event.elapsed < duration('5s')",
+  "variables": [
+    "event"
+  ],
+  "activation": {
+    "event": {
+      "at": {
+        "$timestamp": "2026-11-14T00:00:00+00:00"
+      },
+      "elapsed": {
+        "$duration": "4s"
+      }
+    }
+  },
+  "activation_golden": {
+    "event": {
+      "at": {
+        "$timestamp": "2026-11-14T00:00:00Z"
+      },
+      "elapsed": {
+        "$duration": "4s"
+      }
+    }
+  },
+  "status": "pass"
+}

@@ -1,0 +1,161 @@
+name: CI
+
+"on":
+  pull_request:
+  push:
+    branches:
+      - release/r1
+
+permissions:
+  contents: read
+
+jobs:
+  linux:
+    name: Linux
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@68559e99cc807c1eb7e9238fd43a15bba460eec2 # v10.3.3
+        with:
+          version: "0.10.10"
+          python-version: "3.11"
+          enable-cache: true
+      - name: Sync dependencies
+        run: uv sync --locked --all-extras
+      - name: Lint, format, and type check
+        run: |
+          uv run --frozen ruff check .
+          uv run --frozen ruff format --check .
+          uv run --frozen mypy src
+      - name: Run non-live tests
+        env:
+          UV_OFFLINE: "true"
+        run: uv run --frozen pytest -m "not live" --ignore=tests/integration/test_distribution_install.py
+
+  macos:
+    name: macOS
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@68559e99cc807c1eb7e9238fd43a15bba460eec2 # v10.3.3
+        with:
+          version: "0.10.10"
+          python-version: "3.11"
+          enable-cache: true
+      - name: Sync dependencies
+        run: uv sync --locked --all-extras
+      - name: Run non-live tests
+        env:
+          UV_OFFLINE: "true"
+        run: uv run --frozen pytest -m "not live" --ignore=tests/integration/test_distribution_install.py
+
+  cel-platform:
+    name: CEL platform (${{ matrix.platform }})
+    strategy:
+      matrix:
+        include:
+          - platform: Linux x86_64
+            runner: ubuntu-latest
+          - platform: Linux arm64
+            runner: ubuntu-24.04-arm
+    runs-on: ${{ matrix.runner }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@68559e99cc807c1eb7e9238fd43a15bba460eec2 # v10.3.3
+        with:
+          version: "0.10.10"
+          python-version: "3.11"
+          enable-cache: true
+      - name: Sync dependencies
+        run: uv sync --locked
+      - name: Run CEL artifact and execution goldens
+        env:
+          UV_OFFLINE: "true"
+        run: uv run --frozen pytest tests/integration/test_cel_runners.py
+
+  package:
+    name: Package
+    strategy:
+      matrix:
+        os:
+          - ubuntu-latest
+          - macos-latest
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@68559e99cc807c1eb7e9238fd43a15bba460eec2 # v10.3.3
+        with:
+          version: "0.10.10"
+          python-version: "3.11"
+          enable-cache: true
+      - name: Sync dependencies
+        run: uv sync --locked
+      - name: Build distributions
+        run: uv build
+      - name: Test clean distribution installs
+        run: uv run --frozen pytest tests/integration/test_distribution_install.py
+
+  schema-golden:
+    name: Schema golden
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@68559e99cc807c1eb7e9238fd43a15bba460eec2 # v10.3.3
+        with:
+          version: "0.10.10"
+          python-version: "3.11"
+          enable-cache: true
+      - name: Sync dependencies
+        run: uv sync --locked
+      - name: Check schema drift
+        env:
+          UV_OFFLINE: "true"
+        run: uv run --frozen pytest tests/conformance/test_schema_golden.py
+
+  license:
+    name: Dependency licenses
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@68559e99cc807c1eb7e9238fd43a15bba460eec2 # v10.3.3
+        with:
+          version: "0.10.10"
+          python-version: "3.11"
+          enable-cache: true
+      - name: Sync dependencies
+        run: uv sync --locked --all-extras --dev
+      - name: Check dependency licenses
+        run: uv run --frozen python scripts/check_dependency_licenses.py
+
+  offline-core:
+    name: Offline core
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@68559e99cc807c1eb7e9238fd43a15bba460eec2 # v10.3.3
+        with:
+          version: "0.10.10"
+          python-version: "3.11"
+          enable-cache: true
+      - name: Install the base package only
+        run: uv sync --locked --no-dev
+      - name: Check core without optional extras
+        env:
+          UV_OFFLINE: "true"
+        run: |
+          uv run --no-sync python -c "import assay; from importlib.util import find_spec; assert all(find_spec(name) is None for name in ('anthropic', 'openai', 'opentelemetry', 'keyring'))"
+          uv run --no-sync assay --help

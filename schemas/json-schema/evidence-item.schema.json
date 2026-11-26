@@ -1,0 +1,403 @@
+{
+  "$defs": {
+    "ArtifactProducer": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "kind": {
+          "enum": [
+            "worker",
+            "resolver",
+            "git",
+            "github-actions",
+            "human"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "ruleset_sourced": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Ruleset Sourced"
+        },
+        "run_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Run Id"
+        },
+        "workflow_ref": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Workflow Ref"
+        },
+        "workflow_sha": {
+          "anyOf": [
+            {
+              "pattern": "^[0-9a-f]{40}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Workflow Sha"
+        }
+      },
+      "required": [
+        "kind",
+        "id"
+      ],
+      "title": "ArtifactProducer",
+      "type": "object"
+    },
+    "DecimalLexeme": {
+      "additionalProperties": false,
+      "description": "Tagged exact decimal parsed from YAML or other lexical input.",
+      "properties": {
+        "kind": {
+          "const": "decimal",
+          "default": "decimal",
+          "title": "Kind",
+          "type": "string"
+        },
+        "text": {
+          "maxLength": 256,
+          "title": "Text",
+          "type": "string"
+        }
+      },
+      "required": [
+        "text"
+      ],
+      "title": "DecimalLexeme",
+      "type": "object"
+    },
+    "ExtractedValue": {
+      "anyOf": [
+        {
+          "type": "boolean"
+        },
+        {
+          "type": "integer"
+        },
+        {
+          "type": "string"
+        },
+        {
+          "$ref": "#/$defs/DecimalLexeme"
+        },
+        {
+          "items": {
+            "$ref": "#/$defs/ExtractedValue"
+          },
+          "type": "array"
+        },
+        {
+          "$ref": "#/$defs/FrozenMapping_str_ExtractedValue_"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "FrozenMapping_Annotated_str__StringConstraints__Annotated_str__StringConstraints__": {
+      "patternProperties": {
+        "^[a-z][a-z0-9_]{0,63}$": {
+          "pattern": "^[a-z][a-z0-9_]{0,63}$",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "FrozenMapping_str_ExtractedValue_": {
+      "additionalProperties": {
+        "$ref": "#/$defs/ExtractedValue"
+      },
+      "type": "object"
+    },
+    "FrozenMapping_str_JsonValue_": {
+      "additionalProperties": {
+        "$ref": "#/$defs/JsonValue"
+      },
+      "type": "object"
+    },
+    "JsonValue": {
+      "anyOf": [
+        {
+          "type": "boolean"
+        },
+        {
+          "type": "integer"
+        },
+        {
+          "type": "string"
+        },
+        {
+          "items": {
+            "$ref": "#/$defs/JsonValue"
+          },
+          "type": "array"
+        },
+        {
+          "$ref": "#/$defs/FrozenMapping_str_JsonValue_"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "SafeError": {
+      "additionalProperties": false,
+      "properties": {
+        "code": {
+          "pattern": "^[a-z][a-z0-9_]{0,63}$",
+          "title": "Code",
+          "type": "string"
+        },
+        "context": {
+          "$ref": "#/$defs/FrozenMapping_Annotated_str__StringConstraints__Annotated_str__StringConstraints__",
+          "title": "Context"
+        },
+        "message": {
+          "maxLength": 512,
+          "minLength": 1,
+          "title": "Message",
+          "type": "string"
+        },
+        "retryable": {
+          "default": false,
+          "title": "Retryable",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "code",
+        "message"
+      ],
+      "title": "SafeError",
+      "type": "object"
+    }
+  },
+  "$id": "https://schemas.assay.dev/assay/v0.1/evidence-item.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "extract_error": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/SafeError"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "fetch_error": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/SafeError"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "fetch_state": {
+      "enum": [
+        "not_fetched",
+        "resolved",
+        "failed"
+      ],
+      "title": "Fetch State",
+      "type": "string"
+    },
+    "inline": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/JsonValue"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "media_type": {
+      "title": "Media Type",
+      "type": "string"
+    },
+    "mutable": {
+      "title": "Mutable",
+      "type": "boolean"
+    },
+    "name": {
+      "maxLength": 256,
+      "minLength": 1,
+      "title": "Name",
+      "type": "string"
+    },
+    "produced_at": {
+      "anyOf": [
+        {
+          "format": "date-time",
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T(?:[01][0-9]|2[0-3]):[0-5][0-9]:[0-5][0-9](?:\\.[0-9]{1,6})?Z$",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Produced At"
+    },
+    "produced_at_source": {
+      "anyOf": [
+        {
+          "enum": [
+            "resolver",
+            "worker"
+          ],
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Produced At Source"
+    },
+    "producer": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/ArtifactProducer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "producer_unpinned": {
+      "default": false,
+      "title": "Producer Unpinned",
+      "type": "boolean"
+    },
+    "ref": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Ref"
+    },
+    "sha256": {
+      "anyOf": [
+        {
+          "pattern": "^[0-9a-f]{64}$",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Sha256"
+    },
+    "size": {
+      "anyOf": [
+        {
+          "minimum": 0,
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Size"
+    },
+    "snapshot": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/ExtractedValue"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "source_drift": {
+      "default": "not_checked",
+      "enum": [
+        "true",
+        "false",
+        "unknown",
+        "not_checked"
+      ],
+      "title": "Source Drift",
+      "type": "string"
+    },
+    "source_match": {
+      "enum": [
+        "declared",
+        "undeclared",
+        "mismatch"
+      ],
+      "title": "Source Match",
+      "type": "string"
+    },
+    "state": {
+      "enum": [
+        "modeled",
+        "predicted",
+        "recommended",
+        "computed",
+        "observed"
+      ],
+      "title": "State",
+      "type": "string"
+    }
+  },
+  "required": [
+    "name",
+    "media_type",
+    "fetch_state",
+    "state",
+    "source_match",
+    "mutable"
+  ],
+  "title": "EvidenceItem",
+  "type": "object"
+}

@@ -1,0 +1,7 @@
+task: add-sso-login
+task_type: software-change
+definition_of_done:
+  - id: latency
+    check: deterministic
+    assert: p95_auth_ms < 800
+    evidence: perf-trace

@@ -1,0 +1,1229 @@
+{
+  "probe_actor": "orchestrator:host",
+  "vectors": [
+    {
+      "code": "cli_usage",
+      "class": "CliUsageError",
+      "category": "usage",
+      "exit": 2,
+      "retryable": false,
+      "safe_context": [
+        "parameter",
+        "reason"
+      ],
+      "summary": "The command line could not be parsed.",
+      "probe_outcome": "cli_usage",
+      "context": {
+        "parameter": "--note",
+        "reason": "bad_parameter"
+      },
+      "detail_retryable": false,
+      "envelope": "{\"schema\":\"assay/v0.1\",\"operation\":\"test.probe\",\"status\":\"error\",\"error\":{\"code\":\"cli_usage\",\"message\":\"The command line could not be parsed.\",\"field\":null,\"retryable\":false,\"context\":{\"parameter\":\"--note\",\"reason\":\"bad_parameter\"}},\"warnings\":[]}"
+    },
+    {
+      "code": "input_unreadable",
+      "class": "InputError",
+      "category": "usage",
+      "exit": 2,
+      "retryable": false,
+      "safe_context": [
+        "parameter",
+        "reason"
+      ],
+      "summary": "A named input could not be read.",
+      "probe_outcome": "input_unreadable",
+      "context": {
+        "parameter": "REQUEST_FILE",
+        "reason": "missing"
+      },
+      "detail_retryable": false,
+      "envelope": "{\"schema\":\"assay/v0.1\",\"operation\":\"test.probe\",\"status\":\"error\",\"error\":{\"code\":\"input_unreadable\",\"message\":\"A named input could not be read.\",\"field\":null,\"retryable\":false,\"context\":{\"parameter\":\"REQUEST_FILE\",\"reason\":\"missing\"}},\"warnings\":[]}"
+    },
+    {
+      "code": "input_malformed",
+      "class": "InputError",
+      "category": "usage",
+      "exit": 2,
+      "retryable": false,
+      "safe_context": [
+        "parameter",
+        "format",
+        "line",
+        "column"
+      ],
+      "summary": "A named input is not well-formed YAML or JSON.",
+      "probe_outcome": "input_malformed",
+      "context": {
+        "parameter": "REQUEST_FILE",
+        "format": "yaml",
+        "line": 3,
+        "column": 7
+      },
+      "detail_retryable": false,
+      "envelope": "{\"schema\":\"assay/v0.1\",\"operation\":\"test.probe\",\"status\":\"error\",\"error\":{\"code\":\"input_malformed\",\"message\":\"A named input is not well-formed YAML or JSON.\",\"field\":null,\"retryable\":false,\"context\":{\"parameter\":\"REQUEST_FILE\",\"format\":\"yaml\",\"line\":3,\"column\":7}},\"warnings\":[]}"
+    },
+    {
+      "code": "bundle_unreadable",
+      "class": "InputError",
+      "category": "usage",
+      "exit": 2,
+      "retryable": false,
+      "safe_context": [
+        "reason"
+      ],
+      "summary": "The audit bundle could not be read.",
+      "probe_outcome": "bundle_unreadable",
+      "context": {
+        "reason": "not_archive"
+      },
+      "detail_retryable": false,
+      "envelope": "{\"schema\":\"assay/v0.1\",\"operation\":\"test.probe\",\"status\":\"error\",\"error\":{\"code\":\"bundle_unreadable\",\"message\":\"The audit bundle could not be read.\",\"field\":null,\"retryable\":false,\"context\":{\"reason\":\"not_archive\"}},\"warnings\":[]}"
+    },
+    {
+      "code": "validation_failed",
+      "class": "ValidationFailed",
+      "category": "usage",
+      "exit": 2,
+      "retryable": false,
+      "safe_context": [
+        "error_count",
+        "errors"
+      ],
+      "summary": "The request failed validation.",
+      "probe_outcome": "validation_failed",
+      "context": {
+        "error_count": 2,
+        "errors": [
+          {
+            "pointer": "",
+            "type": "value_error"
+          },
+          {
+            "pointer": "/items/0/ref",
+            "type": "string_type"
+          }
+        ]
+      },
+      "detail_retryable": false,
+      "envelope": "{\"schema\":\"assay/v0.1\",\"operation\":\"test.probe\",\"status\":\"error\",\"error\":{\"code\":\"validation_failed\",\"message\":\"The request failed validation.\",\"field\":null,\"retryable\":false,\"context\":{\"error_count\":2,\"errors\":[{\"pointer\":\"\",\"type\":\"value_error\"},{\"pointer\":\"/items/0/ref\",\"type\":\"string_type\"}]}},\"warnings\":[]}"
+    },
+    {
+      "code": "context_value_missing",
+      "class": "ValidationFailed",
+      "category": "usage",
+      "exit": 2,
+      "retryable": false,
+      "safe_context": [
+        "context_name"
+      ],
+      "summary": "A required caller-supplied context value is missing.",
+      "probe_outcome": "context_value_missing",
+      "context": {
+        "context_name": "region"
+      },
+      "detail_retryable": false,
+      "envelope": "{\"schema\":\"assay/v0.1\",\"operation\":\"test.probe\",\"status\":\"error\",\"error\":{\"code\":\"context_value_missing\",\"message\":\"A required caller-supplied context value is missing.\",\"field\":null,\"retryable\":false,\"context\":{\"context_name\":\"region\"}},\"warnings\":[]}"
+    },
+    {
+      "code": "snapshot_too_large",
+      "class": "ValidationFailed",
+      "category": "usage",
+      "exit": 2,
+      "retryable": false,
+      "safe_context": [
+        "evidence_name",
+        "limit_bytes"
+      ],
+      "summary": "An evidence snapshot exceeds the configured size limit.",
+      "probe_outcome": "snapshot_too_large",
+      "context": {
+        "evidence_name": "crm_case",
+        "limit_bytes": 1048576
+      },
+      "detail_retryable": false,
+      "envelope": "{\"schema\":\"assay/v0.1\",\"operation\":\"test.probe\",\"status\":\"error\",\"error\":{\"code\":\"snapshot_too_large\",\"message\":\"An evidence snapshot exceeds the configured size limit.\",\"field\":null,\"retryable\":false,\"context\":{\"evidence_name\":\"crm_case\",\"limit_bytes\":1048576}},\"warnings\":[]}"
+    },
+    {
+      "code": "judge_budget_exceeded",
+      "class": "ValidationFailed",
+      "category": "usage",
+      "exit": 2,
+      "retryable": false,
+      "safe_context": [
+        "budget",
+        "estimate",
+        "criterion_count",
+        "variants"
+      ],
+      "summary": "The estimated judge usage exceeds the configured budget.",
+      "probe_outcome": "judge_budget_exceeded",
+      "context": {
+        "budget": 20000,
+        "estimate": 24000,
+        "criterion_count": 3,
+        "variants": 2
+      },
+      "detail_retryable": false,
+      "envelope": "{\"schema\":\"assay/v0.1\",\"operation\":\"test.probe\",\"status\":\"error\",\"error\":{\"code\":\"judge_budget_exceeded\",\"message\":\"The estimated judge usage exceeds the configured budget.\",\"field\":null,\"retryable\":false,\"context\":{\"budget\":20000,\"estimate\":24000,\"criterion_count\":3,\"variants\":2}},\"warnings\":[]}"
+    },
+    {
+      "code": "invalid_actor",
+      "class": "InvalidActor",
+      "category": "usage",
+      "exit": 2,
+      "retryable": false,
+      "safe_context": [
+        "source",
+        "reason"
+      ],
+      "summary": "The actor is not a valid KIND:ID value.",
+      "probe_outcome": "invalid_actor",
+      "context": {
+        "source": "call",
+        "reason": "unknown_kind"
+      },
+      "detail_retryable": false,
+      "envelope": "{\"schema\":\"assay/v0.1\",\"operation\":\"test.probe\",\"status\":\"error\",\"error\":{\"code\":\"invalid_actor\",\"message\":\"The actor is not a valid KIND:ID value.\",\"field\":null,\"retryable\":false,\"context\":{\"source\":\"call\",\"reason\":\"unknown_kind\"}},\"warnings\":[]}"
+    },
+    {
+      "code": "actor_reserved",
+      "class": "InvalidActor",
+      "category": "usage",
+      "exit": 2,
+      "retryable": false,
+      "safe_context": [
+        "source"
+      ],
+      "summary": "The assay actor kind is reserved for Assay itself.",
+      "probe_outcome": "actor_reserved",
+      "context": {
+        "source": "call"
+      },
+      "detail_retryable": false,
+      "envelope": "{\"schema\":\"assay/v0.1\",\"operation\":\"test.probe\",\"status\":\"error\",\"error\":{\"code\":\"actor_reserved\",\"message\":\"The assay actor kind is reserved for Assay itself.\",\"field\":null,\"retryable\":false,\"context\":{\"source\":\"call\"}},\"warnings\":[]}"
+    },
+    {
+      "code": "actor_required",
+      "class": "ActorRequired",
+      "category": "usage",
+      "exit": 2,
+      "retryable": false,
+      "safe_context": [
+        "operation"
+      ],
+      "summary": "This operation requires an actor.",
+      "probe_outcome": "actor_required",
+      "context": {
+        "operation": "test.probe"
+      },
+      "detail_retryable": false,
+      "envelope": "{\"schema\":\"assay/v0.1\",\"operation\":\"test.probe\",\"status\":\"error\",\"error\":{\"code\":\"actor_required\",\"message\":\"This operation requires an actor.\",\"field\":null,\"retryable\":false,\"context\":{\"operation\":\"test.probe\"}},\"warnings\":[]}"
+    },
+    {
+      "code": "operation_forbidden",
+      "class": "OperationForbidden",
+      "category": "usage",
+      "exit": 2,
+      "retryable": false,
+      "safe_context": [
+        "operation",
+        "actor_kind",
+        "rule"
+      ],
+      "summary": "The actor is not allowed to perform this operation.",
+      "probe_outcome": "operation_forbidden",
+      "context": {
+        "operation": "test.probe",
+        "actor_kind": "worker",
+        "rule": "human_only"
+      },
+      "detail_retryable": false,
+      "envelope": "{\"schema\":\"assay/v0.1\",\"operation\":\"test.probe\",\"status\":\"error\",\"error\":{\"code\":\"operation_forbidden\",\"message\":\"The actor is not allowed to perform this operation.\",\"field\":null,\"retryable\":false,\"context\":{\"operation\":\"test.probe\",\"actor_kind\":\"worker\",\"rule\":\"human_only\"}},\"warnings\":[]}"
+    },
+    {
+      "code": "independence_violation",
+      "class": "OperationForbidden",
+      "category": "usage",
+      "exit": 2,
+      "retryable": false,
+      "safe_context": [
+        "rule"
+      ],
+      "summary": "The operation would break the required independence between roles.",
+      "probe_outcome": "independence_violation",
+      "context": {
+        "rule": "worker_is_author"
+      },
+      "detail_retryable": false,
+      "envelope": "{\"schema\":\"assay/v0.1\",\"operation\":\"test.probe\",\"status\":\"error\",\"error\":{\"code\":\"independence_violation\",\"message\":\"The operation would break the required independence between roles.\",\"field\":null,\"retryable\":false,\"context\":{\"rule\":\"worker_is_author\"}},\"warnings\":[]}"
+    },
+    {
+      "code": "signature_required",
+      "class": "SignatureError",
+      "category": "usage",
+      "exit": 2,
+      "retryable": false,
+      "safe_context": [
+        "command"
+      ],
+      "summary": "This command requires a signed request.",
+      "probe_outcome": "signature_required",
+      "context": {
+        "command": "resolve"
+      },
+      "detail_retryable": false,
+      "envelope": "{\"schema\":\"assay/v0.1\",\"operation\":\"test.probe\",\"status\":\"error\",\"error\":{\"code\":\"signature_required\",\"message\":\"This command requires a signed request.\",\"field\":null,\"retryable\":false,\"context\":{\"command\":\"resolve\"}},\"warnings\":[]}"
+    },
+    {
+      "code": "signature_missing",
+      "class": "SignatureError",
+      "category": "usage",
+      "exit": 2,
+      "retryable": false,
+      "safe_context": [
+        "command"
+      ],
+      "summary": "A required signature file is missing.",
+      "probe_outcome": "signature_missing",
+      "context": {
+        "command": "task.register"
+      },
+      "detail_retryable": false,
+      "envelope": "{\"schema\":\"assay/v0.1\",\"operation\":\"test.probe\",\"status\":\"error\",\"error\":{\"code\":\"signature_missing\",\"message\":\"A required signature file is missing.\",\"field\":null,\"retryable\":false,\"context\":{\"command\":\"task.register\"}},\"warnings\":[]}"
+    },
+    {
+      "code": "signature_malformed",
+      "class": "SignatureError",
+      "category": "usage",
+      "exit": 2,
+      "retryable": false,
+      "safe_context": [
+        "command"
+      ],
+      "summary": "The signature file is not one signed human request.",
+      "probe_outcome": "signature_malformed",
+      "context": {
+        "command": "task.register"
+      },
+      "detail_retryable": false,
+      "envelope": "{\"schema\":\"assay/v0.1\",\"operation\":\"test.probe\",\"status\":\"error\",\"error\":{\"code\":\"signature_malformed\",\"message\":\"The signature file is not one signed human request.\",\"field\":null,\"retryable\":false,\"context\":{\"command\":\"task.register\"}},\"warnings\":[]}"
+    },
+    {
+      "code": "signature_namespace_mismatch",
+      "class": "SignatureError",
+      "category": "usage",
+      "exit": 2,
+      "retryable": false,
+      "safe_context": [
+        "command"
+      ],
+      "summary": "The signature namespace is not assay.",
+      "probe_outcome": "signature_namespace_mismatch",
+      "context": {
+        "command": "task.register"
+      },
+      "detail_retryable": false,
+      "envelope": "{\"schema\":\"assay/v0.1\",\"operation\":\"test.probe\",\"status\":\"error\",\"error\":{\"code\":\"signature_namespace_mismatch\",\"message\":\"The signature namespace is not assay.\",\"field\":null,\"retryable\":false,\"context\":{\"command\":\"task.register\"}},\"warnings\":[]}"
+    },
+    {
+      "code": "signature_body_mismatch",
+      "class": "SignatureError",
+      "category": "usage",
+      "exit": 2,
+      "retryable": false,
+      "safe_context": [
+        "command"
+      ],
+      "summary": "The signature body does not match the live request.",
+      "probe_outcome": "signature_body_mismatch",
+      "context": {
+        "command": "task.register"
+      },
+      "detail_retryable": false,
+      "envelope": "{\"schema\":\"assay/v0.1\",\"operation\":\"test.probe\",\"status\":\"error\",\"error\":{\"code\":\"signature_body_mismatch\",\"message\":\"The signature body does not match the live request.\",\"field\":null,\"retryable\":false,\"context\":{\"command\":\"task.register\"}},\"warnings\":[]}"
+    },
+    {
+      "code": "signature_workspace_mismatch",
+      "class": "SignatureError",
+      "category": "usage",
+      "exit": 2,
+      "retryable": false,
+      "safe_context": [
+        "command"
+      ],
+      "summary": "The signature is for a different workspace.",
+      "probe_outcome": "signature_workspace_mismatch",
+      "context": {
+        "command": "task.register"
+      },
+      "detail_retryable": false,
+      "envelope": "{\"schema\":\"assay/v0.1\",\"operation\":\"test.probe\",\"status\":\"error\",\"error\":{\"code\":\"signature_workspace_mismatch\",\"message\":\"The signature is for a different workspace.\",\"field\":null,\"retryable\":false,\"context\":{\"command\":\"task.register\"}},\"warnings\":[]}"
+    },
+    {
+      "code": "signature_expired",
+      "class": "SignatureError",
+      "category": "usage",
+      "exit": 2,
+      "retryable": false,
+      "safe_context": [
+        "command"
+      ],
+      "summary": "The signature is outside the allowed time window.",
+      "probe_outcome": "signature_expired",
+      "context": {
+        "command": "task.register"
+      },
+      "detail_retryable": false,
+      "envelope": "{\"schema\":\"assay/v0.1\",\"operation\":\"test.probe\",\"status\":\"error\",\"error\":{\"code\":\"signature_expired\",\"message\":\"The signature is outside the allowed time window.\",\"field\":null,\"retryable\":false,\"context\":{\"command\":\"task.register\"}},\"warnings\":[]}"
+    },
+    {
+      "code": "signature_invalid",
+      "class": "SignatureError",
+      "category": "usage",
+      "exit": 2,
+      "retryable": false,
+      "safe_context": [
+        "command",
+        "reason"
+      ],
+      "summary": "The request signature is not valid.",
+      "probe_outcome": "signature_invalid",
+      "context": {
+        "command": "resolve",
+        "reason": "window"
+      },
+      "detail_retryable": false,
+      "envelope": "{\"schema\":\"assay/v0.1\",\"operation\":\"test.probe\",\"status\":\"error\",\"error\":{\"code\":\"signature_invalid\",\"message\":\"The request signature is not valid.\",\"field\":null,\"retryable\":false,\"context\":{\"command\":\"resolve\",\"reason\":\"window\"}},\"warnings\":[]}"
+    },
+    {
+      "code": "signature_nonce_reused",
+      "class": "SignatureError",
+      "category": "usage",
+      "exit": 2,
+      "retryable": false,
+      "safe_context": [
+        "command"
+      ],
+      "summary": "The request signature nonce was already used.",
+      "probe_outcome": "signature_nonce_reused",
+      "context": {
+        "command": "audit.review"
+      },
+      "detail_retryable": false,
+      "envelope": "{\"schema\":\"assay/v0.1\",\"operation\":\"test.probe\",\"status\":\"error\",\"error\":{\"code\":\"signature_nonce_reused\",\"message\":\"The request signature nonce was already used.\",\"field\":null,\"retryable\":false,\"context\":{\"command\":\"audit.review\"}},\"warnings\":[]}"
+    },
+    {
+      "code": "untrusted_verdict",
+      "class": "TrustFailure",
+      "category": "usage",
+      "exit": 2,
+      "retryable": false,
+      "safe_context": [
+        "verdict_id",
+        "key_id",
+        "reason"
+      ],
+      "summary": "The verdict is not signed by a trusted key.",
+      "probe_outcome": "untrusted_verdict",
+      "context": {
+        "verdict_id": "v-1",
+        "key_id": "key-1",
+        "reason": "key_unknown"
+      },
+      "detail_retryable": false,
+      "envelope": "{\"schema\":\"assay/v0.1\",\"operation\":\"test.probe\",\"status\":\"error\",\"error\":{\"code\":\"untrusted_verdict\",\"message\":\"The verdict is not signed by a trusted key.\",\"field\":null,\"retryable\":false,\"context\":{\"verdict_id\":\"v-1\",\"key_id\":\"key-1\",\"reason\":\"key_unknown\"}},\"warnings\":[]}"
+    },
+    {
+      "code": "trusted_keys_missing",
+      "class": "TrustFailure",
+      "category": "usage",
+      "exit": 2,
+      "retryable": false,
+      "safe_context": [],
+      "summary": "No trusted keys are configured.",
+      "probe_outcome": "trusted_keys_missing",
+      "context": {},
+      "detail_retryable": false,
+      "envelope": "{\"schema\":\"assay/v0.1\",\"operation\":\"test.probe\",\"status\":\"error\",\"error\":{\"code\":\"trusted_keys_missing\",\"message\":\"No trusted keys are configured.\",\"field\":null,\"retryable\":false,\"context\":{}},\"warnings\":[]}"
+    },
+    {
+      "code": "trusted_keys_invalid",
+      "class": "TrustFailure",
+      "category": "usage",
+      "exit": 2,
+      "retryable": false,
+      "safe_context": [
+        "parameter",
+        "line"
+      ],
+      "summary": "The trusted keys file is not valid.",
+      "probe_outcome": "trusted_keys_invalid",
+      "context": {
+        "parameter": "--trusted-keys",
+        "line": 2
+      },
+      "detail_retryable": false,
+      "envelope": "{\"schema\":\"assay/v0.1\",\"operation\":\"test.probe\",\"status\":\"error\",\"error\":{\"code\":\"trusted_keys_invalid\",\"message\":\"The trusted keys file is not valid.\",\"field\":null,\"retryable\":false,\"context\":{\"parameter\":\"--trusted-keys\",\"line\":2}},\"warnings\":[]}"
+    },
+    {
+      "code": "chain_segment_invalid",
+      "class": "TrustFailure",
+      "category": "usage",
+      "exit": 2,
+      "retryable": false,
+      "safe_context": [
+        "verdict_id",
+        "check"
+      ],
+      "summary": "The chain segment does not verify against the verdict.",
+      "probe_outcome": "chain_segment_invalid",
+      "context": {
+        "verdict_id": "v-1",
+        "check": "head_mismatch"
+      },
+      "detail_retryable": false,
+      "envelope": "{\"schema\":\"assay/v0.1\",\"operation\":\"test.probe\",\"status\":\"error\",\"error\":{\"code\":\"chain_segment_invalid\",\"message\":\"The chain segment does not verify against the verdict.\",\"field\":null,\"retryable\":false,\"context\":{\"verdict_id\":\"v-1\",\"check\":\"head_mismatch\"}},\"warnings\":[]}"
+    },
+    {
+      "code": "not_found",
+      "class": "NotFound",
+      "category": "usage",
+      "exit": 2,
+      "retryable": false,
+      "safe_context": [
+        "entity",
+        "id"
+      ],
+      "summary": "The requested entity does not exist.",
+      "probe_outcome": "not_found",
+      "context": {
+        "entity": "task",
+        "id": "acme#42"
+      },
+      "detail_retryable": false,
+      "envelope": "{\"schema\":\"assay/v0.1\",\"operation\":\"test.probe\",\"status\":\"error\",\"error\":{\"code\":\"not_found\",\"message\":\"The requested entity does not exist.\",\"field\":null,\"retryable\":false,\"context\":{\"entity\":\"task\",\"id\":\"acme#42\"}},\"warnings\":[]}"
+    },
+    {
+      "code": "idempotency_conflict",
+      "class": "IdempotencyConflict",
+      "category": "usage",
+      "exit": 2,
+      "retryable": false,
+      "safe_context": [
+        "task_id",
+        "outcome_id",
+        "verdict_id"
+      ],
+      "summary": "A different request was already recorded under the same identifiers.",
+      "probe_outcome": "idempotency_conflict",
+      "context": {
+        "task_id": "acme#42",
+        "outcome_id": "o-1",
+        "verdict_id": "v-1"
+      },
+      "detail_retryable": false,
+      "envelope": "{\"schema\":\"assay/v0.1\",\"operation\":\"test.probe\",\"status\":\"error\",\"error\":{\"code\":\"idempotency_conflict\",\"message\":\"A different request was already recorded under the same identifiers.\",\"field\":null,\"retryable\":false,\"context\":{\"task_id\":\"acme#42\",\"outcome_id\":\"o-1\",\"verdict_id\":\"v-1\"}},\"warnings\":[]}"
+    },
+    {
+      "code": "task_cancelled",
+      "class": "StateConflict",
+      "category": "usage",
+      "exit": 2,
+      "retryable": false,
+      "safe_context": [
+        "task_id"
+      ],
+      "summary": "The task is cancelled.",
+      "probe_outcome": "task_cancelled",
+      "context": {
+        "task_id": "acme#42"
+      },
+      "detail_retryable": false,
+      "envelope": "{\"schema\":\"assay/v0.1\",\"operation\":\"test.probe\",\"status\":\"error\",\"error\":{\"code\":\"task_cancelled\",\"message\":\"The task is cancelled.\",\"field\":null,\"retryable\":false,\"context\":{\"task_id\":\"acme#42\"}},\"warnings\":[]}"
+    },
+    {
+      "code": "record_verdict_exists",
+      "class": "StateConflict",
+      "category": "usage",
+      "exit": 2,
+      "retryable": false,
+      "safe_context": [
+        "task_id",
+        "outcome_id"
+      ],
+      "summary": "The outcome already has a record verdict.",
+      "probe_outcome": "record_verdict_exists",
+      "context": {
+        "task_id": "acme#42",
+        "outcome_id": "o-1"
+      },
+      "detail_retryable": false,
+      "envelope": "{\"schema\":\"assay/v0.1\",\"operation\":\"test.probe\",\"status\":\"error\",\"error\":{\"code\":\"record_verdict_exists\",\"message\":\"The outcome already has a record verdict.\",\"field\":null,\"retryable\":false,\"context\":{\"task_id\":\"acme#42\",\"outcome_id\":\"o-1\"}},\"warnings\":[]}"
+    },
+    {
+      "code": "readback_cancelled",
+      "class": "StateConflict",
+      "category": "usage",
+      "exit": 2,
+      "retryable": false,
+      "safe_context": [
+        "verdict_id"
+      ],
+      "summary": "The readback expectation is cancelled.",
+      "probe_outcome": "readback_cancelled",
+      "context": {
+        "verdict_id": "v-1"
+      },
+      "detail_retryable": false,
+      "envelope": "{\"schema\":\"assay/v0.1\",\"operation\":\"test.probe\",\"status\":\"error\",\"error\":{\"code\":\"readback_cancelled\",\"message\":\"The readback expectation is cancelled.\",\"field\":null,\"retryable\":false,\"context\":{\"verdict_id\":\"v-1\"}},\"warnings\":[]}"
+    },
+    {
+      "code": "readback_already_closed",
+      "class": "StateConflict",
+      "category": "usage",
+      "exit": 2,
+      "retryable": false,
+      "safe_context": [
+        "verdict_id",
+        "state"
+      ],
+      "summary": "The readback expectation is already closed.",
+      "probe_outcome": "readback_already_closed",
+      "context": {
+        "verdict_id": "v-1",
+        "state": "committed"
+      },
+      "detail_retryable": false,
+      "envelope": "{\"schema\":\"assay/v0.1\",\"operation\":\"test.probe\",\"status\":\"error\",\"error\":{\"code\":\"readback_already_closed\",\"message\":\"The readback expectation is already closed.\",\"field\":null,\"retryable\":false,\"context\":{\"verdict_id\":\"v-1\",\"state\":\"committed\"}},\"warnings\":[]}"
+    },
+    {
+      "code": "state_conflict",
+      "class": "StateConflict",
+      "category": "usage",
+      "exit": 2,
+      "retryable": false,
+      "safe_context": [
+        "conflict"
+      ],
+      "summary": "The request conflicts with the current recorded state.",
+      "probe_outcome": "state_conflict",
+      "context": {
+        "conflict": "template_version_mismatch"
+      },
+      "detail_retryable": false,
+      "envelope": "{\"schema\":\"assay/v0.1\",\"operation\":\"test.probe\",\"status\":\"error\",\"error\":{\"code\":\"state_conflict\",\"message\":\"The request conflicts with the current recorded state.\",\"field\":null,\"retryable\":false,\"context\":{\"conflict\":\"template_version_mismatch\"}},\"warnings\":[]}"
+    },
+    {
+      "code": "facade_closed",
+      "class": "StateConflict",
+      "category": "usage",
+      "exit": 2,
+      "retryable": false,
+      "safe_context": [
+        "operation"
+      ],
+      "summary": "The facade is closed.",
+      "probe_outcome": "facade_closed",
+      "context": {
+        "operation": "test.probe"
+      },
+      "detail_retryable": false,
+      "envelope": "{\"schema\":\"assay/v0.1\",\"operation\":\"test.probe\",\"status\":\"error\",\"error\":{\"code\":\"facade_closed\",\"message\":\"The facade is closed.\",\"field\":null,\"retryable\":false,\"context\":{\"operation\":\"test.probe\"}},\"warnings\":[]}"
+    },
+    {
+      "code": "configuration_error",
+      "class": "ConfigurationError",
+      "category": "usage",
+      "exit": 2,
+      "retryable": false,
+      "safe_context": [
+        "key",
+        "reason"
+      ],
+      "summary": "The configuration is not valid.",
+      "probe_outcome": "configuration_error",
+      "context": {
+        "key": "judge.provider",
+        "reason": "unknown_key"
+      },
+      "detail_retryable": false,
+      "envelope": "{\"schema\":\"assay/v0.1\",\"operation\":\"test.probe\",\"status\":\"error\",\"error\":{\"code\":\"configuration_error\",\"message\":\"The configuration is not valid.\",\"field\":null,\"retryable\":false,\"context\":{\"key\":\"judge.provider\",\"reason\":\"unknown_key\"}},\"warnings\":[]}"
+    },
+    {
+      "code": "judge_not_configured",
+      "class": "ConfigurationError",
+      "category": "usage",
+      "exit": 2,
+      "retryable": false,
+      "safe_context": [
+        "criterion_id"
+      ],
+      "summary": "A rubric criterion needs a judge, but no judge provider is configured.",
+      "probe_outcome": "judge_not_configured",
+      "context": {
+        "criterion_id": "c-tone"
+      },
+      "detail_retryable": false,
+      "envelope": "{\"schema\":\"assay/v0.1\",\"operation\":\"test.probe\",\"status\":\"error\",\"error\":{\"code\":\"judge_not_configured\",\"message\":\"A rubric criterion needs a judge, but no judge provider is configured.\",\"field\":null,\"retryable\":false,\"context\":{\"criterion_id\":\"c-tone\"}},\"warnings\":[]}"
+    },
+    {
+      "code": "pack_not_found",
+      "class": "ConfigurationError",
+      "category": "usage",
+      "exit": 2,
+      "retryable": false,
+      "safe_context": [
+        "pack"
+      ],
+      "summary": "The named pack does not exist.",
+      "probe_outcome": "pack_not_found",
+      "context": {
+        "pack": "business-ops"
+      },
+      "detail_retryable": false,
+      "envelope": "{\"schema\":\"assay/v0.1\",\"operation\":\"test.probe\",\"status\":\"error\",\"error\":{\"code\":\"pack_not_found\",\"message\":\"The named pack does not exist.\",\"field\":null,\"retryable\":false,\"context\":{\"pack\":\"business-ops\"}},\"warnings\":[]}"
+    },
+    {
+      "code": "plugin_not_found",
+      "class": "ConfigurationError",
+      "category": "usage",
+      "exit": 2,
+      "retryable": false,
+      "safe_context": [
+        "group",
+        "name"
+      ],
+      "summary": "The named plugin does not exist.",
+      "probe_outcome": "plugin_not_found",
+      "context": {
+        "group": "assay.judges",
+        "name": "acme-judge"
+      },
+      "detail_retryable": false,
+      "envelope": "{\"schema\":\"assay/v0.1\",\"operation\":\"test.probe\",\"status\":\"error\",\"error\":{\"code\":\"plugin_not_found\",\"message\":\"The named plugin does not exist.\",\"field\":null,\"retryable\":false,\"context\":{\"group\":\"assay.judges\",\"name\":\"acme-judge\"}},\"warnings\":[]}"
+    },
+    {
+      "code": "plugin_duplicate",
+      "class": "ConfigurationError",
+      "category": "usage",
+      "exit": 2,
+      "retryable": false,
+      "safe_context": [
+        "group",
+        "name"
+      ],
+      "summary": "Two plugins claim the same name or capability.",
+      "probe_outcome": "plugin_duplicate",
+      "context": {
+        "group": "assay.resolvers",
+        "name": "acme.files"
+      },
+      "detail_retryable": false,
+      "envelope": "{\"schema\":\"assay/v0.1\",\"operation\":\"test.probe\",\"status\":\"error\",\"error\":{\"code\":\"plugin_duplicate\",\"message\":\"Two plugins claim the same name or capability.\",\"field\":null,\"retryable\":false,\"context\":{\"group\":\"assay.resolvers\",\"name\":\"acme.files\"}},\"warnings\":[]}"
+    },
+    {
+      "code": "plugin_invalid",
+      "class": "ConfigurationError",
+      "category": "usage",
+      "exit": 2,
+      "retryable": false,
+      "safe_context": [
+        "group",
+        "name",
+        "reason"
+      ],
+      "summary": "A plugin is not valid.",
+      "probe_outcome": "plugin_invalid",
+      "context": {
+        "group": "assay.extractors",
+        "name": "acme_csv",
+        "reason": "protocol"
+      },
+      "detail_retryable": false,
+      "envelope": "{\"schema\":\"assay/v0.1\",\"operation\":\"test.probe\",\"status\":\"error\",\"error\":{\"code\":\"plugin_invalid\",\"message\":\"A plugin is not valid.\",\"field\":null,\"retryable\":false,\"context\":{\"group\":\"assay.extractors\",\"name\":\"acme_csv\",\"reason\":\"protocol\"}},\"warnings\":[]}"
+    },
+    {
+      "code": "template_author_unavailable",
+      "class": "ConfigurationError",
+      "category": "usage",
+      "exit": 2,
+      "retryable": false,
+      "safe_context": [
+        "reason"
+      ],
+      "summary": "The template author could not be determined.",
+      "probe_outcome": "template_author_unavailable",
+      "context": {
+        "reason": "shallow_history"
+      },
+      "detail_retryable": false,
+      "envelope": "{\"schema\":\"assay/v0.1\",\"operation\":\"test.probe\",\"status\":\"error\",\"error\":{\"code\":\"template_author_unavailable\",\"message\":\"The template author could not be determined.\",\"field\":null,\"retryable\":false,\"context\":{\"reason\":\"shallow_history\"}},\"warnings\":[]}"
+    },
+    {
+      "code": "assessment_failed",
+      "class": "AssessmentFailure",
+      "category": "runtime",
+      "exit": 1,
+      "retryable": "cause",
+      "safe_context": [
+        "task_id",
+        "outcome_id",
+        "gate",
+        "criterion_id",
+        "cause",
+        "attempts",
+        "failed_outcomes"
+      ],
+      "summary": "The assessment failed and no verdict was issued.",
+      "probe_outcome": "assessment_failed",
+      "context": {
+        "task_id": "acme#42",
+        "outcome_id": "o-1",
+        "gate": 2,
+        "criterion_id": "c-tone",
+        "cause": "judge_timeout",
+        "attempts": 3,
+        "failed_outcomes": [
+          "o-1",
+          "o-2"
+        ]
+      },
+      "detail_retryable": true,
+      "envelope": "{\"schema\":\"assay/v0.1\",\"operation\":\"test.probe\",\"status\":\"error\",\"error\":{\"code\":\"assessment_failed\",\"message\":\"The assessment failed and no verdict was issued.\",\"field\":null,\"retryable\":true,\"context\":{\"task_id\":\"acme#42\",\"outcome_id\":\"o-1\",\"gate\":2,\"criterion_id\":\"c-tone\",\"cause\":\"judge_timeout\",\"attempts\":3,\"failed_outcomes\":[\"o-1\",\"o-2\"]}},\"warnings\":[]}"
+    },
+    {
+      "code": "dependency_failure",
+      "class": "DependencyFailure",
+      "category": "runtime",
+      "exit": 1,
+      "retryable": "cause",
+      "safe_context": [
+        "cause",
+        "scheme",
+        "resolver"
+      ],
+      "summary": "A dependency failed.",
+      "probe_outcome": "dependency_failure",
+      "context": {
+        "cause": "resolver_unavailable",
+        "scheme": "https",
+        "resolver": "https"
+      },
+      "detail_retryable": false,
+      "envelope": "{\"schema\":\"assay/v0.1\",\"operation\":\"test.probe\",\"status\":\"error\",\"error\":{\"code\":\"dependency_failure\",\"message\":\"A dependency failed.\",\"field\":null,\"retryable\":false,\"context\":{\"cause\":\"resolver_unavailable\",\"scheme\":\"https\",\"resolver\":\"https\"}},\"warnings\":[]}"
+    },
+    {
+      "code": "store_busy",
+      "class": "StoreFailure",
+      "category": "runtime",
+      "exit": 1,
+      "retryable": true,
+      "safe_context": [
+        "busy_timeout_ms"
+      ],
+      "summary": "The store is busy.",
+      "probe_outcome": "store_busy",
+      "context": {
+        "busy_timeout_ms": 5000
+      },
+      "detail_retryable": true,
+      "envelope": "{\"schema\":\"assay/v0.1\",\"operation\":\"test.probe\",\"status\":\"error\",\"error\":{\"code\":\"store_busy\",\"message\":\"The store is busy.\",\"field\":null,\"retryable\":true,\"context\":{\"busy_timeout_ms\":5000}},\"warnings\":[]}"
+    },
+    {
+      "code": "store_failure",
+      "class": "StoreFailure",
+      "category": "runtime",
+      "exit": 1,
+      "retryable": false,
+      "safe_context": [
+        "reason"
+      ],
+      "summary": "The store failed.",
+      "probe_outcome": "store_failure",
+      "context": {
+        "reason": "disk_full"
+      },
+      "detail_retryable": false,
+      "envelope": "{\"schema\":\"assay/v0.1\",\"operation\":\"test.probe\",\"status\":\"error\",\"error\":{\"code\":\"store_failure\",\"message\":\"The store failed.\",\"field\":null,\"retryable\":false,\"context\":{\"reason\":\"disk_full\"}},\"warnings\":[]}"
+    },
+    {
+      "code": "integrity_failure",
+      "class": "IntegrityFailure",
+      "category": "runtime",
+      "exit": 1,
+      "retryable": false,
+      "safe_context": [
+        "check",
+        "seq"
+      ],
+      "summary": "A local integrity check failed.",
+      "probe_outcome": "integrity_failure",
+      "context": {
+        "check": "hash_chain",
+        "seq": 17
+      },
+      "detail_retryable": false,
+      "envelope": "{\"schema\":\"assay/v0.1\",\"operation\":\"test.probe\",\"status\":\"error\",\"error\":{\"code\":\"integrity_failure\",\"message\":\"A local integrity check failed.\",\"field\":null,\"retryable\":false,\"context\":{\"check\":\"hash_chain\",\"seq\":17}},\"warnings\":[]}"
+    },
+    {
+      "code": "compiled_artifact_corrupt",
+      "class": "IntegrityFailure",
+      "category": "runtime",
+      "exit": 1,
+      "retryable": false,
+      "safe_context": [
+        "task_id",
+        "dod_version",
+        "artifact_digest"
+      ],
+      "summary": "A compiled assertion artifact is corrupt.",
+      "probe_outcome": "compiled_artifact_corrupt",
+      "context": {
+        "task_id": "acme#42",
+        "dod_version": 2,
+        "artifact_digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      },
+      "detail_retryable": false,
+      "envelope": "{\"schema\":\"assay/v0.1\",\"operation\":\"test.probe\",\"status\":\"error\",\"error\":{\"code\":\"compiled_artifact_corrupt\",\"message\":\"A compiled assertion artifact is corrupt.\",\"field\":null,\"retryable\":false,\"context\":{\"task_id\":\"acme#42\",\"dod_version\":2,\"artifact_digest\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\"}},\"warnings\":[]}"
+    },
+    {
+      "code": "compiled_artifact_digest_mismatch",
+      "class": "IntegrityFailure",
+      "category": "runtime",
+      "exit": 1,
+      "retryable": false,
+      "safe_context": [
+        "task_id",
+        "dod_version",
+        "artifact_digest"
+      ],
+      "summary": "A compiled assertion artifact does not match its digest.",
+      "probe_outcome": "compiled_artifact_digest_mismatch",
+      "context": {
+        "task_id": "acme#42",
+        "dod_version": 2,
+        "artifact_digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      },
+      "detail_retryable": false,
+      "envelope": "{\"schema\":\"assay/v0.1\",\"operation\":\"test.probe\",\"status\":\"error\",\"error\":{\"code\":\"compiled_artifact_digest_mismatch\",\"message\":\"A compiled assertion artifact does not match its digest.\",\"field\":null,\"retryable\":false,\"context\":{\"task_id\":\"acme#42\",\"dod_version\":2,\"artifact_digest\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\"}},\"warnings\":[]}"
+    },
+    {
+      "code": "compiled_type_environment_mismatch",
+      "class": "IntegrityFailure",
+      "category": "runtime",
+      "exit": 1,
+      "retryable": false,
+      "safe_context": [
+        "task_id",
+        "dod_version",
+        "artifact_digest"
+      ],
+      "summary": "A compiled assertion artifact does not match its type environment.",
+      "probe_outcome": "compiled_type_environment_mismatch",
+      "context": {
+        "task_id": "acme#42",
+        "dod_version": 2,
+        "artifact_digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      },
+      "detail_retryable": false,
+      "envelope": "{\"schema\":\"assay/v0.1\",\"operation\":\"test.probe\",\"status\":\"error\",\"error\":{\"code\":\"compiled_type_environment_mismatch\",\"message\":\"A compiled assertion artifact does not match its type environment.\",\"field\":null,\"retryable\":false,\"context\":{\"task_id\":\"acme#42\",\"dod_version\":2,\"artifact_digest\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\"}},\"warnings\":[]}"
+    },
+    {
+      "code": "compiled_contract_invalid",
+      "class": "IntegrityFailure",
+      "category": "runtime",
+      "exit": 1,
+      "retryable": false,
+      "safe_context": [
+        "task_id",
+        "dod_version"
+      ],
+      "summary": "A compiled contract is not valid.",
+      "probe_outcome": "compiled_contract_invalid",
+      "context": {
+        "task_id": "acme#42",
+        "dod_version": 2
+      },
+      "detail_retryable": false,
+      "envelope": "{\"schema\":\"assay/v0.1\",\"operation\":\"test.probe\",\"status\":\"error\",\"error\":{\"code\":\"compiled_contract_invalid\",\"message\":\"A compiled contract is not valid.\",\"field\":null,\"retryable\":false,\"context\":{\"task_id\":\"acme#42\",\"dod_version\":2}},\"warnings\":[]}"
+    },
+    {
+      "code": "compiled_recompile_mismatch",
+      "class": "IntegrityFailure",
+      "category": "runtime",
+      "exit": 1,
+      "retryable": false,
+      "safe_context": [
+        "task_id",
+        "dod_version",
+        "artifact_digest",
+        "runner"
+      ],
+      "summary": "A recompiled assertion does not match the persisted artifact.",
+      "probe_outcome": "compiled_recompile_mismatch",
+      "context": {
+        "task_id": "acme#42",
+        "dod_version": 2,
+        "artifact_digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "runner": "cel-python"
+      },
+      "detail_retryable": false,
+      "envelope": "{\"schema\":\"assay/v0.1\",\"operation\":\"test.probe\",\"status\":\"error\",\"error\":{\"code\":\"compiled_recompile_mismatch\",\"message\":\"A recompiled assertion does not match the persisted artifact.\",\"field\":null,\"retryable\":false,\"context\":{\"task_id\":\"acme#42\",\"dod_version\":2,\"artifact_digest\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"runner\":\"cel-python\"}},\"warnings\":[]}"
+    },
+    {
+      "code": "compiled_artifact_unsupported",
+      "class": "RuntimeConfigurationFailure",
+      "category": "runtime",
+      "exit": 1,
+      "retryable": false,
+      "safe_context": [
+        "task_id",
+        "dod_version",
+        "artifact_digest",
+        "runner"
+      ],
+      "summary": "The configured check runner cannot execute a persisted assertion artifact.",
+      "probe_outcome": "compiled_artifact_unsupported",
+      "context": {
+        "task_id": "acme#42",
+        "dod_version": 2,
+        "artifact_digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "runner": "cel-expr-python"
+      },
+      "detail_retryable": false,
+      "envelope": "{\"schema\":\"assay/v0.1\",\"operation\":\"test.probe\",\"status\":\"error\",\"error\":{\"code\":\"compiled_artifact_unsupported\",\"message\":\"The configured check runner cannot execute a persisted assertion artifact.\",\"field\":null,\"retryable\":false,\"context\":{\"task_id\":\"acme#42\",\"dod_version\":2,\"artifact_digest\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"runner\":\"cel-expr-python\"}},\"warnings\":[]}"
+    },
+    {
+      "code": "compiled_artifact_version_unsupported",
+      "class": "RuntimeConfigurationFailure",
+      "category": "runtime",
+      "exit": 1,
+      "retryable": false,
+      "safe_context": [
+        "task_id",
+        "dod_version",
+        "runner"
+      ],
+      "summary": "The configured check runner does not support the artifact version.",
+      "probe_outcome": "compiled_artifact_version_unsupported",
+      "context": {
+        "task_id": "acme#42",
+        "dod_version": 2,
+        "runner": "cel-expr-python"
+      },
+      "detail_retryable": false,
+      "envelope": "{\"schema\":\"assay/v0.1\",\"operation\":\"test.probe\",\"status\":\"error\",\"error\":{\"code\":\"compiled_artifact_version_unsupported\",\"message\":\"The configured check runner does not support the artifact version.\",\"field\":null,\"retryable\":false,\"context\":{\"task_id\":\"acme#42\",\"dod_version\":2,\"runner\":\"cel-expr-python\"}},\"warnings\":[]}"
+    },
+    {
+      "code": "compiled_profile_unsupported",
+      "class": "RuntimeConfigurationFailure",
+      "category": "runtime",
+      "exit": 1,
+      "retryable": false,
+      "safe_context": [
+        "task_id",
+        "dod_version",
+        "runner"
+      ],
+      "summary": "The configured check runner does not support the CEL profile.",
+      "probe_outcome": "compiled_profile_unsupported",
+      "context": {
+        "task_id": "acme#42",
+        "dod_version": 2,
+        "runner": "cel-expr-python"
+      },
+      "detail_retryable": false,
+      "envelope": "{\"schema\":\"assay/v0.1\",\"operation\":\"test.probe\",\"status\":\"error\",\"error\":{\"code\":\"compiled_profile_unsupported\",\"message\":\"The configured check runner does not support the CEL profile.\",\"field\":null,\"retryable\":false,\"context\":{\"task_id\":\"acme#42\",\"dod_version\":2,\"runner\":\"cel-expr-python\"}},\"warnings\":[]}"
+    },
+    {
+      "code": "key_permissions",
+      "class": "RuntimeConfigurationFailure",
+      "category": "runtime",
+      "exit": 1,
+      "retryable": false,
+      "safe_context": [
+        "key_id"
+      ],
+      "summary": "The signing key file permissions are too open.",
+      "probe_outcome": "key_permissions",
+      "context": {
+        "key_id": "key-1"
+      },
+      "detail_retryable": false,
+      "envelope": "{\"schema\":\"assay/v0.1\",\"operation\":\"test.probe\",\"status\":\"error\",\"error\":{\"code\":\"key_permissions\",\"message\":\"The signing key file permissions are too open.\",\"field\":null,\"retryable\":false,\"context\":{\"key_id\":\"key-1\"}},\"warnings\":[]}"
+    },
+    {
+      "code": "signer_unavailable",
+      "class": "RuntimeConfigurationFailure",
+      "category": "runtime",
+      "exit": 1,
+      "retryable": false,
+      "safe_context": [
+        "backend",
+        "reason"
+      ],
+      "summary": "The signer is unavailable.",
+      "probe_outcome": "signer_unavailable",
+      "context": {
+        "backend": "keyring",
+        "reason": "locked"
+      },
+      "detail_retryable": false,
+      "envelope": "{\"schema\":\"assay/v0.1\",\"operation\":\"test.probe\",\"status\":\"error\",\"error\":{\"code\":\"signer_unavailable\",\"message\":\"The signer is unavailable.\",\"field\":null,\"retryable\":false,\"context\":{\"backend\":\"keyring\",\"reason\":\"locked\"}},\"warnings\":[]}"
+    },
+    {
+      "code": "plugin_failure",
+      "class": "PluginFailure",
+      "category": "runtime",
+      "exit": 1,
+      "retryable": false,
+      "safe_context": [
+        "group",
+        "name",
+        "method",
+        "exception_type"
+      ],
+      "summary": "A plugin raised an unexpected error.",
+      "probe_outcome": "plugin_failure",
+      "context": {
+        "group": "assay.resolvers",
+        "name": "acme.files",
+        "method": "resolve",
+        "exception_type": "RuntimeError"
+      },
+      "detail_retryable": false,
+      "envelope": "{\"schema\":\"assay/v0.1\",\"operation\":\"test.probe\",\"status\":\"error\",\"error\":{\"code\":\"plugin_failure\",\"message\":\"A plugin raised an unexpected error.\",\"field\":null,\"retryable\":false,\"context\":{\"group\":\"assay.resolvers\",\"name\":\"acme.files\",\"method\":\"resolve\",\"exception_type\":\"RuntimeError\"}},\"warnings\":[]}"
+    },
+    {
+      "code": "canonicalization_failed",
+      "class": "InternalError",
+      "category": "runtime",
+      "exit": 1,
+      "retryable": false,
+      "safe_context": [
+        "record_type"
+      ],
+      "summary": "An internal record could not be canonicalized.",
+      "probe_outcome": "canonicalization_failed",
+      "context": {
+        "record_type": "verdict"
+      },
+      "detail_retryable": false,
+      "envelope": "{\"schema\":\"assay/v0.1\",\"operation\":\"test.probe\",\"status\":\"error\",\"error\":{\"code\":\"canonicalization_failed\",\"message\":\"An internal record could not be canonicalized.\",\"field\":null,\"retryable\":false,\"context\":{\"record_type\":\"verdict\"}},\"warnings\":[]}"
+    },
+    {
+      "code": "activation_contract_invalid",
+      "class": "InternalError",
+      "category": "runtime",
+      "exit": 1,
+      "retryable": false,
+      "safe_context": [
+        "task_id",
+        "dod_version"
+      ],
+      "summary": "An assertion activation does not match its compiled contract.",
+      "probe_outcome": "activation_contract_invalid",
+      "context": {
+        "task_id": "acme#42",
+        "dod_version": 2
+      },
+      "detail_retryable": false,
+      "envelope": "{\"schema\":\"assay/v0.1\",\"operation\":\"test.probe\",\"status\":\"error\",\"error\":{\"code\":\"activation_contract_invalid\",\"message\":\"An assertion activation does not match its compiled contract.\",\"field\":null,\"retryable\":false,\"context\":{\"task_id\":\"acme#42\",\"dod_version\":2}},\"warnings\":[]}"
+    },
+    {
+      "code": "shared_fetch_closed",
+      "class": "InternalError",
+      "category": "runtime",
+      "exit": 1,
+      "retryable": false,
+      "safe_context": [],
+      "summary": "An operation-scoped fetch cache was used after it closed.",
+      "probe_outcome": "shared_fetch_closed",
+      "context": {},
+      "detail_retryable": false,
+      "envelope": "{\"schema\":\"assay/v0.1\",\"operation\":\"test.probe\",\"status\":\"error\",\"error\":{\"code\":\"shared_fetch_closed\",\"message\":\"An operation-scoped fetch cache was used after it closed.\",\"field\":null,\"retryable\":false,\"context\":{}},\"warnings\":[]}"
+    },
+    {
+      "code": "shared_fetch_scope_mismatch",
+      "class": "InternalError",
+      "category": "runtime",
+      "exit": 1,
+      "retryable": false,
+      "safe_context": [],
+      "summary": "An operation-scoped fetch cache was used outside its operation.",
+      "probe_outcome": "shared_fetch_scope_mismatch",
+      "context": {},
+      "detail_retryable": false,
+      "envelope": "{\"schema\":\"assay/v0.1\",\"operation\":\"test.probe\",\"status\":\"error\",\"error\":{\"code\":\"shared_fetch_scope_mismatch\",\"message\":\"An operation-scoped fetch cache was used outside its operation.\",\"field\":null,\"retryable\":false,\"context\":{}},\"warnings\":[]}"
+    },
+    {
+      "code": "internal_error",
+      "class": "InternalError",
+      "category": "runtime",
+      "exit": 1,
+      "retryable": false,
+      "safe_context": [
+        "exception_type"
+      ],
+      "summary": "Assay hit an internal error.",
+      "probe_outcome": "internal_error",
+      "context": {
+        "exception_type": "RuntimeError"
+      },
+      "detail_retryable": false,
+      "envelope": "{\"schema\":\"assay/v0.1\",\"operation\":\"test.probe\",\"status\":\"error\",\"error\":{\"code\":\"internal_error\",\"message\":\"Assay hit an internal error.\",\"field\":null,\"retryable\":false,\"context\":{\"exception_type\":\"RuntimeError\"}},\"warnings\":[]}"
+    },
+    {
+      "code": "interrupted",
+      "class": "ProcessFailure",
+      "category": "runtime",
+      "exit": 1,
+      "retryable": true,
+      "safe_context": [],
+      "summary": "The operation was interrupted.",
+      "probe_outcome": "interrupted",
+      "context": {},
+      "detail_retryable": true,
+      "envelope": "{\"schema\":\"assay/v0.1\",\"operation\":\"test.probe\",\"status\":\"error\",\"error\":{\"code\":\"interrupted\",\"message\":\"The operation was interrupted.\",\"field\":null,\"retryable\":true,\"context\":{}},\"warnings\":[]}"
+    },
+    {
+      "code": "output_failure",
+      "class": "ProcessFailure",
+      "category": "runtime",
+      "exit": 1,
+      "retryable": false,
+      "safe_context": [
+        "stream"
+      ],
+      "summary": "The result could not be written.",
+      "probe_outcome": "output_failure",
+      "context": {
+        "stream": "stdout"
+      },
+      "detail_retryable": false,
+      "envelope": "{\"schema\":\"assay/v0.1\",\"operation\":\"test.probe\",\"status\":\"error\",\"error\":{\"code\":\"output_failure\",\"message\":\"The result could not be written.\",\"field\":null,\"retryable\":false,\"context\":{\"stream\":\"stdout\"}},\"warnings\":[]}"
+    },
+    {
+      "code": "decision_rejected",
+      "class": "DecisionError",
+      "category": "decision",
+      "exit": 10,
+      "retryable": false,
+      "safe_context": [],
+      "summary": "The outcome was rejected.",
+      "probe_outcome": "rejected",
+      "envelope": "{\"schema\":\"assay/v0.1\",\"operation\":\"test.probe\",\"status\":\"decision\",\"data\":{\"outcome\":\"rejected\",\"actor\":{\"kind\":\"orchestrator\",\"id\":\"host\"},\"note\":\"\"},\"decision\":\"rejected\",\"warnings\":[]}"
+    },
+    {
+      "code": "decision_escalated",
+      "class": "DecisionError",
+      "category": "decision",
+      "exit": 20,
+      "retryable": false,
+      "safe_context": [],
+      "summary": "The outcome was escalated for human review.",
+      "probe_outcome": "escalated",
+      "envelope": "{\"schema\":\"assay/v0.1\",\"operation\":\"test.probe\",\"status\":\"decision\",\"data\":{\"outcome\":\"escalated\",\"actor\":{\"kind\":\"orchestrator\",\"id\":\"host\"},\"note\":\"\"},\"decision\":\"escalated\",\"warnings\":[]}"
+    }
+  ]
+}

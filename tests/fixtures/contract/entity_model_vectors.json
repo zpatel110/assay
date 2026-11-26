@@ -1,0 +1,453 @@
+{
+  "criterion": [
+    {
+      "id": "deterministic",
+      "valid": true,
+      "value": {
+        "id": "tests",
+        "check": "deterministic",
+        "assert": "report.failures == 0"
+      }
+    },
+    {
+      "id": "deterministic_missing_assert",
+      "valid": false,
+      "value": {
+        "id": "tests",
+        "check": "deterministic"
+      }
+    },
+    {
+      "id": "rubric",
+      "valid": true,
+      "value": {
+        "id": "quality",
+        "check": "rubric",
+        "rubric": "Assess the quality.",
+        "threshold": 8000
+      }
+    },
+    {
+      "id": "rubric_with_assert",
+      "valid": false,
+      "value": {
+        "id": "quality",
+        "check": "rubric",
+        "assert": "true",
+        "rubric": "Assess the quality.",
+        "threshold": 8000
+      }
+    },
+    {
+      "id": "human",
+      "valid": true,
+      "value": {
+        "id": "approval",
+        "check": "human"
+      }
+    },
+    {
+      "id": "custom_runner",
+      "valid": true,
+      "value": {
+        "id": "custom",
+        "check": "deterministic",
+        "runner": "acme.runner",
+        "runner_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      }
+    },
+    {
+      "id": "custom_runner_without_digest",
+      "valid": false,
+      "value": {
+        "id": "custom",
+        "check": "deterministic",
+        "runner": "acme.runner"
+      }
+    }
+  ],
+  "escalation": [
+    {
+      "id": "criterion",
+      "valid": true,
+      "value": {
+        "schema": "assay/v0.1",
+        "escalation_id": "01ARZ3NDEKTSV4RRFFQ69G5FAV",
+        "task_id": "task-1",
+        "outcome_id": "outcome-1",
+        "verdict_id": "01ARZ3NDEKTSV4RRFFQ69G5FAW",
+        "criterion_id": "approval",
+        "trigger": null,
+        "options": ["accept", "reject"],
+        "deadline": "2026-11-16T08:00:00Z",
+        "default": "reject",
+        "opened_at": "2026-11-15T08:00:00Z",
+        "reopens": null,
+        "state": "open",
+        "resolution": null
+      }
+    },
+    {
+      "id": "criterion_and_trigger",
+      "valid": false,
+      "value": {
+        "schema": "assay/v0.1",
+        "escalation_id": "01ARZ3NDEKTSV4RRFFQ69G5FAV",
+        "task_id": "task-1",
+        "outcome_id": "outcome-1",
+        "verdict_id": "01ARZ3NDEKTSV4RRFFQ69G5FAW",
+        "criterion_id": "approval",
+        "trigger": "binding",
+        "options": ["accept", "reject"],
+        "deadline": "2026-11-16T08:00:00Z",
+        "default": "reject",
+        "opened_at": "2026-11-15T08:00:00Z",
+        "reopens": null,
+        "state": "open",
+        "resolution": null
+      }
+    },
+    {
+      "id": "assessment_failure_without_verdict",
+      "valid": true,
+      "value": {
+        "schema": "assay/v0.1",
+        "escalation_id": "01ARZ3NDEKTSV4RRFFQ69G5FAV",
+        "task_id": "task-1",
+        "outcome_id": "outcome-1",
+        "verdict_id": null,
+        "criterion_id": null,
+        "trigger": "assessment_failed",
+        "options": ["hold"],
+        "deadline": "2026-11-16T08:00:00Z",
+        "default": "hold",
+        "opened_at": "2026-11-15T08:00:00Z",
+        "reopens": null,
+        "state": "open",
+        "resolution": null
+      }
+    },
+    {
+      "id": "binding_without_verdict",
+      "valid": false,
+      "value": {
+        "schema": "assay/v0.1",
+        "escalation_id": "01ARZ3NDEKTSV4RRFFQ69G5FAV",
+        "task_id": "task-1",
+        "outcome_id": "outcome-1",
+        "verdict_id": null,
+        "criterion_id": null,
+        "trigger": "binding",
+        "options": ["accept", "reject"],
+        "deadline": "2026-11-16T08:00:00Z",
+        "default": "reject",
+        "opened_at": "2026-11-15T08:00:00Z",
+        "reopens": null,
+        "state": "open",
+        "resolution": null
+      }
+    },
+    {
+      "id": "resolved_with_resolution",
+      "valid": true,
+      "value": {
+        "schema": "assay/v0.1",
+        "escalation_id": "01ARZ3NDEKTSV4RRFFQ69G5FAV",
+        "task_id": "task-1",
+        "outcome_id": "outcome-1",
+        "verdict_id": "01ARZ3NDEKTSV4RRFFQ69G5FAW",
+        "criterion_id": "approval",
+        "trigger": null,
+        "options": ["accept", "reject"],
+        "deadline": "2026-11-16T08:00:00Z",
+        "default": "reject",
+        "opened_at": "2026-11-15T08:00:00Z",
+        "reopens": null,
+        "state": "resolved",
+        "resolution": {
+          "actor": {"kind": "human", "id": "reviewer"},
+          "decision": "accept",
+          "reason": "Evidence is sufficient.",
+          "at": "2026-11-15T09:00:00Z"
+        }
+      }
+    },
+    {
+      "id": "resolved_without_resolution",
+      "valid": false,
+      "value": {
+        "schema": "assay/v0.1",
+        "escalation_id": "01ARZ3NDEKTSV4RRFFQ69G5FAV",
+        "task_id": "task-1",
+        "outcome_id": "outcome-1",
+        "verdict_id": "01ARZ3NDEKTSV4RRFFQ69G5FAW",
+        "criterion_id": "approval",
+        "trigger": null,
+        "options": ["accept", "reject"],
+        "deadline": "2026-11-16T08:00:00Z",
+        "default": "reject",
+        "opened_at": "2026-11-15T08:00:00Z",
+        "reopens": null,
+        "state": "resolved",
+        "resolution": null
+      }
+    },
+    {
+      "id": "open_with_resolution",
+      "valid": false,
+      "value": {
+        "schema": "assay/v0.1",
+        "escalation_id": "01ARZ3NDEKTSV4RRFFQ69G5FAV",
+        "task_id": "task-1",
+        "outcome_id": "outcome-1",
+        "verdict_id": "01ARZ3NDEKTSV4RRFFQ69G5FAW",
+        "criterion_id": "approval",
+        "trigger": null,
+        "options": ["accept", "reject"],
+        "deadline": "2026-11-16T08:00:00Z",
+        "default": "reject",
+        "opened_at": "2026-11-15T08:00:00Z",
+        "reopens": null,
+        "state": "open",
+        "resolution": {
+          "actor": {"kind": "human", "id": "reviewer"},
+          "decision": "accept",
+          "reason": "Evidence is sufficient.",
+          "at": "2026-11-15T09:00:00Z"
+        }
+      }
+    },
+    {
+      "id": "expired_with_deadline_default",
+      "valid": true,
+      "value": {
+        "schema": "assay/v0.1",
+        "escalation_id": "01ARZ3NDEKTSV4RRFFQ69G5FAV",
+        "task_id": "task-1",
+        "outcome_id": "outcome-1",
+        "verdict_id": "01ARZ3NDEKTSV4RRFFQ69G5FAW",
+        "criterion_id": "approval",
+        "trigger": null,
+        "options": ["accept", "reject"],
+        "deadline": "2026-11-16T08:00:00Z",
+        "default": "reject",
+        "opened_at": "2026-11-15T08:00:00Z",
+        "reopens": null,
+        "state": "expired",
+        "resolution": {
+          "actor": {"kind": "assay", "id": "deadline-sweeper"},
+          "decision": "reject",
+          "reason": "deadline_default",
+          "at": "2026-11-16T08:00:00Z"
+        }
+      }
+    },
+    {
+      "id": "expired_with_human_resolution",
+      "valid": false,
+      "value": {
+        "schema": "assay/v0.1",
+        "escalation_id": "01ARZ3NDEKTSV4RRFFQ69G5FAV",
+        "task_id": "task-1",
+        "outcome_id": "outcome-1",
+        "verdict_id": "01ARZ3NDEKTSV4RRFFQ69G5FAW",
+        "criterion_id": "approval",
+        "trigger": null,
+        "options": ["accept", "reject"],
+        "deadline": "2026-11-16T08:00:00Z",
+        "default": "reject",
+        "opened_at": "2026-11-15T08:00:00Z",
+        "reopens": null,
+        "state": "expired",
+        "resolution": {
+          "actor": {"kind": "human", "id": "reviewer"},
+          "decision": "reject",
+          "reason": "deadline_default",
+          "at": "2026-11-16T08:00:00Z"
+        }
+      }
+    },
+    {
+      "id": "expired_without_resolution",
+      "valid": false,
+      "value": {
+        "schema": "assay/v0.1",
+        "escalation_id": "01ARZ3NDEKTSV4RRFFQ69G5FAV",
+        "task_id": "task-1",
+        "outcome_id": "outcome-1",
+        "verdict_id": "01ARZ3NDEKTSV4RRFFQ69G5FAW",
+        "criterion_id": "approval",
+        "trigger": null,
+        "options": ["accept", "reject"],
+        "deadline": "2026-11-16T08:00:00Z",
+        "default": "reject",
+        "opened_at": "2026-11-15T08:00:00Z",
+        "reopens": null,
+        "state": "expired",
+        "resolution": null
+      }
+    },
+    {
+      "id": "expired_with_non_default_decision",
+      "valid": false,
+      "value": {
+        "schema": "assay/v0.1",
+        "escalation_id": "01ARZ3NDEKTSV4RRFFQ69G5FAV",
+        "task_id": "task-1",
+        "outcome_id": "outcome-1",
+        "verdict_id": "01ARZ3NDEKTSV4RRFFQ69G5FAW",
+        "criterion_id": "approval",
+        "trigger": null,
+        "options": ["accept", "reject", "hold"],
+        "deadline": "2026-11-16T08:00:00Z",
+        "default": "hold",
+        "opened_at": "2026-11-15T08:00:00Z",
+        "reopens": null,
+        "state": "expired",
+        "resolution": {
+          "actor": {"kind": "assay", "id": "deadline-sweeper"},
+          "decision": "reject",
+          "reason": "deadline_default",
+          "at": "2026-11-16T08:00:00Z"
+        }
+      }
+    },
+    {
+      "id": "cancelled_with_resolution",
+      "valid": false,
+      "value": {
+        "schema": "assay/v0.1",
+        "escalation_id": "01ARZ3NDEKTSV4RRFFQ69G5FAV",
+        "task_id": "task-1",
+        "outcome_id": "outcome-1",
+        "verdict_id": "01ARZ3NDEKTSV4RRFFQ69G5FAW",
+        "criterion_id": "approval",
+        "trigger": null,
+        "options": ["accept", "reject"],
+        "deadline": "2026-11-16T08:00:00Z",
+        "default": "reject",
+        "opened_at": "2026-11-15T08:00:00Z",
+        "reopens": null,
+        "state": "cancelled",
+        "resolution": {
+          "actor": {"kind": "human", "id": "reviewer"},
+          "decision": "reject",
+          "reason": "Task cancelled.",
+          "at": "2026-11-15T09:00:00Z"
+        }
+      }
+    },
+    {
+      "id": "reopens_self",
+      "valid": false,
+      "value": {
+        "schema": "assay/v0.1",
+        "escalation_id": "01ARZ3NDEKTSV4RRFFQ69G5FAV",
+        "task_id": "task-1",
+        "outcome_id": "outcome-1",
+        "verdict_id": "01ARZ3NDEKTSV4RRFFQ69G5FAW",
+        "criterion_id": "approval",
+        "trigger": null,
+        "options": ["accept", "reject"],
+        "deadline": "2026-11-16T08:00:00Z",
+        "default": "reject",
+        "opened_at": "2026-11-15T08:00:00Z",
+        "reopens": "01ARZ3NDEKTSV4RRFFQ69G5FAV",
+        "state": "open",
+        "resolution": null
+      }
+    }
+  ],
+  "evidence_item": [
+    {
+      "id": "failed_undeclared",
+      "valid": true,
+      "value": {
+        "name": "report",
+        "media_type": "application/json",
+        "ref": "file:missing-report.json",
+        "inline": null,
+        "fetch_state": "failed",
+        "sha256": null,
+        "size": null,
+        "producer": null,
+        "produced_at": null,
+        "produced_at_source": null,
+        "state": "computed",
+        "source_match": "undeclared",
+        "mutable": false,
+        "snapshot": null,
+        "extract_error": null,
+        "fetch_error": {
+          "code": "source_missing",
+          "message": "Evidence source is missing.",
+          "retryable": false
+        },
+        "source_drift": "not_checked",
+        "producer_unpinned": false
+      }
+    }
+  ],
+  "audit_review": [
+    {
+      "id": "pending",
+      "valid": true,
+      "value": {
+        "schema": "assay/v0.1",
+        "audit_id": "01ARZ3NDEKTSV4RRFFQ69G5FAV",
+        "verdict_id": "01ARZ3NDEKTSV4RRFFQ69G5FAW",
+        "requested_at": "2026-11-15T08:00:00Z",
+        "reviewer": null,
+        "result": null,
+        "reason": null,
+        "criterion_id": null,
+        "gap": false
+      }
+    },
+    {
+      "id": "disagree_with_criterion",
+      "valid": true,
+      "value": {
+        "schema": "assay/v0.1",
+        "audit_id": "01ARZ3NDEKTSV4RRFFQ69G5FAV",
+        "verdict_id": "01ARZ3NDEKTSV4RRFFQ69G5FAW",
+        "requested_at": "2026-11-15T08:00:00Z",
+        "reviewer": {"kind": "human", "id": "auditor"},
+        "result": "disagree",
+        "reason": "The evidence does not support this criterion.",
+        "criterion_id": "tests",
+        "gap": false
+      }
+    },
+    {
+      "id": "disagree_without_attribution",
+      "valid": false,
+      "value": {
+        "schema": "assay/v0.1",
+        "audit_id": "01ARZ3NDEKTSV4RRFFQ69G5FAV",
+        "verdict_id": "01ARZ3NDEKTSV4RRFFQ69G5FAW",
+        "requested_at": "2026-11-15T08:00:00Z",
+        "reviewer": {"kind": "human", "id": "auditor"},
+        "result": "disagree",
+        "reason": "The evidence does not support the verdict.",
+        "criterion_id": null,
+        "gap": false
+      }
+    },
+    {
+      "id": "pending_with_reviewer",
+      "valid": false,
+      "value": {
+        "schema": "assay/v0.1",
+        "audit_id": "01ARZ3NDEKTSV4RRFFQ69G5FAV",
+        "verdict_id": "01ARZ3NDEKTSV4RRFFQ69G5FAW",
+        "requested_at": "2026-11-15T08:00:00Z",
+        "reviewer": {"kind": "human", "id": "auditor"},
+        "result": null,
+        "reason": null,
+        "criterion_id": null,
+        "gap": false
+      }
+    }
+  ]
+}

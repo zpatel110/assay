@@ -1,0 +1,165 @@
+{
+  "$defs": {
+    "FrozenMapping_str_JsonValue_": {
+      "additionalProperties": {
+        "$ref": "#/$defs/JsonValue"
+      },
+      "type": "object"
+    },
+    "JsonValue": {
+      "anyOf": [
+        {
+          "type": "boolean"
+        },
+        {
+          "type": "integer"
+        },
+        {
+          "type": "string"
+        },
+        {
+          "items": {
+            "$ref": "#/$defs/JsonValue"
+          },
+          "type": "array"
+        },
+        {
+          "$ref": "#/$defs/FrozenMapping_str_JsonValue_"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    }
+  },
+  "$id": "https://schemas.assay.dev/assay/v0.1/error-detail.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "The serialized form of an error or warning; every field is registry-checked (D1–D4).",
+  "properties": {
+    "code": {
+      "anyOf": [
+        {
+          "enum": [
+            "cli_usage",
+            "input_unreadable",
+            "input_malformed",
+            "bundle_unreadable",
+            "validation_failed",
+            "context_value_missing",
+            "snapshot_too_large",
+            "judge_budget_exceeded",
+            "invalid_actor",
+            "actor_reserved",
+            "actor_required",
+            "operation_forbidden",
+            "independence_violation",
+            "signature_required",
+            "signature_missing",
+            "signature_malformed",
+            "signature_namespace_mismatch",
+            "signature_body_mismatch",
+            "signature_workspace_mismatch",
+            "signature_expired",
+            "signature_invalid",
+            "signature_nonce_reused",
+            "untrusted_verdict",
+            "trusted_keys_missing",
+            "trusted_keys_invalid",
+            "chain_segment_invalid",
+            "not_found",
+            "idempotency_conflict",
+            "task_cancelled",
+            "record_verdict_exists",
+            "readback_cancelled",
+            "readback_already_closed",
+            "state_conflict",
+            "facade_closed",
+            "configuration_error",
+            "judge_not_configured",
+            "pack_not_found",
+            "plugin_not_found",
+            "plugin_duplicate",
+            "plugin_invalid",
+            "template_author_unavailable",
+            "assessment_failed",
+            "dependency_failure",
+            "store_busy",
+            "store_failure",
+            "integrity_failure",
+            "compiled_artifact_corrupt",
+            "compiled_artifact_digest_mismatch",
+            "compiled_type_environment_mismatch",
+            "compiled_contract_invalid",
+            "compiled_recompile_mismatch",
+            "compiled_artifact_unsupported",
+            "compiled_artifact_version_unsupported",
+            "compiled_profile_unsupported",
+            "key_permissions",
+            "signer_unavailable",
+            "plugin_failure",
+            "canonicalization_failed",
+            "activation_contract_invalid",
+            "shared_fetch_closed",
+            "shared_fetch_scope_mismatch",
+            "internal_error",
+            "interrupted",
+            "output_failure",
+            "decision_rejected",
+            "decision_escalated"
+          ],
+          "type": "string"
+        },
+        {
+          "enum": [
+            "separation_writable_path",
+            "separation_unverified",
+            "judge_model_unknown",
+            "sweep_conflict"
+          ],
+          "type": "string"
+        }
+      ],
+      "title": "Code"
+    },
+    "context": {
+      "patternProperties": {
+        "^[a-z][a-z0-9_]{0,63}$": {
+          "$ref": "#/$defs/JsonValue"
+        }
+      },
+      "title": "Context",
+      "type": "object"
+    },
+    "field": {
+      "anyOf": [
+        {
+          "maxLength": 256,
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Field"
+    },
+    "message": {
+      "maxLength": 512,
+      "minLength": 1,
+      "title": "Message",
+      "type": "string"
+    },
+    "retryable": {
+      "default": false,
+      "title": "Retryable",
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "code",
+    "message"
+  ],
+  "title": "ErrorDetail",
+  "type": "object"
+}

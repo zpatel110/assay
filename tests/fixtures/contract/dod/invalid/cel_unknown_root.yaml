@@ -1,0 +1,8 @@
+task: cel-unknown-root
+task_type: test
+dod:
+  reason: unknown CEL root
+  criteria:
+    - id: check
+      check: deterministic
+      assert: missing.ok

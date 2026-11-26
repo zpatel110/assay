@@ -1,0 +1,8 @@
+task: explicit-policy-null
+task_type: test
+audit: null
+dod:
+  reason: policy nulls are forbidden
+  criteria:
+    - id: review
+      check: human

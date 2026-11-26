@@ -1,0 +1,11 @@
+schema: assay/v0.1
+task_type: churn-experiment
+work_type: discovery
+dod:
+  reason: built-in churn experiment starter
+  criteria:
+    - id: kpi-target
+      check: deterministic
+      gating: false
+      assert: metrics.lift >= 0.05
+      evidence: [metrics]

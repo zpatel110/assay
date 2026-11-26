@@ -1,0 +1,846 @@
+{
+  "$defs": {
+    "AuditPolicyInput": {
+      "additionalProperties": false,
+      "description": "Presence-aware task audit input; no policy default is applied here.",
+      "properties": {
+        "sample_rate": {
+          "anyOf": [
+            {
+              "maxLength": 256,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Sample Rate"
+        }
+      },
+      "title": "AuditPolicyInput",
+      "type": "object"
+    },
+    "BudgetInput": {
+      "additionalProperties": false,
+      "properties": {
+        "cost": {
+          "anyOf": [
+            {
+              "maxLength": 256,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Cost"
+        },
+        "tokens": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Tokens"
+        },
+        "wallclock_minutes": {
+          "anyOf": [
+            {
+              "maxLength": 256,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Wallclock Minutes"
+        }
+      },
+      "title": "BudgetInput",
+      "type": "object"
+    },
+    "CanonicalDodInput": {
+      "additionalProperties": false,
+      "properties": {
+        "context": {
+          "$ref": "#/$defs/FrozenMapping_str_ContextBinding_"
+        },
+        "criteria": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/CriterionInput"
+          },
+          "title": "Criteria",
+          "type": "array"
+        },
+        "evidence": {
+          "$ref": "#/$defs/FrozenMapping_Annotated_str__StringConstraints__AfterValidator__SourceDecl_"
+        },
+        "extends": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Extends"
+        },
+        "readback": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ReadbackInput"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "reason": {
+          "title": "Reason",
+          "type": "string"
+        }
+      },
+      "required": [
+        "reason"
+      ],
+      "title": "CanonicalDodInput",
+      "type": "object"
+    },
+    "CanonicalTaskFile": {
+      "additionalProperties": false,
+      "properties": {
+        "assigned_to": {
+          "anyOf": [
+            {
+              "maxLength": 256,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Assigned To"
+        },
+        "audit": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/AuditPolicyInput"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "binding": {
+          "default": false,
+          "title": "Binding",
+          "type": "boolean"
+        },
+        "budget": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/BudgetInput"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "dod": {
+          "$ref": "#/$defs/CanonicalDodInput"
+        },
+        "followup": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/FollowupPolicyInput"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "provenance": {
+          "anyOf": [
+            {
+              "enum": [
+                "optional",
+                "required",
+                "retained"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Provenance"
+        },
+        "schema": {
+          "const": "assay/v0.1",
+          "default": "assay/v0.1",
+          "title": "Schema",
+          "type": "string"
+        },
+        "task": {
+          "anyOf": [
+            {
+              "maxLength": 256,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Task"
+        },
+        "task_type": {
+          "title": "Task Type",
+          "type": "string"
+        },
+        "work_type": {
+          "default": "delivery",
+          "enum": [
+            "delivery",
+            "discovery"
+          ],
+          "title": "Work Type",
+          "type": "string"
+        }
+      },
+      "required": [
+        "task_type",
+        "dod"
+      ],
+      "title": "CanonicalTaskFile",
+      "type": "object"
+    },
+    "ContextBinding": {
+      "additionalProperties": false,
+      "properties": {
+        "resolver": {
+          "title": "Resolver",
+          "type": "string"
+        },
+        "select": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Select"
+        },
+        "timeout": {
+          "default": "5s",
+          "pattern": "^[1-9][0-9]*(?:ms|s|m|h|d)$",
+          "title": "Timeout",
+          "type": "string"
+        },
+        "url": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Url"
+        },
+        "value": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ExtractedValue"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "required": [
+        "resolver"
+      ],
+      "title": "ContextBinding",
+      "type": "object"
+    },
+    "CriterionInput": {
+      "additionalProperties": false,
+      "description": "Task-file criterion before decimal and expression normalization.",
+      "properties": {
+        "assert": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Assert"
+        },
+        "binding": {
+          "default": false,
+          "title": "Binding",
+          "type": "boolean"
+        },
+        "check": {
+          "enum": [
+            "deterministic",
+            "rubric",
+            "human"
+          ],
+          "title": "Check",
+          "type": "string"
+        },
+        "deadline": {
+          "anyOf": [
+            {
+              "pattern": "^[1-9][0-9]*(?:ms|s|m|h|d)$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Deadline"
+        },
+        "evidence": {
+          "default": [],
+          "items": {
+            "maxLength": 256,
+            "minLength": 1,
+            "type": "string"
+          },
+          "title": "Evidence",
+          "type": "array"
+        },
+        "gating": {
+          "default": true,
+          "title": "Gating",
+          "type": "boolean"
+        },
+        "id": {
+          "maxLength": 256,
+          "minLength": 1,
+          "title": "Id",
+          "type": "string"
+        },
+        "min_state": {
+          "anyOf": [
+            {
+              "enum": [
+                "modeled",
+                "predicted",
+                "recommended",
+                "computed",
+                "observed"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Min State"
+        },
+        "on_timeout": {
+          "anyOf": [
+            {
+              "enum": [
+                "reject",
+                "hold"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "On Timeout"
+        },
+        "rubric": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Rubric"
+        },
+        "runner": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Runner"
+        },
+        "runner_sha256": {
+          "anyOf": [
+            {
+              "pattern": "^[0-9a-f]{64}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Runner Sha256"
+        },
+        "threshold": {
+          "anyOf": [
+            {
+              "maxLength": 256,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Threshold"
+        },
+        "when": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "When"
+        }
+      },
+      "required": [
+        "id",
+        "check"
+      ],
+      "title": "CriterionInput",
+      "type": "object"
+    },
+    "DecimalLexeme": {
+      "additionalProperties": false,
+      "description": "Tagged exact decimal parsed from YAML or other lexical input.",
+      "properties": {
+        "kind": {
+          "const": "decimal",
+          "default": "decimal",
+          "title": "Kind",
+          "type": "string"
+        },
+        "text": {
+          "maxLength": 256,
+          "title": "Text",
+          "type": "string"
+        }
+      },
+      "required": [
+        "text"
+      ],
+      "title": "DecimalLexeme",
+      "type": "object"
+    },
+    "ExtractedValue": {
+      "anyOf": [
+        {
+          "type": "boolean"
+        },
+        {
+          "type": "integer"
+        },
+        {
+          "type": "string"
+        },
+        {
+          "$ref": "#/$defs/DecimalLexeme"
+        },
+        {
+          "items": {
+            "$ref": "#/$defs/ExtractedValue"
+          },
+          "type": "array"
+        },
+        {
+          "$ref": "#/$defs/FrozenMapping_str_ExtractedValue_"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "FollowupPolicyInput": {
+      "additionalProperties": false,
+      "description": "Presence-aware task follow-up input; no policy default is applied here.",
+      "properties": {
+        "allowed": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Allowed"
+        }
+      },
+      "title": "FollowupPolicyInput",
+      "type": "object"
+    },
+    "FrozenMapping_Annotated_str__StringConstraints__AfterValidator__ReadbackSourceDecl_": {
+      "additionalProperties": {
+        "$ref": "#/$defs/ReadbackSourceDecl"
+      },
+      "propertyNames": {
+        "maxLength": 256,
+        "minLength": 1
+      },
+      "type": "object"
+    },
+    "FrozenMapping_Annotated_str__StringConstraints__AfterValidator__SourceDecl_": {
+      "additionalProperties": {
+        "$ref": "#/$defs/SourceDecl"
+      },
+      "propertyNames": {
+        "maxLength": 256,
+        "minLength": 1
+      },
+      "type": "object"
+    },
+    "FrozenMapping_str_ContextBinding_": {
+      "additionalProperties": {
+        "$ref": "#/$defs/ContextBinding"
+      },
+      "type": "object"
+    },
+    "FrozenMapping_str_ExtractedValue_": {
+      "additionalProperties": {
+        "$ref": "#/$defs/ExtractedValue"
+      },
+      "type": "object"
+    },
+    "ReadbackInput": {
+      "additionalProperties": false,
+      "properties": {
+        "assert": {
+          "title": "Assert",
+          "type": "string"
+        },
+        "evidence": {
+          "$ref": "#/$defs/FrozenMapping_Annotated_str__StringConstraints__AfterValidator__ReadbackSourceDecl_"
+        },
+        "expected_within": {
+          "anyOf": [
+            {
+              "pattern": "^[1-9][0-9]*(?:ms|s|m|h|d)$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Expected Within"
+        }
+      },
+      "required": [
+        "evidence",
+        "assert"
+      ],
+      "title": "ReadbackInput",
+      "type": "object"
+    },
+    "ReadbackSourceDecl": {
+      "additionalProperties": false,
+      "properties": {
+        "max_tokens": {
+          "anyOf": [
+            {
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Max Tokens"
+        },
+        "mutable": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Mutable"
+        },
+        "source": {
+          "title": "Source",
+          "type": "string"
+        },
+        "state": {
+          "const": "committed",
+          "title": "State",
+          "type": "string"
+        },
+        "workflow": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Workflow"
+        }
+      },
+      "required": [
+        "source",
+        "state"
+      ],
+      "title": "ReadbackSourceDecl",
+      "type": "object"
+    },
+    "ShorthandTaskFile": {
+      "additionalProperties": false,
+      "properties": {
+        "assigned_to": {
+          "anyOf": [
+            {
+              "maxLength": 256,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Assigned To"
+        },
+        "audit": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/AuditPolicyInput"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "binding": {
+          "const": false,
+          "default": false,
+          "title": "Binding",
+          "type": "boolean"
+        },
+        "budget": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/BudgetInput"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "definition_of_done": {
+          "items": {
+            "$ref": "#/$defs/CriterionInput"
+          },
+          "minItems": 1,
+          "title": "Definition Of Done",
+          "type": "array"
+        },
+        "followup": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/FollowupPolicyInput"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "provenance": {
+          "anyOf": [
+            {
+              "enum": [
+                "optional",
+                "required",
+                "retained"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Provenance"
+        },
+        "schema": {
+          "const": "assay/v0.1",
+          "default": "assay/v0.1",
+          "title": "Schema",
+          "type": "string"
+        },
+        "task": {
+          "anyOf": [
+            {
+              "maxLength": 256,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Task"
+        },
+        "task_type": {
+          "title": "Task Type",
+          "type": "string"
+        },
+        "work_type": {
+          "const": "delivery",
+          "default": "delivery",
+          "title": "Work Type",
+          "type": "string"
+        }
+      },
+      "required": [
+        "task_type",
+        "definition_of_done"
+      ],
+      "title": "ShorthandTaskFile",
+      "type": "object"
+    },
+    "SourceDecl": {
+      "additionalProperties": false,
+      "properties": {
+        "max_tokens": {
+          "anyOf": [
+            {
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Max Tokens"
+        },
+        "mutable": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Mutable"
+        },
+        "source": {
+          "title": "Source",
+          "type": "string"
+        },
+        "state": {
+          "enum": [
+            "modeled",
+            "predicted",
+            "recommended",
+            "computed",
+            "observed"
+          ],
+          "title": "State",
+          "type": "string"
+        },
+        "workflow": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Workflow"
+        }
+      },
+      "required": [
+        "source",
+        "state"
+      ],
+      "title": "SourceDecl",
+      "type": "object"
+    }
+  },
+  "$id": "https://schemas.assay.dev/assay/v0.1/task-file.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "anyOf": [
+    {
+      "$ref": "#/$defs/CanonicalTaskFile"
+    },
+    {
+      "$ref": "#/$defs/ShorthandTaskFile"
+    }
+  ],
+  "description": "Exact before-validation dispatch for canonical versus shorthand files.",
+  "title": "TaskFile"
+}

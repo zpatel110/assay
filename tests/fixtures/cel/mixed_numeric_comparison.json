@@ -1,0 +1,18 @@
+{
+  "kind": "direct",
+  "source": "record.value == 500.0",
+  "variables": [
+    "record"
+  ],
+  "activation": {
+    "record": {
+      "value": 500
+    }
+  },
+  "activation_golden": {
+    "record": {
+      "value": 500
+    }
+  },
+  "status": "pass"
+}

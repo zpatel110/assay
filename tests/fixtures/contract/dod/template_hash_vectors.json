@@ -1,0 +1,20 @@
+{
+  "vectors": [
+    {
+      "id": "base-template",
+      "reference": "packs/business-ops/billing-dispute@1",
+      "template_fixture": "template_without_task.yaml",
+      "document": "task: base-billing-standard\ntask_type: billing-dispute\ndod:\n  extends: packs/business-ops/billing-dispute@1\n  reason: base standard\n",
+      "expected_template_hash": "2a033f3435fa5448abb6e3d6ccb001daafc1896e58964885e4bb958dd95d3cbc",
+      "expected_standard_hash": "384603571cefc7a47e6c0056771fbcdb28b93aaeb77d8cc745a2882cf1ec1802"
+    },
+    {
+      "id": "task-override",
+      "reference": "packs/business-ops/billing-dispute@1",
+      "template_fixture": "template_without_task.yaml",
+      "task_fixture": "ad-5.2-canonical.yaml",
+      "expected_template_hash": "2a033f3435fa5448abb6e3d6ccb001daafc1896e58964885e4bb958dd95d3cbc",
+      "expected_standard_hash": "83303da05931cd692c9828bd6d52849ef3ee65264ade0803962da457d3e63fd6"
+    }
+  ]
+}

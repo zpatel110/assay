@@ -1,0 +1,24 @@
+{
+  "$id": "https://schemas.assay.dev/assay/v0.1/followup-ack-request.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "followup_id": {
+      "pattern": "^[0-7][0-9A-HJKMNP-TV-Z]{25}$",
+      "title": "Followup Id",
+      "type": "string"
+    },
+    "task_id": {
+      "maxLength": 256,
+      "minLength": 1,
+      "title": "Task Id",
+      "type": "string"
+    }
+  },
+  "required": [
+    "followup_id",
+    "task_id"
+  ],
+  "title": "FollowupAckRequest",
+  "type": "object"
+}
