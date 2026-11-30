@@ -1,0 +1,16 @@
+schema: assay/v0.1
+task: implement
+task_type: software-change
+work_type: delivery
+dod:
+  reason: register the implementation bar before the coder runs
+  evidence:
+    change:
+      source: file:evidence/implementation.json
+      state: computed
+      mutable: true
+  criteria:
+    - id: symbol-present
+      check: deterministic
+      assert: change.symbol == "greet"
+      evidence: [change]

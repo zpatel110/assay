@@ -1,0 +1,16 @@
+schema: assay/v0.1
+task: scan
+task_type: software-change
+work_type: delivery
+dod:
+  reason: register the scan bar before the scanner runs
+  evidence:
+    scan:
+      source: file:evidence/scan.json
+      state: computed
+      mutable: true
+  criteria:
+    - id: no-findings
+      check: deterministic
+      assert: scan.findings == 0
+      evidence: [scan]

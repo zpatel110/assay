@@ -1,0 +1,16 @@
+schema: assay/v0.1
+task: review
+task_type: software-change
+work_type: delivery
+dod:
+  reason: the reviewer records approval after test and scan evidence exist
+  evidence:
+    review:
+      source: file:evidence/review.json
+      state: computed
+      mutable: true
+  criteria:
+    - id: reviewer-approved
+      check: deterministic
+      assert: review.approved == true
+      evidence: [review]

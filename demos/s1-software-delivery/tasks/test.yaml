@@ -1,0 +1,16 @@
+schema: assay/v0.1
+task: test
+task_type: software-change
+work_type: delivery
+dod:
+  reason: tests must come from evidence/tests.json, not from the coder
+  evidence:
+    test_report:
+      source: file:evidence/tests.json
+      state: computed
+      mutable: true
+  criteria:
+    - id: tests-pass
+      check: deterministic
+      assert: test_report.failed == 0 && test_report.passed > 0
+      evidence: [test_report]

@@ -2,9 +2,136 @@
 
 This guide is for the `assay/v0.1` library and the `assay` command. The contract is unstable. Nothing in this guide publishes a package or contacts a hosted repository.
 
+Use it three ways. Verify the checkout before you treat the tree as the release. Run the demo in an empty directory when you show Assay to someone else. When an agent you already run should send its work through Assay, read Use it with agents. The demo needs Python 3.11 or newer and uv. It does not need a model key, a GitHub token, or a package index.
+
 ## Install
 
-Assay needs Python 3.11 or newer. Development uses uv. This tree is not published. Install from a local build only when the owner asks for that. A clean install from a public index is an owner step.
+Assay needs Python 3.11 or newer. Development uses uv. This tree is not published. Run it from the checkout:
+
+```bash
+cd /path/to/assay
+uv run assay --version
+```
+
+A clean install from a public index is an owner step. Do not upload a build from this guide.
+
+## Verify the release
+
+Run these from the checkout. Pass means the local tag is `v0.1.0`, ruff and mypy report no issues, and pytest reports only passed tests.
+
+```bash
+cd /path/to/assay
+git describe --exact-match --tags
+uv run ruff check .
+uv run ruff format --check .
+uv run mypy src
+uv run pytest -m "not live" -q
+```
+
+`git describe --exact-match --tags` prints `v0.1.0` only when HEAD is that tag. The pytest command skips tests marked live. Credentialed provider, keyring, container, and hosted checks stay: Not run, needs credentials. The Gates 0–1 benchmark names a 2-vCPU Linux runner. A macOS run does not claim that p95.
+
+## Show it
+
+The demo creates a workspace outside the checkout, so the example store is not committed with the project. Replace `/path/to/assay` with the checkout.
+
+```bash
+mkdir -p /tmp/assay-demo
+cd /tmp/assay-demo
+uv run --project /path/to/assay assay init \
+  --mode persistent --tier co-located \
+  --as human:owner@example.com --json
+```
+
+Pass is one JSON object with `"schema":"assay/v0.1"`, `"operation":"init"`, `"status":"ok"`, `"mode":"persistent"`, and `"trust_tier":"co-located"`. Open `.assay/task.yaml`. It extends `packs/software/delivery@1`. The criterion is `result.completed == true` on evidence named `result`.
+
+Register that definition as a human. A worker is refused.
+
+```bash
+uv run --project /path/to/assay assay task register .assay/task.yaml \
+  --task-id demo-1 --as human:owner@example.com --json
+uv run --project /path/to/assay assay task register .assay/task.yaml \
+  --task-id demo-2 --as worker:demo-agent --json
+```
+
+The first command returns `"status":"ok"`, task id `demo-1`, and an author whose kind is `human`. The second returns `"status":"error"`, code `operation_forbidden`, and exits 2. No second task is stored.
+
+Write the evidence file, then submit it as the worker.
+
+```bash
+mkdir -p reports
+printf '%s\n' '{"completed": true}' > reports/result.json
+cat > outcome.yaml << 'EOF'
+task_id: demo-1
+outcome_id: outcome-1
+worker:
+  agent_id: demo-agent
+evidence:
+  - name: result
+    media_type: application/json
+    ref: reports/result.json
+EOF
+uv run --project /path/to/assay assay outcome submit outcome.yaml \
+  --as worker:demo-agent --json
+```
+
+Pass is `"operation":"outcome.submit"`, `"status":"ok"`, evidence `fetch_state` `resolved`, a `sha256`, and `"verdict":null`. Assay stored the file hash. It did not grade `result.completed`.
+
+Export the saved list and verify the bundle. The bundle path has to stay inside the workspace.
+
+```bash
+uv run --project /path/to/assay assay export .assay/audit.tar \
+  --as human:owner@example.com --json
+uv run --project /path/to/assay assay verify .assay/audit.tar \
+  --as human:owner@example.com --json
+```
+
+Export pass is `"status":"ok"` and a `head` hash. Verify pass is `"status":"decision"`, `"valid":true`, and `"decision":"accepted"`. That decision means the bundle's chain checked. It does not mean the work was accepted. The outcome still has no verdict.
+
+While you scroll the output, three facts are enough:
+
+- A human registered the definition of done. The worker could not.
+- The worker's file is hashed into the saved list. This command does not judge it.
+- Someone else can check that log with `assay verify` without opening the database.
+
+`assay assess` does not create that verdict. With no stored record verdict it returns `internal_error` and exits 1. Say that before you run it, so the error is part of the release limit and not a surprise. Keyring, container, provider, and hosted checks are: Not run, needs credentials.
+
+To see what that is worth for an agent you already run, use the three local stories. Each one keeps the agent's claim and the file Assay actually saved, then prints a walkthrough of the decision, the person's part, and the next assignment. The walkthrough says Assay did not store it.
+
+```bash
+uv run python demos/s1-software-delivery/run_demo.py
+uv run python demos/s2-business-ops/run_demo.py
+uv run python demos/s3-applied-science/run_demo.py
+```
+
+Done looks like `S1 demo passed`, `S2 demo passed`, or `S3 demo passed`. The guides are `docs/s1-demo-guide.md`, `docs/s2-demo-guide.md`, and `docs/s3-demo-guide.md`. To change a story, edit the task file under `demos/` and run it again.
+
+## Use it with agents
+
+Assay does not start the agent, and it does not call the model. You run the agent. From the workspace, the agent or the program around it calls `assay`.
+
+A person writes the rules. The agent sends a file. Give them different ids.
+
+1. The person runs `assay init`, then `assay task register`, with `--as human:owner@example.com`. Show it is that walkthrough. A worker who runs either command gets `operation_forbidden` and exit 2.
+2. The agent writes a file, then runs `assay outcome submit` with `--as worker:<agent-id>`. Put that same id in the outcome file as `worker.agent_id`. You can set `ASSAY_ACTOR` to `worker:<agent-id>` instead. If both are set, `--as` wins.
+3. Pass is `"status":"ok"` and `"verdict":null`. The file is saved. The work is not graded. `--assess` does not grade it.
+4. When the agents are done, the person runs `assay export` and `assay verify`. `"decision":"accepted"` means the saved list checked. It does not mean the work passed. `assay assess` returns `internal_error` because a submit stores no pass or fail.
+
+The outcome `name` has to be the evidence name on the task. For the starter task, that name is `result`.
+
+If the task sets `source` to `file:<path>`, the outcome `ref` has to be that path. Another path is saved as `mismatch` and `not_fetched`, with no hash. The starter task does not name a path, so the file in `ref` is the one that is fetched. To stop an agent using its own file, name the path in the task. `docs/s1-demo-guide.md` and `docs/s2-demo-guide.md` both do that.
+
+A new try needs a new `outcome_id`. The first file stays in the list. The same id and the same submission return the stored outcome. A different submission with that id returns `idempotency_conflict`.
+
+Agents can do their work at the same time. Give each one its own worker id, then submit one file after another. Each saved row names the agent that sent it.
+
+Run `assay` from the workspace. The current directory is the workspace.
+
+- Co-located: the agent starts in that directory and can read `.assay`. Use this only when you trust the agent with the store.
+- Separated: start the agent in a folder with no `.assay`. The program around the agent still runs `assay` from the workspace and passes `--as worker:<agent-id>`. Assay does not hide the folder. This release has no sandbox.
+
+Do not put the file contents in the outcome. Point `ref` at a file. Inline evidence is refused.
+
+`assay task cancel` is refused for a worker. `assay resolve` and `assay audit review` are human-only.
 
 ## Config
 
@@ -67,7 +194,9 @@ Built-in packs are data, loaded by `packs/<domain>/<name>@<version>`. The shippe
 
 ## Troubleshooting
 
-A worker actor on `assay resolve` or `assay audit review` is refused. Those two commands are human-only.
+A worker actor on `assay resolve` or `assay audit review` is refused. Those two commands are human-only. A worker on `assay task register` is also refused.
+
+`assay assess` reads one stored record verdict. `assay outcome submit` does not write one, even when the evidence file matches the criterion. With no stored record verdict, `assay assess` returns `internal_error` and exits 1.
 
 `assay signal` with kind `committed` or `not_executed` returns an internal error. This release does not ship a readback executor, so those calls append no leak event.
 
@@ -75,12 +204,12 @@ Keyring, container, provider, and hosted checks are: Not run, needs credentials.
 
 ## S1
 
-Software delivery uses the software pack and the protected CI recipe in `docs/r1-s1-ci-recipe.md`. The hosted run is: Not run, needs credentials.
+Software delivery uses the software pack and the protected CI recipe in `docs/r1-s1-ci-recipe.md`. A local pipeline you can run is `docs/s1-demo-guide.md`. The run keeps both test reports, refuses the coder's other file, and prints a walkthrough in which the first report would be rejected and the second accepted. Saving the second report would leave the first unchanged. It does not store that verdict. The hosted run is: Not run, needs credentials.
 
 ## S2
 
-Business operations use the business-ops pack. The reference host starts the worker in a directory with no `.assay` entry, submits with the worker identity, and keeps human, binding, and readback documents unregistered. A static `policy_limit` is stored on the definition of done.
+Business operations use the business-ops pack. A local refund you can run is `docs/s2-demo-guide.md`. The reference host starts the worker in a directory with no `.assay` entry, submits with the worker identity, and keeps human, binding, and readback documents unregistered. A static `policy_limit` is stored on the definition of done. The run keeps the $800 books, drops the $100 note, and prints a walkthrough in which the refund would be rejected by the saved $500 limit. No manager check was saved. It does not store that verdict, a sign-off, or a scorecard update, and it names no next agent.
 
 ## S3
 
-Applied science uses the applied-science pack. A non-gating KPI miss stays informational. Learning criteria that pass accept the discovery. One follow-up is returned to the caller, who supplies the acknowledgement task id. No new command is added for that walkthrough.
+Applied science uses the applied-science pack. A non-gating KPI miss stays informational. Learning criteria that pass accept the discovery. One follow-up is returned to the caller, who supplies the acknowledgement task id. No new command is added for that walkthrough. A local experiment you can run is `docs/s3-demo-guide.md`. That run stores the target and the official file. It prints a walkthrough in which the experiment would be accepted even though it missed the target of 5, and the miss would not decide or change a score. It does not store that acceptance, it updates no score, and it does not save a follow-up.

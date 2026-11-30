@@ -1,0 +1,16 @@
+schema: assay/v0.1
+task: spec
+task_type: software-change
+work_type: delivery
+dod:
+  reason: register the spec bar before the planner runs
+  evidence:
+    spec:
+      source: file:evidence/spec.json
+      state: computed
+      mutable: true
+  criteria:
+    - id: spec-ready
+      check: deterministic
+      assert: spec.ready == true
+      evidence: [spec]

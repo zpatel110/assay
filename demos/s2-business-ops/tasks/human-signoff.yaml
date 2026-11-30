@@ -1,0 +1,30 @@
+schema: assay/v0.1
+task: refund-signoff
+task_type: refund
+work_type: delivery
+dod:
+  reason: a large refund would need a person to sign off
+  evidence:
+    refund-record:
+      source: file:books/refund.json
+      state: computed
+  context:
+    policy_limit:
+      resolver: static
+      value: 500
+  criteria:
+    - id: within-policy
+      check: deterministic
+      assert: refund_record.amount <= context.policy_limit
+      evidence: [refund-record]
+    - id: large-refund-signoff
+      check: human
+      binding: true
+      evidence: [refund-record]
+  readback:
+    evidence:
+      refund-record:
+        source: file:books/refund.json
+        state: committed
+    assert: committed.refund_record.amount == proposal.refund_record.amount
+    expected_within: 24h

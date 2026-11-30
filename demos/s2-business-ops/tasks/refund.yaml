@@ -1,0 +1,20 @@
+schema: assay/v0.1
+task: refund-4821
+task_type: refund
+work_type: delivery
+dod:
+  reason: the refund limit is 500, and the amount must come from the books
+  evidence:
+    refund-record:
+      source: file:books/refund.json
+      state: computed
+      mutable: true
+  context:
+    policy_limit:
+      resolver: static
+      value: 500
+  criteria:
+    - id: within-policy
+      check: deterministic
+      assert: refund_record.amount <= context.policy_limit
+      evidence: [refund-record]

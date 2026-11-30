@@ -1,0 +1,25 @@
+schema: assay/v0.1
+task: exp-14
+task_type: experiment
+work_type: discovery
+dod:
+  reason: the lift target is 5, and missing it does not by itself decide the experiment
+  evidence:
+    metrics:
+      source: file:results/metrics.json
+      state: computed
+      mutable: true
+  context:
+    lift_target:
+      resolver: static
+      value: 5
+  criteria:
+    - id: numbers-recorded
+      check: deterministic
+      assert: has(metrics.lift)
+      evidence: [metrics]
+    - id: lift-target
+      check: deterministic
+      gating: false
+      assert: metrics.lift >= context.lift_target
+      evidence: [metrics]
