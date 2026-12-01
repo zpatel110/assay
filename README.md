@@ -4,7 +4,7 @@ Reliable acceptance for agent work.
 
 <img src="docs/images/assay-logo.jpg" alt="Assay" width="280">
 
-Assay is an acceptance service for work delegated to AI agents. The contract is `assay/v0.1` and it is unstable. This tree is not published. Run it from the checkout with Python 3.11 or newer and uv. No model key, GitHub token, or package index.
+Assay is an acceptance service for work delegated to AI agents. Run it from the checkout with Python 3.11 or newer and uv. No model key, GitHub token, or package index.
 
 Assay is the acceptance check beside an agent harness. The harness starts the agent and collects the file. A person locks the bar before the work. The harness submits that file under a worker id. Assay keeps the file the bar named. A different file is not fetched. Assay does not start the agent, and it does not call the model.
 
