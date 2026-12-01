@@ -1,4 +1,4 @@
-"""Every command named in the R1 guide resolves on the shipped app."""
+"""Every command named in the Assay guide resolves on the shipped app."""
 
 from __future__ import annotations
 
@@ -26,7 +26,7 @@ def _resolve(root: click.Command, words: list[str]) -> bool:
 
 
 def test_documented_commands_resolve() -> None:
-    guide = Path(__file__).resolve().parents[2] / "docs" / "r1-guide.md"
+    guide = Path(__file__).resolve().parents[2] / "docs" / "assay-guide.md"
     text = guide.read_text(encoding="utf-8")
     found = _COMMAND.findall(text)
     assert found

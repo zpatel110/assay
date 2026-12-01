@@ -23,7 +23,7 @@ Stop when you see `S2 demo passed`. It takes a few seconds. It does not call a m
 2. The agent tries to raise the limit from $500 to $5000. It cannot. The code is `operation_forbidden`.
 3. A manager's yes is not saved in this version. The code is `unsupported`. The $500 limit and the books stay saved.
 4. The $800 books are kept. The $100 note is not. The code is `mismatch`. Assay saved $800 from the books and the $500 limit. This version does not compare them.
-5. Assay warns that the agent's user can still write Assay's files on this laptop. `docs/r1-guide.md` shows a setup where it cannot.
+5. Assay warns that the agent's user can still write Assay's files on this laptop. `docs/assay-guide.md` shows a setup where it cannot.
 6. Someone changed the saved books to say $100. verify says rejected. The code is chain_hash.
 7. Asking Assay for a yes or a no returns `internal_error`. No agent has a refund record yet.
 8. After `assay assess` returns `internal_error`, the run prints `What this changes before any money moves`. The agent's claim was $100. Assay kept $800 and the $500 limit. The walkthrough says the $800 refund would be rejected by the saved limit of $500. No manager check was saved. support-agent-3 is the only worker, the rank is empty, and this run names no next agent. This run stored no verdict and no scorecard update. The line `Assay did not store this` means that decision is not a verdict.

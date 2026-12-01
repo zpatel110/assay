@@ -44,7 +44,7 @@ Look for six things:
 
 ## On a code host
 
-`docs/r1-s1-ci-recipe.md` is the same idea on a code host. A pull request cannot change the file Assay reads.
+`docs/assay-s1-ci-recipe.md` is the same idea on a code host. A pull request cannot change the file Assay reads.
 
 A required-workflow ruleset may require a paid hosting plan.
 
@@ -54,4 +54,4 @@ Hosted, keyring, container, and provider checks: Not run, needs credentials.
 
 ## One limit
 
-In this demo the agents and Assay share one folder, so the agents can open `.assay`. `docs/r1-guide.md` shows a setup where they cannot, and it lists the commands.
+In this demo the agents and Assay share one folder, so the agents can open `.assay`. `docs/assay-guide.md` shows a setup where they cannot, and it lists the commands.

@@ -16,7 +16,7 @@ def test_s1_ci_recipe_contains_ruleset_guidance() -> None:
     )
 
     repository_root = Path(__file__).resolve().parents[2]
-    recipe_path = repository_root / "docs" / "r1-s1-ci-recipe.md"
+    recipe_path = repository_root / "docs" / "assay-s1-ci-recipe.md"
     assert recipe_path.is_file()
     text = recipe_path.read_text("utf-8")
 
